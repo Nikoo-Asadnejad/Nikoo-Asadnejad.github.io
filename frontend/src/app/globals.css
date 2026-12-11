@@ -108,7 +108,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
 .featured-project-grid { grid-auto-rows: 1fr; }
-.project-card { display: flex; flex-direction: column; min-height: 430px; padding: 1.4rem; border: 1px solid var(--border); border-radius: 22px; background: var(--surface); }
+.project-card { display: flex; flex-direction: column; min-height: 430px; padding: 1.4rem; border: 1px solid var(--border); border-radius: 22px; background: var(--surface); transition: transform .2s ease, border-color .2s ease, background .2s ease; }
+.project-card:hover { transform: translateY(-5px); border-color: rgba(50, 197, 255, .5); background: var(--surface-strong); }
 .featured-project-grid .project-card { min-height: 400px; }
 .project-topline { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
 .project-index { display: grid; place-items: center; width: 54px; aspect-ratio: 1; border-radius: 15px; background: #19304e; color: var(--cyan); font: 900 1rem var(--font-display), sans-serif; }
