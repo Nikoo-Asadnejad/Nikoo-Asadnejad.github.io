@@ -102,26 +102,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .section-heading { margin-bottom: 3rem; }
 .split-heading { display: flex; justify-content: space-between; align-items: end; gap: 3rem; }
 .split-heading > p, .split-heading > .text-link { max-width: 460px; margin-bottom: .6rem; color: var(--muted); }
-.technology-grid { --technology-gap: .9rem; display: grid; gap: var(--technology-gap); overflow: hidden; }
-.technology-marquee { overflow: hidden; }
-.technology-track { display: flex; width: max-content; gap: var(--technology-gap); will-change: transform; }
-.technology-set { width: min(calc(100vw - 2rem), var(--container)); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); flex: 0 0 auto; gap: var(--technology-gap); }
-.technology-row-left .technology-track { animation: skill-marquee-left 20s linear infinite; }
-.technology-row-right .technology-track { animation: skill-marquee-right 20s linear infinite; }
-.technology-grid:hover .technology-track { animation-play-state: paused; }
-.technology-item { min-height: 116px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .75rem; padding: 1rem; border: 1px solid var(--border); border-radius: 18px; background: var(--surface); font-weight: 800; text-align: center; }
-.technology-item svg { width: 30px; height: 30px; color: var(--cyan); }
-.technology-item:nth-child(3n+2) svg { color: #bc78ff; }
-.technology-item:nth-child(3n) svg { color: var(--magenta); }
-
-@keyframes skill-marquee-left {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(-50% - (var(--technology-gap) / 2))); }
-}
-
-@keyframes skill-marquee-right {
-  from { transform: translateX(calc(-50% - (var(--technology-gap) / 2))); }
-  to { transform: translateX(0); }
+.technology-section {
+  background-image: radial-gradient(ellipse at 38% 64%, #1a2e4a, transparent 62%);
 }
 
 .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
@@ -367,9 +349,10 @@ a.detail-card:hover { border-color: var(--cyan); }
   .code-card { top: -8%; right: 0; min-width: 0; font-size: .72rem; }
   .experience-card { bottom: 3%; left: 0; }
   .split-heading, .articles-heading, .callout, .footer-content { align-items: flex-start; flex-direction: column; }
+  .technology-section .section-heading { gap: .75rem; margin-bottom: 1.75rem; }
+  .technology-section h2 { margin-bottom: 0; }
   .article-search-row { align-items: stretch; flex-direction: column; }
   .resume-hero-grid { grid-template-columns: 1fr; align-items: start; }
-  .technology-set { width: 860px; }
   .project-grid { grid-template-columns: 1fr; }
   .article-grid { grid-template-columns: 1fr; }
   .cheat-card-grid { grid-template-columns: 1fr; }
@@ -390,7 +373,6 @@ a.detail-card:hover { border-color: var(--cyan); }
   .button-row { align-items: stretch; flex-direction: column; }
   .button-row .button { width: 100%; }
   .button-row .text-link { justify-content: center; }
-  .technology-item { min-height: 104px; }
   .cheat-card { min-height: 360px; }
   .credential-entry { grid-template-columns: 1fr; gap: 1.25rem; }
   .credential-preview { width: min(220px, 100%); }

@@ -4,7 +4,7 @@ import { FiArrowRight, FiDownload, FiGithub, FiLinkedin, FiMail } from "react-ic
 import { SiMedium } from "react-icons/si";
 import { ArticleCard } from "@/components/ArticleCard";
 import { ProjectCard } from "@/components/ProjectCard";
-import { TechnologyGrid } from "@/components/TechnologyGrid";
+import { TechnologyRibbons } from "@/components/TechnologyRibbons";
 import { articles } from "@/content/articles";
 import { profile, projects } from "@/content/portfolio";
 
@@ -46,13 +46,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section-surface" aria-labelledby="skills-title">
+      <section className="section section-surface technology-section" aria-labelledby="skills-title">
         <div className="container">
           <div className="section-heading split-heading">
             <div><p className="eyebrow">Technical toolkit</p><h2 id="skills-title">Technologies I work with</h2></div>
             <p>Backend engineering and distributed systems are my core work. I also explore AI agents, LangGraph, LangChain, and RAG.</p>
           </div>
-          <TechnologyGrid />
+          <TechnologyRibbons />
         </div>
       </section>
 
