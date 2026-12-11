@@ -88,7 +88,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .portrait-orbit::after { width: 9px; height: 9px; bottom: 9%; left: 18%; background: var(--magenta); }
 .portrait { width: min(400px, 80vw); position: relative; z-index: 1; }
 .portrait-frame { aspect-ratio: 1; overflow: hidden; border-radius: 50%; padding: 8px; background: linear-gradient(145deg, var(--cyan), var(--cream), var(--magenta)); }
-.portrait-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 8px solid var(--background); }
+.portrait-crop { aspect-ratio: 1; overflow: hidden; border: 8px solid var(--background); border-radius: 50%; }
+.portrait-crop img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Match the framing of the GitHub avatar. */
+  transform: scale(1.072);
+  transform-origin: 73.3% 8.1%;
+}
 .portrait-badge {
   position: absolute;
   display: grid;

@@ -36,7 +36,9 @@ export default function HomePage() {
             <div className="portrait-orbit" aria-hidden="true" />
             <div className="portrait">
               <div className="portrait-frame">
-                <Image src={profile.portrait} alt="Nikoo Asadnejad" width={400} height={400} priority sizes="(max-width: 760px) 78vw, 400px" />
+                <div className="portrait-crop">
+                  <Image src={profile.portrait} alt="Nikoo Asadnejad" width={400} height={400} priority sizes="(max-width: 760px) 78vw, 400px" />
+                </div>
               </div>
               <span className="portrait-badge portrait-code-icon" aria-hidden="true"><LuCodeXml /></span>
               <span className="portrait-badge portrait-binary-icon" aria-hidden="true">01</span>
