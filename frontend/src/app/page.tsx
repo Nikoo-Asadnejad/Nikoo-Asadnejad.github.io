@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FiArrowRight, FiDownload, FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
+import { LuCodeXml } from "react-icons/lu";
 import { SiMedium } from "react-icons/si";
 import { ArticleCard } from "@/components/ArticleCard";
 import { ProjectCard } from "@/components/ProjectCard";
@@ -33,8 +34,12 @@ export default function HomePage() {
           </div>
           <div className="hero-visual" aria-label="Portrait of Nikoo Asadnejad">
             <div className="portrait-orbit" aria-hidden="true" />
-            <div className="portrait-frame">
-              <Image src={profile.portrait} alt="Nikoo Asadnejad" width={400} height={400} priority sizes="(max-width: 760px) 78vw, 400px" />
+            <div className="portrait">
+              <div className="portrait-frame">
+                <Image src={profile.portrait} alt="Nikoo Asadnejad" width={400} height={400} priority sizes="(max-width: 760px) 78vw, 400px" />
+              </div>
+              <span className="portrait-badge portrait-code-icon" aria-hidden="true"><LuCodeXml /></span>
+              <span className="portrait-badge portrait-binary-icon" aria-hidden="true">01</span>
             </div>
             <div className="code-card" aria-hidden="true">
               <span>engineer.profile</span>
