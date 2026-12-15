@@ -63,32 +63,6 @@
   height: 1.65rem;
 }
 
-@media (max-width: 760px) {
-  .item {
-    flex-direction: column;
-    gap: .375rem;
-    text-align: center;
-    font-size: .8rem;
-  }
-
-  .item svg {
-    width: 1.375rem;
-    height: 1.375rem;
-  }
-}
-
-@media (max-width: 540px) {
-  .set {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: .65rem 0;
-  }
-
-  .item {
-    flex: 0 0 calc(100% / 3);
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .lane {
     mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
@@ -101,9 +75,51 @@
   .set[aria-hidden="true"] {
     display: flex;
   }
+}
 
+@media (max-width: 760px) {
+  .lane {
+    overflow-x: auto;
+  }
+
+  .track {
+    --ribbon-shift: -50%;
+    flex: none;
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .set {
+    flex: 1 0 auto;
+    gap: 1rem;
+    padding-inline: .5rem;
+  }
+
+  .item {
+    flex: none;
+    flex-direction: column;
+    gap: .375rem;
+    text-align: center;
+    font-size: .8rem;
+    white-space: nowrap;
+  }
+
+  .item svg {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lane {
+      overflow: hidden;
+    }
+
+    .track {
+      min-width: 200%;
+    }
+  }
 }
 
 @keyframes drift {
-  to { transform: translateX(-100%); }
+  to { transform: translateX(var(--ribbon-shift, -100%)); }
 }
