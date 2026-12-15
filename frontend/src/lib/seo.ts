@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { profile } from "@/content/portfolio";
 
 export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://nikoo-asadnejad.github.io").replace(/\/$/, "");
 
@@ -9,7 +10,7 @@ export function absoluteUrl(path = "/") {
 export const seoDescription =
   "Nikoo Asadnejad (نیکو اسدنژاد) is a Senior Software Engineer specializing in C#/.NET, distributed systems, microservices, and AI engineering projects. Explore her work and experience.";
 
-const socialImage = absoluteUrl("/assets/nikoo-asadnejad.jpeg");
+const socialImage = absoluteUrl(profile.portrait);
 
 export function pageMetadata(title: string, description: string, path: string): Metadata {
   const fullTitle = `${title} | Nikoo Asadnejad`;
