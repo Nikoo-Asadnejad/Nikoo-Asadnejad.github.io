@@ -25,7 +25,7 @@ export const profile = {
   github: "https://github.com/Nikoo-Asadnejad",
   linkedin: "https://www.linkedin.com/in/nikoo-asadnejad-84611b180/",
   medium: "https://medium.com/@nikoo.asadnejad.work",
-  portrait: "/assets/nikoo-asadnejad-portrait.jpeg",
+  portrait: "/assets/nikoo-asadnejad-profile.jpeg",
   cv: "/assets/nikoo-asadnejad-cv.pdf",
   shortSummary:
     "I am a Senior Software Engineer, backend developer, and software consultant designing reliable, high-performance software with C#, .NET, distributed systems, and modern architecture practices. I am also familiar with Agentic AI, RAG, LangChain, and LangGraph.",
