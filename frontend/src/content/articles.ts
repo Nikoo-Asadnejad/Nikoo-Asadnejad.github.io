@@ -8,6 +8,14 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    title: "How to Evaluate a RAG Pipeline: The Metrics That Matter",
+    abstract:
+      "A practical guide to measuring retrieval, ranking, and answer quality in RAG pipelines, with evaluation results from my Security Knowledge Assistant and checks for citations, abstention, latency, and cost.",
+    published: "Dec 17, 2026",
+    url: "https://medium.com/@nikoo.asadnejad.work/how-to-evaluate-a-rag-pipeline-the-metrics-that-matter-ef02059317cc",
+    featured: false,
+  },
+  {
     title: "Your RAG Found the Right Topic. Did It Find the Right Answer?",
     abstract:
       "How bi-encoders, cross-encoders, and reranking help RAG pipelines select passages that answer the question, with practical guidance on evaluation and tradeoffs.",
