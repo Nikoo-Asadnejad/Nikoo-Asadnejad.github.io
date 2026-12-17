@@ -10,6 +10,9 @@ export type Project = {
 
 export type Experience = {
   company: string;
+  companyLogo: string;
+  companyUrl?: string;
+  companySummary?: string;
   role: string;
   period: string;
   achievements: string[];
@@ -220,36 +223,46 @@ export const projects: Project[] = [
 export const experiences: Experience[] = [
   {
     company: "Fly Today",
+    companyLogo: "/assets/companies/flytoday.jpeg",
+    companyUrl: "https://www.flytoday.ir/",
+    companySummary:
+      "One of Iran’s leading travel technology companies, with a team of up to 400 employees, connecting travelers to 900+ airlines and 2.5M hotels worldwide through a unified booking platform. Its platform recorded 300M+ website visits and 110% growth in new-user registrations in 2024–25.",
     role: "Senior Backend Engineer",
     period: "Oct 2022 – Present",
     achievements: [
       "Owned the end-to-end delivery of train, bus, and activities booking systems and hotel recommendation systems, from requirements analysis and architecture design through development, deployment, monitoring, and maintenance.",
-      "Designed and developed scalable systems using Clean Architecture, DDD, CQRS, microservices, Service-Oriented Architecture (SOA), and modular monoliths, with gRPC, RabbitMQ, SignalR, YARP, and Ocelot.",
-      "Designed a financial ledger system using Event Sourcing, focusing on transaction traceability, consistency, and auditability.",
-      "Improved API throughput and performance through Redis and in-memory caching, asynchronous and parallel programming, SQL query optimization, and MongoDB indexing.",
-      "Implemented an external wallet system using the Chain of Responsibility, Strategy, and Factory design patterns, focusing on extensibility and maintainability.",
-      "Implemented fuzzy and semantic hotel search using Elasticsearch to improve search relevance.",
-      "Enhanced observability and reliability using OpenTelemetry, ELK, Prometheus, distributed tracing, metrics, health checks, retry policies, and circuit breakers.",
-      "Designed CI/CD pipelines, containerized applications with Docker, and developed unit and architectural tests to ensure code quality and architectural consistency.",
-      "Developed AI agent skills and custom tools for production incident investigation and financial discrepancy analysis. Automated troubleshooting using Elasticsearch, OpenTelemetry, and Seq logs, application pool health checks, and dependency monitoring; correlated financial transaction and supplier logs in Elasticsearch to identify discrepancies and potential root causes.",
-      "Automated development workflows using AI coding agents with specialized skills to retrieve tasks, plan implementations, post comments and notify assignees when clarification is needed, implement changes, create pull requests, and address review feedback from Grok. Built an observer agent to monitor agent health and report task progress, completed work, and execution status.",
-      "Conducted code reviews and mentored junior developers.",
+      "Designed and developed scalable systems using **Clean Architecture**, **DDD**, **CQRS**, **microservices**, **Service-Oriented Architecture (SOA)**, and **modular monoliths**, with **gRPC**, **RabbitMQ**, **SignalR**, **YARP**, and **Ocelot**.",
+      "Designed a financial ledger system using **Event Sourcing**, focusing on transaction traceability, consistency, and auditability.",
+      "Improved API throughput and performance through **Redis** and in-memory caching, asynchronous and parallel programming, SQL query optimization, and **MongoDB** indexing.",
+      "Implemented an external wallet system using the **Chain of Responsibility**, **Strategy**, and **Factory** design patterns, focusing on extensibility and maintainability.",
+      "Implemented fuzzy and semantic hotel search using **Elasticsearch** to improve search relevance.",
+      "Enhanced observability and reliability using **OpenTelemetry**, **ELK**, **Prometheus**, distributed tracing, metrics, health checks, retry policies, and circuit breakers.",
+      "Designed **CI/CD pipelines**, containerized applications with **Docker**, and developed unit and architectural tests to ensure code quality and architectural consistency.",
+      "Developed **AI agent skills** and custom tools for production incident investigation and financial discrepancy analysis. Automated troubleshooting using **Elasticsearch**, **OpenTelemetry**, and **Seq** logs, application pool health checks, and dependency monitoring; correlated financial transaction and supplier logs in Elasticsearch to identify discrepancies and potential root causes.",
+      "Automated development workflows using **AI coding agents** with specialized skills to retrieve tasks, plan implementations, post comments and notify assignees when clarification is needed, implement changes, create pull requests, and address review feedback from **Grok**. Built an **observer agent** to monitor agent health and report task progress, completed work, and execution status.",
+      "Conducted **code reviews** and **mentored junior developers**.",
     ],
   },
   {
     company: "Kahkeshan Group of Companies | Karan",
+    companyLogo: "/assets/companies/kahkeshan.jpeg",
+    companyUrl: "http://www.kahkeshandana.com/",
+    companySummary:
+      "An enterprise technology and cybersecurity company within Kahkeshan Group, building software, hardware, and information security solutions for businesses and organizations.",
     role: "Backend Engineer",
     period: "Aug 2021 – Oct 2022",
     achievements: [
-      "Developed new features and refactored legacy APIs in the Karan project (12 microservices) using ASP.NET Core, SQL Server, Redis, and MongoDB.",
-      "Deployed and maintained a web crawler application and Telegram bots on Linux servers.",
-      "Optimized search queries, achieving 3× faster performance.",
-      "Designed and implemented a multi-gateway payment service using the Factory pattern for flexible payment integrations.",
-      "Built a JobAlert matching service using RabbitMQ and Quartz jobs to automatically match resumes with relevant job ads based on skills and requirements.",
+      "Developed new features and refactored legacy APIs in the Karan project (12 microservices) using **ASP.NET Core**, **SQL Server**, **Redis**, and **MongoDB**.",
+      "Deployed and maintained a web crawler application and Telegram bots on **Linux** servers.",
+      "Optimized search queries, achieving **3× faster performance**.",
+      "Designed and implemented a multi-gateway payment service using the **Factory** pattern for flexible payment integrations.",
+      "Built a JobAlert matching service using **RabbitMQ** and **Quartz** jobs to automatically match resumes with relevant job ads based on skills and requirements.",
     ],
   },
   {
     company: "Kahkeshan Group of Companies | Karan",
+    companyLogo: "/assets/companies/kahkeshan.jpeg",
+    companyUrl: "http://www.kahkeshandana.com/",
     role: "Software Support and QA Specialist",
     period: "Sep 2018 – Oct 2022",
     achievements: [],

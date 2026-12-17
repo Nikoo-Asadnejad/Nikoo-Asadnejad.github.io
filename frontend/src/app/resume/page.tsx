@@ -10,6 +10,12 @@ export const metadata: Metadata = pageMetadata(
   "/resume/",
 );
 
+function renderAchievement(text: string) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
+    part.startsWith("**") ? <strong key={index}>{part.slice(2, -2)}</strong> : part,
+  );
+}
+
 export default function ResumePage() {
   return (
     <>
@@ -51,10 +57,24 @@ export default function ResumePage() {
                   <article className="timeline-item" key={`${experience.company}-${experience.role}`}>
                     <p className="timeline-period">{experience.period}</p>
                     <h3>{experience.role}</h3>
-                    <p className="company">{experience.company}</p>
-                    <ul>
-                      {experience.achievements.map((achievement) => <li key={achievement}>{achievement}</li>)}
-                    </ul>
+                    <div className="experience-company">
+                      <div className="company-logo">
+                        <Image src={experience.companyLogo} alt="" width={56} height={56} />
+                      </div>
+                      <div className="company-details">
+                        <p className="company">
+                          {experience.companyUrl ? (
+                            <a href={experience.companyUrl} target="_blank" rel="noopener noreferrer">{experience.company}</a>
+                          ) : experience.company}
+                        </p>
+                        {experience.companySummary && <p className="company-summary">{experience.companySummary}</p>}
+                      </div>
+                    </div>
+                    {experience.achievements.length > 0 && (
+                      <ul>
+                        {experience.achievements.map((achievement) => <li key={achievement}>{renderAchievement(achievement)}</li>)}
+                      </ul>
+                    )}
                   </article>
                 ))}
               </div>

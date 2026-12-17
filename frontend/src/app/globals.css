@@ -363,7 +363,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .timeline-period, .card-meta { color: var(--cyan); font-size: .78rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
 .timeline-item h3 { margin-bottom: .25rem; font-size: 1.55rem; }
 .company { color: #d6dfed; font-weight: 800; }
-.timeline-item ul { margin: 1.2rem 0 0; padding-left: 1.2rem; color: var(--muted); }
+.experience-company { display: flex; align-items: flex-start; gap: .85rem; margin-top: .75rem; }
+.experience-company .company { margin: 0; min-width: 0; }
+.experience-company .company a { text-decoration: underline; text-underline-offset: .2em; }
+.experience-company .company a:hover { color: var(--cyan); }
+.company-details { min-width: 0; }
+.company-summary { margin: .55rem 0 0; color: var(--muted); font-size: .9rem; line-height: 1.65; }
+.company-logo { display: flex; align-items: center; justify-content: center; flex-shrink: 0; width: 56px; height: 56px; overflow: hidden; border-radius: 8px; background: #fff; }
+.company-logo img { width: 100%; height: 100%; object-fit: contain; }
+.timeline-item ul { list-style-type: disc; list-style-position: outside; margin: 1.2rem 0 0; padding-left: 1.2rem; color: var(--muted); }
+.timeline-item li::marker { color: var(--cyan); }
 .timeline-item li + li { margin-top: .55rem; }
 .credential-timeline { position: relative; padding-left: 2.2rem; }
 .credential-timeline::before { content: ""; position: absolute; top: .4rem; bottom: .4rem; left: 7px; width: 1px; background: linear-gradient(var(--cyan), var(--magenta)); }
