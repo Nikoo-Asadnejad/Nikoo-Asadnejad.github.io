@@ -30,10 +30,10 @@ export const profile = {
   shortSummary:
     "I am a Senior Software Engineer, backend developer, and software consultant designing reliable, high-performance software with C#, .NET, distributed systems, and modern architecture practices. I am also familiar with Agentic AI, RAG, LangChain, and LangGraph.",
   summary: [
-    "Senior Software Engineer with five years of experience designing and developing scalable, high-performance applications using C#, .NET, and modern software architecture principles in Agile and Scrum environments.",
-    "I build distributed and business-critical platforms with microservices, Domain-Driven Design, CQRS, gRPC, RabbitMQ, Redis, MongoDB, SQL Server, and REST APIs. My work also covers system design, performance optimization, observability, and software architecture.",
-    "Alongside the Microsoft ecosystem, I use foundational Python and Go knowledge for cloud-native and AI-related projects. I am familiar with Agentic AI, Retrieval-Augmented Generation (RAG), LangChain, and LangGraph. I am especially interested in AI engineering, agentic systems, Kubernetes, observability, and intelligent automation.",
-    "I am currently pursuing a Master's degree in Software Engineering, researching AI-driven autoscaling for Kubernetes and cloud-native environments.",
+    "Senior Software Engineer with 5+ years of experience building scalable, business-critical applications using C#/.NET. Strong background in system design, software architecture, distributed systems, microservices, event-driven architecture, Domain-Driven Design (DDD), and Command Query Responsibility Segregation (CQRS), with a focus on performance, reliability, and maintainability. Experienced in production observability using OpenTelemetry, ELK, and Grafana.",
+    "Combining software engineering with practical AI solutions, I develop AI agent skills and custom tools for production incident investigation and financial discrepancy analysis, and automate development workflows using autonomous coding agents.",
+    "Beyond the Microsoft ecosystem, I have knowledge of Python, foundational knowledge of Go, and familiarity with Linux, Docker, Kubernetes, and cloud-native technologies. My personal projects include LLM-powered applications and AI agents built with LangChain and LangGraph, as well as Model Context Protocol (MCP) tools. My security-focused Retrieval-Augmented Generation (RAG) system uses Qdrant, hybrid retrieval with dense vector search and sparse BM25 retrieval, cross-encoder reranking, and retrieval and generation evaluation. I use Claude Code, Cursor, and Codex to streamline software delivery.",
+    "Currently pursuing a Master’s degree in Software Engineering with a strong interest in AI research. Passionate about solving complex engineering challenges, exploring emerging technologies, and delivering meaningful business value.",
   ],
 };
 
@@ -60,11 +60,11 @@ export const technologyHighlights = [
 export const projects: Project[] = [
   {
     slug: "security-knowledge-assistant",
-    title: "Security Knowledge Assistant",
+    title: "AI Security Knowledge Assistant",
     description:
-      "Local RAG search over OWASP security documentation, combining parent–child chunking, hybrid retrieval, and cross-encoder reranking.",
+      "Built a security-focused RAG assistant over OWASP LLM security documentation using Python, FastAPI, LangChain, Qdrant, PostgreSQL, and Ollama/Qwen. Implemented parent–child chunking, bi-encoder dense embeddings, sparse BM25 retrieval, Reciprocal Rank Fusion (RRF), and cross-encoder reranking. Generated answers with source citations and evaluated retrieval and generation using labeled questions, Recall@3, Precision@3, MRR@3, nDCG@3, and answer correctness and abstention checks.",
     technologies: [
-      "Python", "FastAPI", "RAG", "Qdrant", "PostgreSQL", "BM25",
+      "Python", "FastAPI", "LangChain", "Ollama", "Qwen", "RAG", "Qdrant", "PostgreSQL", "BM25", "RRF", "Evaluation",
       "Bi-encoder", "Cross-encoder", "Reranking", "RAG Pipeline", "Dense Vectors", "Sparse Vectors",
     ],
     featuredTechnologies: ["Python", "RAG Pipeline", "Reranking", "BM25", "Cross-encoder"],
@@ -75,8 +75,8 @@ export const projects: Project[] = [
     slug: "devagent",
     title: "DevAgent",
     description:
-      "Turns GitHub issues into draft pull requests using a coding agent in Docker, with build, test, and security checks before review.",
-    technologies: ["Python", "FastAPI", "LangGraph", "OpenHands", "ACP", "Docker", "Codex"],
+      "Turns GitHub issues into draft pull requests using Python, FastAPI, LangGraph, Pydantic, OpenHands, Docker, and Gitleaks. Clones the repository into an isolated sandbox for each task, where OpenHands runs Codex through the Agent Client Protocol (ACP). Builds, tests, and scans changes before opening a draft pull request for review.",
+    technologies: ["Python", "FastAPI", "LangGraph", "OpenHands", "ACP", "Docker", "Codex", "Pydantic", "Gitleaks"],
     repositoryUrl: "https://github.com/Nikoo-Asadnejad/DevAgent",
     featured: true,
   },
@@ -84,7 +84,7 @@ export const projects: Project[] = [
     slug: "notification-service",
     title: "NotificationService",
     description:
-      "A notification platform that routes email, SMS, and push requests to dedicated microservices through asynchronous RabbitMQ messaging.",
+      "Built a microservice-based notification platform using asynchronous RabbitMQ messaging. A central API processes notification requests and dispatches them to dedicated email, SMS, and push notification microservices, enabling scalable, reliable, and decoupled delivery.",
     technologies: ["C#", ".NET", "RabbitMQ", "Microservices"],
     repositoryUrl: "https://github.com/Nikoo-Asadnejad/NotificationService",
     featured: true,
@@ -93,8 +93,8 @@ export const projects: Project[] = [
     slug: "manufacturing-system",
     title: "ManufacturingSystem",
     description:
-      "A .NET 10 worker that runs sensor-driven manufacturing workflows, evaluates rules, and coordinates shared machine resources.",
-    technologies: ["C#", ".NET 10", "Concurrency", "Dataflow"],
+      "Built a .NET 10 worker for sensor-driven manufacturing workflows. Combines temperature and pressure measurements into immutable snapshots, evaluates rules, and coordinates shared machine resources. Uses TPL Dataflow (BroadcastBlock<T> and bounded BufferBlock<T>) and bounded .NET Channels for asynchronous processing, SemaphoreSlim for resource synchronization, Interlocked and Volatile for atomic state changes and memory visibility, and consistent resource ordering to prevent deadlocks.",
+    technologies: ["C#", ".NET 10", "Concurrency", "TPL Dataflow", "Channels", "SemaphoreSlim"],
     repositoryUrl: "https://github.com/Nikoo-Asadnejad/ManufacturingSystem",
     featured: true,
   },
@@ -111,8 +111,8 @@ export const projects: Project[] = [
     slug: "linkedin-post-creator-agent",
     title: "LinkedIn Post Creator Agent",
     description:
-      "A multi-agent system that researches topics and creates LinkedIn posts with images using Python, LangChain, and Ollama.",
-    technologies: ["Python", "LangChain", "Ollama", "Agentic AI"],
+      "Built a multi-agent AI system using Python, LangChain (LCEL), and Ollama to generate ready-to-publish LinkedIn posts and images. Uses asynchronous parallel execution: a search agent researches topics when needed, while content and image generation agents run concurrently, grounding content in retrieved information.",
+    technologies: ["Python", "LangChain", "LCEL", "Ollama", "Agentic AI"],
     repositoryUrl: "https://github.com/Nikoo-Asadnejad/post_creator_agent",
     featured: true,
   },
@@ -129,7 +129,7 @@ export const projects: Project[] = [
     slug: "kibana-dashboard-generator",
     title: "Kibana Dashboard Generator",
     description:
-      "An automated solution that reads Swagger/OpenAPI specifications and generates dedicated Kibana dashboards with endpoint-level HTTP status and operational metrics.",
+      "Automates the generation of Kibana dashboards from Swagger/OpenAPI specifications. Analyzes each controller and creates endpoint-level monitoring panels for operational metrics, including HTTP status code distributions, to support performance monitoring, anomaly detection, and reliability investigations.",
     technologies: ["Python", "Kibana", "OpenAPI", "Observability"],
     repositoryUrl: "https://github.com/Nikoo-Asadnejad/kibana_dashboard_generator",
     featured: true,
@@ -138,7 +138,7 @@ export const projects: Project[] = [
     slug: "shopping-mcp",
     title: "Shopping MCP",
     description:
-      "Read-only MCP tools for product search, comparisons, and buyer-review summaries across Iranian online stores.",
+      "Developed read-only Model Context Protocol (MCP) tools for Iranian online stores, initially focused on Digikala. Helps users find products by needs and budget, understand buyer reviews, and compare available offers while making missing or uncertain information explicit. Additional store integrations are planned.",
     technologies: ["Python", "MCP", "FastMCP", "FastAPI", "Pydantic", "HTTPX"],
     repositoryUrl: "https://github.com/Nikoo-Asadnejad/Shopping-MCP",
     featured: true,
@@ -220,37 +220,39 @@ export const projects: Project[] = [
 export const experiences: Experience[] = [
   {
     company: "Fly Today",
-    role: "Senior Back-End Engineer",
-    period: "Oct 2022 - Present",
+    role: "Senior Backend Engineer",
+    period: "Oct 2022 – Present",
     achievements: [
-      "Own Train, Bus, Activities Booking, and Hotel Recommendation systems from requirements and architecture through delivery, monitoring, and maintenance.",
-      "Design scalable systems with Clean Architecture, DDD, CQRS, microservices, SOA, modular monoliths, gRPC, RabbitMQ, SignalR, YARP, and Ocelot.",
-      "Designed a financial ledger with Event Sourcing for transaction traceability, consistency, and auditability.",
-      "Improved throughput with Redis, in-memory caching, asynchronous and parallel programming, SQL optimization, and MongoDB indexing.",
-      "Implemented extensible wallet integrations and fuzzy and semantic hotel search using Elasticsearch.",
-      "Improved reliability with OpenTelemetry, ELK, distributed tracing, metrics, health checks, Polly, retry policies, and distributed locking.",
-      "Built CI/CD pipelines, containerized services with Docker, added unit and architecture tests, reviewed code, and mentored engineers.",
+      "Owned the end-to-end delivery of train, bus, and activities booking systems and hotel recommendation systems, from requirements analysis and architecture design through development, deployment, monitoring, and maintenance.",
+      "Designed and developed scalable systems using Clean Architecture, DDD, CQRS, microservices, Service-Oriented Architecture (SOA), and modular monoliths, with gRPC, RabbitMQ, SignalR, YARP, and Ocelot.",
+      "Designed a financial ledger system using Event Sourcing, focusing on transaction traceability, consistency, and auditability.",
+      "Improved API throughput and performance through Redis and in-memory caching, asynchronous and parallel programming, SQL query optimization, and MongoDB indexing.",
+      "Implemented an external wallet system using the Chain of Responsibility, Strategy, and Factory design patterns, focusing on extensibility and maintainability.",
+      "Implemented fuzzy and semantic hotel search using Elasticsearch to improve search relevance.",
+      "Enhanced observability and reliability using OpenTelemetry, ELK, Prometheus, distributed tracing, metrics, health checks, retry policies, and circuit breakers.",
+      "Designed CI/CD pipelines, containerized applications with Docker, and developed unit and architectural tests to ensure code quality and architectural consistency.",
+      "Developed AI agent skills and custom tools for production incident investigation and financial discrepancy analysis. Automated troubleshooting using Elasticsearch, OpenTelemetry, and Seq logs, application pool health checks, and dependency monitoring; correlated financial transaction and supplier logs in Elasticsearch to identify discrepancies and potential root causes.",
+      "Automated development workflows using AI coding agents with specialized skills to retrieve tasks, plan implementations, post comments and notify assignees when clarification is needed, implement changes, create pull requests, and address review feedback from Grok. Built an observer agent to monitor agent health and report task progress, completed work, and execution status.",
+      "Conducted code reviews and mentored junior developers.",
     ],
   },
   {
     company: "Kahkeshan Group of Companies | Karan",
-    role: "Back-End Engineer",
-    period: "Aug 2021 - Oct 2022",
+    role: "Backend Engineer",
+    period: "Aug 2021 – Oct 2022",
     achievements: [
-      "Developed features and refactored legacy APIs across a 12-microservice ASP.NET Core platform using SQL Server, Redis, and MongoDB.",
-      "Deployed and maintained a web crawler and Telegram bots on Linux servers.",
-      "Optimized search queries to deliver three-times-faster performance.",
-      "Designed a multi-gateway payment service with the Factory pattern.",
-      "Built a RabbitMQ and Quartz JobAlert service that matches resumes with relevant job advertisements.",
+      "Developed new features and refactored legacy APIs in the Karan project (12 microservices) using ASP.NET Core, SQL Server, Redis, and MongoDB.",
+      "Deployed and maintained a web crawler application and Telegram bots on Linux servers.",
+      "Optimized search queries, achieving 3× faster performance.",
+      "Designed and implemented a multi-gateway payment service using the Factory pattern for flexible payment integrations.",
+      "Built a JobAlert matching service using RabbitMQ and Quartz jobs to automatically match resumes with relevant job ads based on skills and requirements.",
     ],
   },
   {
     company: "Kahkeshan Group of Companies | Karan",
     role: "Software Support and QA Specialist",
-    period: "Sep 2018 - Oct 2022",
-    achievements: [
-      "Supported software quality and issue resolution for the Karan platform before progressing into backend engineering.",
-    ],
+    period: "Sep 2018 – Oct 2022",
+    achievements: [],
   },
 ];
 
