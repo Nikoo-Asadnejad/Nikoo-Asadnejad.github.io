@@ -291,10 +291,12 @@ export const certifications: Certification[] = [
 ];
 
 export const skillGroups = [
-  { title: "Architecture", skills: ["Software Architecture", "System Design", "Microservices", "Distributed Systems", "Clean Architecture", "DDD", "CQRS", "Event Sourcing", "Design Patterns", "SOLID"] },
-  { title: "Backend", skills: ["C#", ".NET", "ASP.NET Core", "REST APIs", "gRPC", "SignalR", "GraphQL", "MVC", "WCF", "Entity Framework"] },
-  { title: "Data & Messaging", skills: ["SQL Server", "MongoDB", "Redis", "Elasticsearch", "RabbitMQ"] },
-  { title: "Platform & Quality", skills: ["Git", "CI/CD", "Docker", "Kubernetes", "Linux", "xUnit", "TDD", "Observability", "OpenTelemetry" , "ELK"] },
-  { title: "AI Engineering", skills: ["Agentic AI", "RAG", "LangChain", "LangGraph", "MCPs"] },
-  { title: "Additional", skills: ["Python", "Go", "Bash", "HTML", "CSS", "JavaScript", "jQuery"] },
+  { title: "Languages", skills: ["C#", "SQL", "Python", "Go (foundational)", "JavaScript (foundational)", "Bash scripting"] },
+  { title: "Architecture & Design", skills: ["Software engineering", "system design", "software architecture", "distributed systems", "microservices", "event-driven architecture", "DDD", "CQRS", "event sourcing", "clean architecture", "modular monolith", "SOA", "SOLID", "OOP", "design patterns"] },
+  { title: "Backend & Communication", skills: [".NET", "ASP.NET Core", "Entity Framework", "FastAPI", "REST APIs", "gRPC", "SignalR", "RabbitMQ", "YARP", "Ocelot", "MVC", "WCF", "GraphQL", "Quartz", "asynchronous programming", "concurrency"] },
+  { title: "Databases & Search", skills: ["SQL Server", "PostgreSQL", "MongoDB", "Redis", "Elasticsearch"] },
+  { title: "AI & Automation", skills: ["Large Language Models (LLMs)", "AI agents", "AI automation", "agentic workflows", "AI agent skills", "RAG", "LangChain", "LangGraph", "Qdrant", "hybrid retrieval", "BM25", "reranking", "RAG evaluation", "MCP", "Ollama", "Claude Code", "Cursor", "Codex"] },
+  { title: "Observability & Reliability", skills: ["OpenTelemetry", "ELK Stack", "Grafana", "Prometheus", "Seq", "distributed tracing", "health checks", "performance optimization"] },
+  { title: "DevOps & Testing", skills: ["Git", "CI/CD (continuous integration and continuous delivery)", "Linux", "Docker", "Kubernetes", "xUnit", "unit testing", "architectural testing", "TDD"] },
+  { title: "Web", skills: ["HTML", "CSS", "JavaScript"] },
 ];
