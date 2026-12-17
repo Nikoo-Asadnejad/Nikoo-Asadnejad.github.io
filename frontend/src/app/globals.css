@@ -337,6 +337,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .cheat-source-note a { color: var(--cyan); overflow-wrap: anywhere; }
 
 .resume-hero-grid { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 3rem; }
+.resume-emphasis { font-weight: 600; }
 .resume-cv-actions { display: grid; gap: .75rem; justify-items: stretch; }
 .resume-hero h1 { font-size: clamp(3rem, 6vw, 5.5rem); }
 .resume-layout { display: grid; grid-template-columns: 340px 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }

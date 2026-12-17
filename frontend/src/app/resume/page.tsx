@@ -10,9 +10,9 @@ export const metadata: Metadata = pageMetadata(
   "/resume/",
 );
 
-function renderAchievement(text: string) {
+function renderEmphasis(text: string) {
   return text.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
-    part.startsWith("**") ? <strong key={index}>{part.slice(2, -2)}</strong> : part,
+    part.startsWith("**") ? <strong className="resume-emphasis" key={index}>{part.slice(2, -2)}</strong> : part,
   );
 }
 
@@ -28,7 +28,7 @@ export default function ResumePage() {
           <div>
             <p className="eyebrow">Resume</p>
             <h1>Engineering reliable systems from idea to operation.</h1>
-            <p>{profile.summary[0]}</p>
+            <p>{renderEmphasis(profile.summary[0])}</p>
           </div>
           <div className="resume-cv-actions">
             <a className="button" href={profile.cv} download><FiDownload aria-hidden="true" /> Download CV</a>
@@ -42,7 +42,7 @@ export default function ResumePage() {
           <aside className="resume-sidebar">
             <div className="resume-panel">
               <p className="eyebrow">Profile</p>
-              {profile.summary.slice(1).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              {profile.summary.slice(1).map((paragraph) => <p key={paragraph}>{renderEmphasis(paragraph)}</p>)}
             </div>
             <section className="resume-panel sidebar-skills" aria-labelledby="sidebar-skills-title">
               <h2 className="eyebrow" id="sidebar-skills-title">Technical skills</h2>
@@ -79,7 +79,7 @@ export default function ResumePage() {
                     </div>
                     {experience.achievements.length > 0 && (
                       <ul>
-                        {experience.achievements.map((achievement) => <li key={achievement}>{renderAchievement(achievement)}</li>)}
+                        {experience.achievements.map((achievement) => <li key={achievement}>{renderEmphasis(achievement)}</li>)}
                       </ul>
                     )}
                   </article>
