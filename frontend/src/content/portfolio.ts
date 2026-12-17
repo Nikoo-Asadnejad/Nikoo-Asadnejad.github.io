@@ -322,3 +322,8 @@ export const skillGroups = [
   { title: "DevOps & Testing", skills: ["Git", "CI/CD (continuous integration and continuous delivery)", "Linux", "Docker", "Kubernetes", "xUnit", "unit testing", "architectural testing", "TDD"] },
   { title: "Web", skills: ["HTML", "CSS", "JavaScript"] },
 ];
+
+export const languages = [
+  { name: "English", proficiency: "Professional" },
+  { name: "French (Français)", proficiency: "Basic" },
+];

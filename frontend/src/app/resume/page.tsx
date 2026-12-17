@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { FiArrowUpRight, FiDownload, FiEye, FiGithub } from "react-icons/fi";
-import { certifications, education, experiences, profile, projects, skillGroups } from "@/content/portfolio";
+import { certifications, education, experiences, languages, profile, projects, skillGroups } from "@/content/portfolio";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata(
@@ -99,10 +99,21 @@ export default function ResumePage() {
                 ))}
               </div>
             </section>
+            <section className="resume-section" aria-labelledby="languages-title">
+              <div className="resume-section-heading"><span>03</span><h2 id="languages-title">Languages</h2></div>
+              <div className="credential-timeline">
+                {languages.map((language) => (
+                  <article className="credential-item" key={language.name}>
+                    <h3>{language.name}</h3>
+                    <p className="credential-topics">{language.proficiency}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
           </div>
         </div>
         <section className="container resume-section resume-certifications" aria-labelledby="certifications-title">
-          <div className="resume-section-heading"><span>03</span><h2 id="certifications-title">Licenses &amp; certifications</h2></div>
+          <div className="resume-section-heading"><span>04</span><h2 id="certifications-title">Licenses &amp; certifications</h2></div>
           <div className="credential-timeline">
             {certifications.map((item) => (
               <article className={`credential-item${item.preview ? " credential-entry" : ""}`} key={item.title}>
@@ -123,7 +134,7 @@ export default function ResumePage() {
           </div>
         </section>
         <section className="container resume-section resume-projects" aria-labelledby="resume-projects-title">
-          <div className="resume-section-heading"><span>04</span><h2 id="resume-projects-title">Projects</h2></div>
+          <div className="resume-section-heading"><span>05</span><h2 id="resume-projects-title">Projects</h2></div>
           <div className="credential-timeline">
             {resumeProjects.map((project) => (
               <article className="credential-item resume-project" key={project.slug}>
