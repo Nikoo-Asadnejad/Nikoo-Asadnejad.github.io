@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { FiDownload } from "react-icons/fi";
-import { certifications, education, experiences, profile, skillGroups } from "@/content/portfolio";
+import { FiArrowUpRight, FiDownload, FiGithub } from "react-icons/fi";
+import { certifications, education, experiences, profile, projects, skillGroups } from "@/content/portfolio";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata(
@@ -15,6 +15,10 @@ function renderAchievement(text: string) {
     part.startsWith("**") ? <strong key={index}>{part.slice(2, -2)}</strong> : part,
   );
 }
+
+const resumeProjects = projects
+  .filter((project) => project.resumeOrder !== undefined)
+  .sort((a, b) => (a.resumeOrder ?? 0) - (b.resumeOrder ?? 0));
 
 export default function ResumePage() {
   return (
@@ -111,6 +115,22 @@ export default function ResumePage() {
                     <span>View certificate</span>
                   </a>
                 )}
+              </article>
+            ))}
+          </div>
+        </section>
+        <section className="container resume-section resume-projects" aria-labelledby="resume-projects-title">
+          <div className="resume-section-heading"><span>04</span><h2 id="resume-projects-title">Projects</h2></div>
+          <div className="credential-timeline">
+            {resumeProjects.map((project) => (
+              <article className="credential-item resume-project" key={project.slug}>
+                <h3>{project.title}</h3>
+                <a className="resume-project-link" href={project.repositoryUrl} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} repository on GitHub`}>
+                  <FiGithub aria-hidden="true" />
+                  <span>{project.repositoryUrl.replace("https://", "")}</span>
+                  <FiArrowUpRight aria-hidden="true" />
+                </a>
+                <p className="credential-topics">{project.description}</p>
               </article>
             ))}
           </div>

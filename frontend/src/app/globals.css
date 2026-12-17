@@ -383,7 +383,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .credential-item h3 { margin-bottom: .35rem; }
 .credential-item .company { margin-bottom: .45rem; }
 .credential-topics { max-width: 720px; margin-bottom: 0; color: var(--muted); }
-.resume-certifications { margin-top: clamp(4rem, 8vw, 7rem); }
+.resume-projects, .resume-certifications { margin-top: clamp(4rem, 8vw, 7rem); }
+.resume-project .credential-topics { max-width: 90ch; }
+.resume-project-link { display: inline-flex; align-items: center; gap: .45rem; max-width: 100%; margin: .25rem 0 .85rem; color: var(--cyan); font-size: .85rem; }
+.resume-project-link span { min-width: 0; overflow-wrap: anywhere; }
+.resume-project-link svg { flex-shrink: 0; }
+.resume-project-link:hover span { text-decoration: underline; text-underline-offset: .2em; }
 .credential-entry { display: grid; grid-template-columns: minmax(0, 1fr) 220px; align-items: center; gap: clamp(1.5rem, 5vw, 4rem); min-height: 190px; }
 .credential-preview { display: grid; gap: .55rem; width: 220px; color: var(--cyan); font-size: .78rem; font-weight: 800; text-align: center; }
 .credential-preview img { display: block; width: 100%; height: auto; aspect-ratio: 220 / 156; object-fit: contain; border: 1px solid var(--border); border-radius: 10px; background: var(--cream); transition: border-color .2s ease, transform .2s ease; }
