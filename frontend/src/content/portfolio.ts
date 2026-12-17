@@ -31,6 +31,7 @@ export const profile = {
   medium: "https://medium.com/@nikoo.asadnejad.work",
   portrait: "/assets/nikoo-asadnejad-profile.webp",
   cv: "/assets/nikoo-asadnejad-cv.pdf",
+  cvPreview: "/assets/nikoo-asadnejad-cv-preview.html",
   shortSummary:
     "I am a Senior Software Engineer, backend developer, and software consultant designing reliable, high-performance software with C#, .NET, distributed systems, and modern architecture practices. I am also familiar with Agentic AI, RAG, LangChain, and LangGraph.",
   summary: [

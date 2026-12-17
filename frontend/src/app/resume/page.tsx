@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { FiArrowUpRight, FiDownload, FiGithub } from "react-icons/fi";
+import { FiArrowUpRight, FiDownload, FiEye, FiGithub } from "react-icons/fi";
 import { certifications, education, experiences, profile, projects, skillGroups } from "@/content/portfolio";
 import { pageMetadata } from "@/lib/seo";
 
@@ -30,7 +30,10 @@ export default function ResumePage() {
             <h1>Engineering reliable systems from idea to operation.</h1>
             <p>{profile.summary[0]}</p>
           </div>
-          <a className="button" href={profile.cv} download><FiDownload aria-hidden="true" /> Download CV</a>
+          <div className="resume-cv-actions">
+            <a className="button" href={profile.cv} download><FiDownload aria-hidden="true" /> Download CV</a>
+            <a className="button button-secondary" href={profile.cvPreview} target="_blank" rel="noopener noreferrer"><FiEye aria-hidden="true" /> Preview CV</a>
+          </div>
         </div>
       </section>
 
