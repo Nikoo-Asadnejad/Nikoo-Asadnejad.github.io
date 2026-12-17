@@ -24,7 +24,7 @@ export const profile = {
   nameFa: "نیکو اسدنژاد",
   title: "Senior Software Engineer",
   email: "nikoo.asadnejad.work@gmail.com",
-  phone: "0989101330730",
+  phone: "+989101330730",
   location: "Tehran, Iran",
   github: "https://github.com/Nikoo-Asadnejad",
   linkedin: "https://www.linkedin.com/in/nikoo-asadnejad-84611b180/",
