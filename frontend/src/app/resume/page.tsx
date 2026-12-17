@@ -62,7 +62,7 @@ export default function ResumePage() {
               <div className="timeline">
                 {experiences.map((experience) => (
                   <article className="timeline-item" key={`${experience.company}-${experience.role}`}>
-                    <p className="timeline-period">{experience.period}</p>
+                    <p className="timeline-period">{experience.period} · {experience.duration}</p>
                     <h3>{experience.role}</h3>
                     <div className="experience-company">
                       <div className="company-logo">

@@ -16,6 +16,7 @@ export type Experience = {
   companySummary?: string;
   role: string;
   period: string;
+  duration: string;
   achievements: string[];
 };
 
@@ -238,6 +239,7 @@ export const experiences: Experience[] = [
       "One of Iran’s leading travel technology companies, with a team of up to 400 employees, connecting travelers to 900+ airlines and 2.5M hotels worldwide through a unified booking platform. Its platform recorded 300M+ website visits and 110% growth in new-user registrations in 2024–25.",
     role: "Senior Backend Engineer",
     period: "Oct 2022 – Present",
+    duration: "4 years 2 months",
     achievements: [
       "Owned the end-to-end delivery of train, bus, and activities booking systems and hotel recommendation systems, from requirements analysis and architecture design through development, deployment, monitoring, and maintenance.",
       "Designed and developed scalable systems using **Clean Architecture**, **DDD**, **CQRS**, **microservices**, **Service-Oriented Architecture (SOA)**, and **modular monoliths**, with **gRPC**, **RabbitMQ**, **SignalR**, **YARP**, and **Ocelot**.",
@@ -260,6 +262,7 @@ export const experiences: Experience[] = [
       "An enterprise technology and cybersecurity company within Kahkeshan Group, building software, hardware, and information security solutions for businesses and organizations.",
     role: "Backend Engineer",
     period: "Aug 2021 – Oct 2022",
+    duration: "1 year 2 months",
     achievements: [
       "Developed new features and refactored legacy APIs in the Karan project (12 microservices) using **ASP.NET Core**, **SQL Server**, **Redis**, and **MongoDB**.",
       "Deployed and maintained a web crawler application and Telegram bots on **Linux** servers.",
@@ -274,6 +277,7 @@ export const experiences: Experience[] = [
     companyUrl: "http://www.kahkeshandana.com/",
     role: "Software Support and QA Specialist",
     period: "Sep 2018 – Oct 2022",
+    duration: "4 years 1 month",
     achievements: [],
   },
 ];
