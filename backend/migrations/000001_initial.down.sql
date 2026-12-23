@@ -1,0 +1,1 @@
+DROP TABLE cache_invalidation_jobs, notification_jobs, inquiry_idempotency, resume_projects, resume_skill_group_skills, resume_skill_groups, resume_languages, resume_links, resume_courses, resume_education, resume_experiences, cheat_sheet_skills, project_skills, profile_highlight_skills, inquiries, resumes, cheat_sheets, articles, projects, profiles, skills;

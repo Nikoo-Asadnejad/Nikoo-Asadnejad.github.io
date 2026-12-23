@@ -1,0 +1,15 @@
+package postgres
+
+import (
+	"context"
+	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/application/ports"
+	"gorm.io/gorm"
+)
+
+type Work struct{ DB *gorm.DB }
+
+type Store struct{ DB *gorm.DB }
+
+func (s Store) Within(ctx context.Context, fn func(ports.Work) error) error {
+	return s.DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error { return fn(Work{tx}) })
+}
