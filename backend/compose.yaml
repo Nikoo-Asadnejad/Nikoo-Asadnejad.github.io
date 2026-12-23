@@ -1,0 +1,64 @@
+name: nikoo-portfolio-backend
+x-api: &api
+  build: .
+  image: nikoo-portfolio-api:local
+  environment:
+    DATABASE_URL: postgres://portfolio:${POSTGRES_PASSWORD:-portfolio_local}@postgres:5432/portfolio?sslmode=disable
+    REDIS_URL: redis://redis:6379/0
+    HTTP_PORT: "8080"
+    ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3000}
+    SMTP_ADDR: ${SMTP_ADDR:-}
+    SMTP_USER: ${SMTP_USER:-}
+    SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+    MAIL_FROM: ${MAIL_FROM:-}
+    MAIL_TO: ${MAIL_TO:-}
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: portfolio
+      POSTGRES_USER: portfolio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-portfolio_local}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portfolio -d portfolio"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru", "--save", ""]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+  migrate:
+    <<: *api
+    command: ["migrate"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+  seed:
+    <<: *api
+    command: ["seed"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+  api:
+    <<: *api
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+      redis:
+        condition: service_started
+    ports:
+      - "127.0.0.1:${HTTP_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:8080/health/ready"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+volumes:
+  postgres_data:
