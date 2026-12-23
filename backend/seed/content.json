@@ -1,0 +1,2180 @@
+{
+  "Profile": {
+    "ID": "f0ef3e14-5e79-5507-9338-31eebb7b0d94",
+    "Version": 1,
+    "Name": "Nikoo Asadnejad",
+    "LocalizedName": "نیکو اسدنژاد",
+    "Title": "Senior Software Engineer",
+    "Summary": "I am a Senior Software Engineer, backend developer, and software consultant designing reliable, high-performance software with C#, .NET, distributed systems, and modern architecture practices. I am also familiar with Agentic AI, RAG, LangChain, and LangGraph.",
+    "Email": "nikoo.asadnejad.work@gmail.com",
+    "Phone": "+989101330730",
+    "Location": "Tehran, Iran",
+    "Image": {
+      "URL": "/assets/nikoo-asadnejad-profile.webp",
+      "AltText": "Nikoo Asadnejad"
+    },
+    "HighlightSkillIDs": [
+      "ad111e4c-295a-5035-b687-ee89c57fa3c2",
+      "57363a09-0ccf-553d-bd0d-c2a24b0c0c37",
+      "281adffc-7f40-5733-b50d-5be5103f8578",
+      "3119e8ff-a435-5d1d-92aa-4ac5ccab4319",
+      "b6636336-0b6b-5ca5-b779-07e3bac39023",
+      "2dbdc059-ce28-5543-896f-dd51d88ec1a0",
+      "99ebe6ff-1e73-58d6-a652-229b9cb33fd7",
+      "b1643352-d920-59ad-b85f-dc8e26196874",
+      "cda0683e-a258-5812-8dc4-35a73feebbae",
+      "0aa74fe8-d22d-5585-a35e-898ebdc65b21",
+      "cceb32ed-f73f-5771-9701-18160bf14744",
+      "ab1657f0-ad99-54ff-8206-3a341a3ec655",
+      "4ada94af-a4b5-5130-8e45-a996842f2871",
+      "96f94f75-7448-5435-b62a-d28b2da8cbc5",
+      "15f6d64d-d4b7-591a-b825-d5b961e83139",
+      "a7c8381b-6050-571e-b1f7-f4ce2644075e",
+      "2501323a-9cfb-52fa-b922-b0327749c364"
+    ]
+  },
+  "Projects": [
+    {
+      "ID": "671e2a37-792b-54da-a588-89f32916d2b3",
+      "Version": 1,
+      "Slug": "security-knowledge-assistant",
+      "Title": "AI Security Knowledge Assistant",
+      "RepositoryURL": "https://github.com/Nikoo-Asadnejad/Security-Knowledge-Assistant",
+      "Description": "Built a security-focused RAG assistant over OWASP LLM security documentation using Python, FastAPI, LangChain, Qdrant, PostgreSQL, and Ollama/Qwen. Implemented parent–child chunking, bi-encoder dense embeddings, sparse BM25 retrieval, Reciprocal Rank Fusion (RRF), and cross-encoder reranking. Generated answers with source citations and evaluated retrieval and generation using labeled questions, Recall@3, Precision@3, MRR@3, nDCG@3, and answer correctness and abstention checks.",
+      "SkillIDs": [
+        "cceb32ed-f73f-5771-9701-18160bf14744",
+        "6d0e5e32-f629-53f7-8147-1f583c3abae2",
+        "a7c8381b-6050-571e-b1f7-f4ce2644075e",
+        "bfdbd12a-7407-5eb7-b79d-ef633effb480",
+        "805fafa4-283d-5050-82f1-bd1864c69e22",
+        "1c21cb91-381a-5d73-b90e-e9f9ab5d4789",
+        "a1cffa54-1b37-5555-ac27-17398b3c2923",
+        "eb6f1458-bd0f-5074-aebb-a8667a8166dd",
+        "f2959604-8139-5cbf-a9b3-2bd3e4365301",
+        "738ee065-a372-5546-acd5-6313c8950ea9",
+        "dc833ad2-42f6-5cd7-aef7-1baee553e0e9",
+        "5baf56d0-6f61-529b-b569-407d7452fdfd",
+        "1a921dbe-feea-566f-88cc-4e9c8ad6e67f",
+        "121297f4-5f3e-5577-a20f-4a9c83abfec1",
+        "166d6704-2041-567a-8392-6598bb4b189b",
+        "138bf835-7efa-564f-8746-70d6de494a20",
+        "6605f52f-b88f-54c4-8bfc-a4efae046fa5"
+      ],
+      "FeaturedSkillIDs": [
+        "cceb32ed-f73f-5771-9701-18160bf14744",
+        "166d6704-2041-567a-8392-6598bb4b189b",
+        "121297f4-5f3e-5577-a20f-4a9c83abfec1",
+        "f2959604-8139-5cbf-a9b3-2bd3e4365301",
+        "1a921dbe-feea-566f-88cc-4e9c8ad6e67f"
+      ],
+      "Type": "Featured",
+      "Status": "Published",
+      "DisplayOrder": 0,
+      "FeaturedOrder": 0
+    },
+    {
+      "ID": "e7f28b06-a916-5c19-8d14-a65db93e3cf8",
+      "Version": 1,
+      "Slug": "devagent",
+      "Title": "DevAgent",
+      "RepositoryURL": "https://github.com/Nikoo-Asadnejad/DevAgent",
+      "Description": "Turns GitHub issues into draft pull requests using Python, FastAPI, LangGraph, Pydantic, OpenHands, Docker, and Gitleaks. Clones the repository into an isolated sandbox for each task, where OpenHands runs Codex through the Agent Client Protocol (ACP). Builds, tests, and scans changes before opening a draft pull request for review.",
+      "SkillIDs": [
+        "cceb32ed-f73f-5771-9701-18160bf14744",
+        "6d0e5e32-f629-53f7-8147-1f583c3abae2",
+        "2501323a-9cfb-52fa-b922-b0327749c364",
+        "eeb85581-b63f-58e8-8a91-16210906916d",
+        "bf85c163-3ccd-5174-84a4-de6850da9b16",
+        "cda0683e-a258-5812-8dc4-35a73feebbae",
+        "b8ed3dd7-67cf-5f48-90d8-3583dc81322b",
+        "feb5b2fa-e11e-5cf8-8f4e-e1eb31bc950a",
+        "985322e4-05b2-5d7e-8842-22f2dd275544"
+      ],
+      "FeaturedSkillIDs": [],
+      "Type": "Featured",
+      "Status": "Published",
+      "DisplayOrder": 1,
+      "FeaturedOrder": 1
+    },
+    {
+      "ID": "45721385-4e4b-53c0-944f-40680c689045",
+      "Version": 1,
+      "Slug": "notification-service",
+      "Title": "NotificationService",
+      "RepositoryURL": "https://github.com/Nikoo-Asadnejad/NotificationService",
+      "Description": "Built a microservice-based notification platform using asynchronous RabbitMQ messaging. A central API processes notification requests and dispatches them to dedicated email, SMS, and push notification microservices, enabling scalable, reliable, and decoupled delivery.",
+      "SkillIDs": [
+        "ad111e4c-295a-5035-b687-ee89c57fa3c2",
+        "57363a09-0ccf-553d-bd0d-c2a24b0c0c37",
+        "b6636336-0b6b-5ca5-b779-07e3bac39023",
+        "ce7954bc-912b-5f62-856e-4c16e40db722"
+      ],
+      "FeaturedSkillIDs": [],
+      "Type": "Featured",
+      "Status": "Published",
+      "DisplayOrder": 2,
+      "FeaturedOrder": 2
+    },
+    {
+      "ID": "816410d2-e27e-5c25-a603-6e0104a6d684",
+      "Version": 1,
+      "Slug": "manufacturing-system",
+      "Title": "ManufacturingSystem",
+      "RepositoryURL": "https://github.com/Nikoo-Asadnejad/ManufacturingSystem",
+      "Description": "Built a .NET 10 worker for sensor-driven manufacturing workflows. Combines temperature and pressure measurements into immutable snapshots, evaluates rules, and coordinates shared machine resources. Uses TPL Dataflow (BroadcastBlock<T> and bounded BufferBlock<T>) and bounded .NET Channels for asynchronous processing, SemaphoreSlim for resource synchronization, Interlocked and Volatile for atomic state changes and memory visibility, and consistent resource ordering to prevent deadlocks.",
+      "SkillIDs": [
+        "ad111e4c-295a-5035-b687-ee89c57fa3c2",
+        "e5b8d0ec-6659-5052-bf80-d93e0cda7adf",
+        "f00c30e1-5fae-52a0-ad72-373138137d20",
+        "7dcceef1-328a-586a-88cc-7f2e381ce950",
+        "943bf086-60e8-5fc7-b055-1a93a8e71110",
+        "74d5c35c-6a9f-5d29-8cd6-41dab8b8505d"
+      ],
+      "FeaturedSkillIDs": [],
+      "Type": "Featured",
+      "Status": "Published",
+      "DisplayOrder": 3,
+      "FeaturedOrder": 3
+    },
+    {
+      "ID": "9d00800c-a15d-59ac-8e10-2984aaf6e7d0",
+      "Version": 1,
+      "Slug": "observability",
+      "Title": "Observability",
+      "RepositoryURL": "https://github.com/Nikoo-Asadnejad/Observability",
+      "Description": "A lightweight, extensible C# library that adds health checks, metrics, tracing, and logging to .NET applications with minimal setup.",
+      "SkillIDs": [
+        "ad111e4c-295a-5035-b687-ee89c57fa3c2",
+        "57363a09-0ccf-553d-bd0d-c2a24b0c0c37",
+        "1860ec57-f62c-5a20-a943-69208d6bf85b",
+        "916a4749-f7a5-5131-8c4d-700497068886"
+      ],
+      "FeaturedSkillIDs": [],
+      "Type": "Featured",
+      "Status": "Published",
+      "DisplayOrder": 4,
+      "FeaturedOrder": 4
+    },
+    {
+      "ID": "0b40108f-e46b-5ceb-af48-622a7c425465",
+      "Version": 1,
+      "Slug": "linkedin-post-creator-agent",
+      "Title": "LinkedIn Post Creator Agent",
+      "RepositoryURL": "https://github.com/Nikoo-Asadnejad/post_creator_agent",
+      "Description": "Built a multi-agent AI system using Python, LangChain (LCEL), and Ollama to generate ready-to-publish LinkedIn posts and images. Uses asynchronous parallel execution: a search agent researches topics when needed, while content and image generation agents run concurrently, grounding content in retrieved information.",
+      "SkillIDs": [
+        "cceb32ed-f73f-5771-9701-18160bf14744",
+        "a7c8381b-6050-571e-b1f7-f4ce2644075e",
+        "a21ce792-a2ae-5042-82a4-79f5b4800661",
+        "bfdbd12a-7407-5eb7-b79d-ef633effb480",
+        "f79dfc9f-cc8a-5bb0-86d9-2065779bf124"
+      ],
+      "FeaturedSkillIDs": [],
+      "Type": "Featured",
+      "Status": "Published",
+      "DisplayOrder": 5,
+      "FeaturedOrder": 5
+    },
+    {
+      "ID": "b736490f-d31e-5b00-a70c-a1d792c30974",
+      "Version": 1,
+      "Slug": "practical-bash-scripts",
+      "Title": "Practical Bash Scripts",
+      "RepositoryURL": "https://github.com/Nikoo-Asadnejad/Practical_BashScripts",
+      "Description": "A collection of practical Linux scripts for system maintenance, monitoring, automation, service checks, backups, and operational alerts.",
+      "SkillIDs": [
+        "ab825e53-05be-593f-a611-057d497ee7f0",
+        "15f6d64d-d4b7-591a-b825-d5b961e83139",
+        "4abd773f-0c52-5302-8deb-7c4f0c2282f8"
+      ],
+      "FeaturedSkillIDs": [],
+      "Type": "Featured",
+      "Status": "Published",
+      "DisplayOrder": 6,
+      "FeaturedOrder": 6
+    },
+    {
+      "ID": "a008eeac-9ace-5296-81f5-8632d7e55316",
+      "Version": 1,
+      "Slug": "kibana-dashboard-generator",
+      "Title": "Kibana Dashboard Generator",
+      "RepositoryURL": "https://github.com/Nikoo-Asadnejad/kibana_dashboard_generator",
+      "Description": "Automates the generation of Kibana dashboards from Swagger/OpenAPI specifications. Analyzes each controller and creates endpoint-level monitoring panels for operational metrics, including HTTP status code distributions, to support performance monitoring, anomaly detection, and reliability investigations.",
+      "SkillIDs": [
+        "cceb32ed-f73f-5771-9701-18160bf14744",
+        "a80367de-5e35-5380-ad64-67b648f43781",
+        "7ee1325d-5863-582c-8203-4ff1345bc619",
+        "916a4749-f7a5-5131-8c4d-700497068886"
+      ],
+      "FeaturedSkillIDs": [],
+      "Type": "Featured",
+      "Status": "Published",
+      "DisplayOrder": 7,
+      "FeaturedOrder": 7
+    },
+    {
+      "ID": "5648c9c4-ddd1-5f49-802e-f96062ac16db",
+      "Version": 1,
+      "Slug": "shopping-mcp",
+      "Title": "Shopping MCP",
+      "RepositoryURL": "https://github.com/Nikoo-Asadnejad/Shopping-MCP",
+      "Description": "Developed read-only Model Context Protocol (MCP) tools for Iranian online stores, initially focused on Digikala. Helps users find products by needs and budget, understand buyer reviews, and compare available offers while making missing or uncertain information explicit. Additional store integrations are planned.",
+      "SkillIDs": [
+        "cceb32ed-f73f-5771-9701-18160bf14744",
+        "9ea80053-33d7-5507-9784-1aa5d42d8fe2",
+        "3c95a1d4-a87d-5188-a0b8-91898b89e2e4",
+        "6d0e5e32-f629-53f7-8147-1f583c3abae2",
+        "feb5b2fa-e11e-5cf8-8f4e-e1eb31bc950a",
+        "42fd505e-c374-5674-8a15-8f2fce40eccc"
+      ],
+      "FeaturedSkillIDs": [],
+      "Type": "Featured",
+      "Status": "Published",
+      "DisplayOrder": 8,
+      "FeaturedOrder": 8
+    },
+    {
+      "ID": "dbcad709-78cc-5cde-af23-af7a98f139ee",
+      "Version": 1,
+      "Slug": "code-reviewer",
+      "Title": "CodeReviewer",
+      "RepositoryURL": "https://github.com/Nikoo-Asadnejad/CodeReviewer",
+      "Description": "An AI-powered pull-request review system designed to automate code reviews across repositories, issue trackers, and multiple large language models.",
+      "SkillIDs": [
+        "ad111e4c-295a-5035-b687-ee89c57fa3c2",
+        "57363a09-0ccf-553d-bd0d-c2a24b0c0c37",
+        "b118cdfd-40df-59e4-97fe-97b9986f1374",
+        "90fb4fba-286f-50c2-bc92-15089d1219af"
+      ],
+      "FeaturedSkillIDs": [],
+      "Type": "Normal",
+      "Status": "Published",
+      "DisplayOrder": 9,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "72aa1004-0efd-5249-ba40-833e13b83365",
+      "Version": 1,
+      "Slug": "graceful-shutdown",
+      "Title": "GracefulShutdown",
+      "RepositoryURL": "https://github.com/Nikoo-Asadnejad/GracefulShutdown",
+      "Description": "A lightweight .NET library for safely shutting down applications while allowing critical operations to complete, with support for draining and Kubernetes-aware application lifecycles.",
+      "SkillIDs": [
+        "ad111e4c-295a-5035-b687-ee89c57fa3c2",
+        "57363a09-0ccf-553d-bd0d-c2a24b0c0c37",
+        "0aa74fe8-d22d-5585-a35e-898ebdc65b21",
+        "f6ef5d90-a96f-5307-afca-3840b80b5029"
+      ],
+      "FeaturedSkillIDs": [],
+      "Type": "Normal",
+      "Status": "Published",
+      "DisplayOrder": 10,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "e2855278-3216-52aa-b00c-749fc3014105",
+      "Version": 1,
+      "Slug": "product-service",
+      "Title": "ProductService",
+      "RepositoryURL": "https://github.com/Nikoo-Asadnejad/ProductService",
+      "Description": "A sample product service that demonstrates Domain-Driven Design, CQRS, domain events, FluentValidation, and Clean Architecture for scalable and maintainable .NET applications.",
+      "SkillIDs": [
+        "ad111e4c-295a-5035-b687-ee89c57fa3c2",
+        "57363a09-0ccf-553d-bd0d-c2a24b0c0c37",
+        "5ff41fe9-6b14-5d1b-8905-4d2fa165c3b4",
+        "2f6a8d23-6018-5582-adf1-be254809ddc4"
+      ],
+      "FeaturedSkillIDs": [],
+      "Type": "Normal",
+      "Status": "Published",
+      "DisplayOrder": 11,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "554ebfbd-65ed-5c55-a8b9-92b65232ee68",
+      "Version": 1,
+      "Slug": "linux-commands-cheat-sheet",
+      "Title": "Linux Commands Cheat Sheet",
+      "RepositoryURL": "https://github.com/Nikoo-Asadnejad/Linux-Commands-Cheat-Sheet",
+      "Description": "A practical reference for common Linux commands covering system navigation, files and permissions, process and service management, networking, SSH, package management, scheduling, and system monitoring.",
+      "SkillIDs": [
+        "15f6d64d-d4b7-591a-b825-d5b961e83139",
+        "af9ce8c0-2aa9-55f4-8598-1f8c291dd425",
+        "1ccefd53-2783-592e-a9cc-e86edb88c08d",
+        "0edde488-c75e-50d0-8380-014a76c7ee91"
+      ],
+      "FeaturedSkillIDs": [],
+      "Type": "Normal",
+      "Status": "Published",
+      "DisplayOrder": 12,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "1a85d12b-247f-5dbd-9543-85eee2891b2b",
+      "Version": 1,
+      "Slug": "design-patterns",
+      "Title": "DesignPatterns",
+      "RepositoryURL": "https://github.com/Nikoo-Asadnejad/DesignPatterns",
+      "Description": "A practical C# guide to commonly used creational, structural, and behavioral design patterns, with explanations and examples that demonstrate their real-world application.",
+      "SkillIDs": [
+        "ad111e4c-295a-5035-b687-ee89c57fa3c2",
+        "57363a09-0ccf-553d-bd0d-c2a24b0c0c37",
+        "4f8d93de-6b49-5886-be8d-b0181582ee9d",
+        "65a817a5-b9b4-539d-9c57-ce33728d594b"
+      ],
+      "FeaturedSkillIDs": [],
+      "Type": "Normal",
+      "Status": "Published",
+      "DisplayOrder": 13,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "4a6a1b5e-85d6-551d-ae35-d2a886084778",
+      "Version": 1,
+      "Slug": "in-memory-event-broadcaster",
+      "Title": "InMemoryEventBroadcaster",
+      "RepositoryURL": "https://github.com/Nikoo-Asadnejad/InMemoryEventBroadcaster",
+      "Description": "A bounded, in-process .NET 10 event distribution library that uses channels and TPL Dataflow to provide non-blocking publishing and isolated subscriber buffers.",
+      "SkillIDs": [
+        "ad111e4c-295a-5035-b687-ee89c57fa3c2",
+        "e5b8d0ec-6659-5052-bf80-d93e0cda7adf",
+        "943bf086-60e8-5fc7-b055-1a93a8e71110",
+        "7dcceef1-328a-586a-88cc-7f2e381ce950"
+      ],
+      "FeaturedSkillIDs": [],
+      "Type": "Normal",
+      "Status": "Published",
+      "DisplayOrder": 14,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "ee070191-f909-5be8-a82c-e4967cb451f0",
+      "Version": 1,
+      "Slug": "python-scripts",
+      "Title": "Python Scripts",
+      "RepositoryURL": "https://github.com/Nikoo-Asadnejad/python_scripts",
+      "Description": "A collection of focused, self-contained Python scripts for improving daily productivity and automating routine tasks.",
+      "SkillIDs": [
+        "cceb32ed-f73f-5771-9701-18160bf14744",
+        "aa30d7c0-ca25-580e-8d98-bd6d7725aeab",
+        "4abd773f-0c52-5302-8deb-7c4f0c2282f8"
+      ],
+      "FeaturedSkillIDs": [],
+      "Type": "Normal",
+      "Status": "Published",
+      "DisplayOrder": 15,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "24f58deb-05c7-5459-a2f0-e86c86f2365c",
+      "Version": 1,
+      "Slug": "linux-nfs-file-sharing",
+      "Title": "Linux NFS File Sharing",
+      "RepositoryURL": "https://github.com/Nikoo-Asadnejad/Linux-NFS-FileSharing",
+      "Description": "A practical guide to configuring NFS server and client file sharing on Linux, including exports, permissions, firewall rules, service management, mounting, and verification.",
+      "SkillIDs": [
+        "15f6d64d-d4b7-591a-b825-d5b961e83139",
+        "d401306a-97d7-5251-829f-471140cf316a",
+        "af9ce8c0-2aa9-55f4-8598-1f8c291dd425",
+        "1ccefd53-2783-592e-a9cc-e86edb88c08d"
+      ],
+      "FeaturedSkillIDs": [],
+      "Type": "Normal",
+      "Status": "Published",
+      "DisplayOrder": 16,
+      "FeaturedOrder": null
+    }
+  ],
+  "Articles": [
+    {
+      "ID": "1c5edbcd-a15a-593f-a39d-3ad7dfeec57e",
+      "Version": 1,
+      "Slug": "how-to-evaluate-a-rag-pipeline-the-metrics-that-matter",
+      "Title": "How to Evaluate a RAG Pipeline: The Metrics That Matter",
+      "Description": "A practical guide to measuring retrieval, ranking, and answer quality in RAG pipelines, with evaluation results from my Security Knowledge Assistant and checks for citations, abstention, latency, and cost.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/how-to-evaluate-a-rag-pipeline-the-metrics-that-matter-ef02059317cc",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2026-12-17",
+      "DisplayOrder": 0,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "28d27141-5d86-5eaa-84b8-eda1430152c9",
+      "Version": 1,
+      "Slug": "your-rag-found-the-right-topic-did-it-find-the-right-answer",
+      "Title": "Your RAG Found the Right Topic. Did It Find the Right Answer?",
+      "Description": "How bi-encoders, cross-encoders, and reranking help RAG pipelines select passages that answer the question, with practical guidance on evaluation and tradeoffs.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/your-rag-found-the-right-topic-did-it-find-the-right-answer-f97cb97622ca",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Featured",
+      "Status": "Published",
+      "PublishedOn": "2026-11-19",
+      "DisplayOrder": 1,
+      "FeaturedOrder": 0
+    },
+    {
+      "ID": "0ca5b41c-2f3b-53c8-8b71-1d7ec0a510cb",
+      "Version": 1,
+      "Slug": "understanding-langchain-from-workflows-to-intelligent-agents",
+      "Title": "Understanding LangChain: From Workflows to Intelligent Agents",
+      "Description": "A practical introduction to AI agents, ReAct, tool calling, and guardrails—and how they let LangChain applications make decisions beyond predefined workflows.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/understanding-langchain-from-workflows-to-intelligent-agents-8593a2bdbe81",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2026-07-25",
+      "DisplayOrder": 2,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "a65c924b-b366-57a5-856c-524f38f63028",
+      "Version": 1,
+      "Slug": "understanding-langchain-building-intelligent-workflows",
+      "Title": "Understanding LangChain: Building Intelligent Workflows",
+      "Description": "How sequential, parallel, conditional, branching, and dynamic chains connect LangChain building blocks into structured AI workflows.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/understanding-langchain-building-intelligent-workflows-765354005151",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2026-07-24",
+      "DisplayOrder": 3,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "59845cf5-ca2f-5488-ab13-490614953e0e",
+      "Version": 1,
+      "Slug": "understanding-langchain-the-building-blocks-of-modern-ai-applications",
+      "Title": "Understanding LangChain: The Building Blocks of Modern AI Applications",
+      "Description": "An accessible guide to the chat models, messages, runnables, output parsers, callbacks, and middleware behind modern LangChain applications.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/understanding-langchain-the-building-blocks-of-modern-ai-applications-df56924076e4",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2026-07-24",
+      "DisplayOrder": 4,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "c3ba866b-a380-574f-92f5-fca366988847",
+      "Version": 1,
+      "Slug": "understanding-event-sourcing-events-aggregates-streams-and-projections",
+      "Title": "Understanding Event Sourcing: Events, Aggregates, Streams, and Projections",
+      "Description": "Part two of the Event Sourcing series explains immutable events, aggregate rules, event streams, rehydration, snapshots, and query-ready projections.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/understanding-event-sourcing-events-aggregates-streams-and-projections-5c69665d9bbd",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2026-06-18",
+      "DisplayOrder": 5,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "8535cbef-1f80-5caf-9ac2-8423df0c4e69",
+      "Version": 1,
+      "Slug": "why-crud-isn-t-enough-an-introduction-to-event-sourcing",
+      "Title": "Why CRUD Isn’t Enough: An Introduction to Event Sourcing",
+      "Description": "An introduction to the limits of current-state CRUD storage and how immutable event histories improve auditability, temporal analysis, and business workflows.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/why-crud-isnt-enough-an-introduction-to-event-sourcing-e62b32786ab6",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2026-06-18",
+      "DisplayOrder": 6,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "b0d80d56-1243-50ae-8c43-398cf41b5f79",
+      "Version": 1,
+      "Slug": "stop-guessing-why-your-api-is-slow-a-practical-guide-to-observability-with-opentelemetry",
+      "Title": "Stop Guessing Why Your API Is Slow: A Practical Guide to Observability with OpenTelemetry",
+      "Description": "A practical guide to using logs, metrics, traces, and OpenTelemetry to investigate slow APIs with evidence instead of guesswork.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/stop-guessing-why-your-api-is-slow-a-practical-guide-to-observability-with-opentelemetry-d3a43ce6795b",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2026-06-11",
+      "DisplayOrder": 7,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "dbe7d802-0f75-525c-8883-ba4bf6ef76f1",
+      "Version": 1,
+      "Slug": "c-multithreading-and-asynchronous-programming-interview-questions-every-net-developer-should-know",
+      "Title": "C# Multithreading and Asynchronous Programming: Interview Questions Every .NET Developer Should Know",
+      "Description": "A focused review of advanced C# multithreading and asynchronous programming concepts through the questions .NET engineers commonly face in interviews.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/c-multithreading-and-asynchronous-programming-interview-questions-every-net-developer-should-know-d371311320d8",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2026-06-05",
+      "DisplayOrder": 8,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "c5312885-bc19-5a6f-bb1c-468e7e80b59b",
+      "Version": 1,
+      "Slug": "inside-modern-ai-search-rag-embeddings-vector-databases-and-similarity-algorithms",
+      "Title": "Inside Modern AI Search: RAG, Embeddings, Vector Databases, and Similarity Algorithms",
+      "Description": "A tour of modern retrieval systems covering embeddings, dense and sparse vectors, hybrid search, similarity metrics, vector databases, and the RAG pipeline.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/inside-modern-ai-search-rag-embeddings-vector-databases-and-similarity-algorithms-b282342e0286",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2026-06-04",
+      "DisplayOrder": 9,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "9d308145-1e4f-5bbc-b2cd-4a7696a648bc",
+      "Version": 1,
+      "Slug": "owasp-top-10-2026-the-most-critical-web-application-security-risks-every-developer-should-understand",
+      "Title": "OWASP Top 10 (2026): The Most Critical Web Application Security Risks Every Developer Should Understand",
+      "Description": "A developer-focused explanation of the OWASP Top 10 security risks, why each category matters, and practical ways to reduce exposure in modern applications.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/owasp-top-10-2026-the-most-critical-web-application-security-risks-every-developer-should-d41531188c9a",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Featured",
+      "Status": "Published",
+      "PublishedOn": "2026-06-02",
+      "DisplayOrder": 10,
+      "FeaturedOrder": 1
+    },
+    {
+      "ID": "9c25dea9-997e-564b-bf09-46457d54c8af",
+      "Version": 1,
+      "Slug": "ai-vs-machine-learning-vs-neural-networks-vs-deep-learning",
+      "Title": "AI vs. Machine Learning vs. Neural Networks vs. Deep Learning",
+      "Description": "Clear explanations of how AI, machine learning, neural networks, and deep learning relate to one another, including the algorithms and architectures behind them.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/ai-vs-machine-learning-vs-neural-networks-vs-deep-learning-bc709468f863",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Featured",
+      "Status": "Published",
+      "PublishedOn": "2025-11-24",
+      "DisplayOrder": 11,
+      "FeaturedOrder": 2
+    },
+    {
+      "ID": "ae52ab74-53e9-5d01-ba98-8d12ead8133b",
+      "Version": 1,
+      "Slug": "understanding-the-model-context-protocol-mcp-how-ai-apps-connect-to-the-world",
+      "Title": "Understanding the Model Context Protocol (MCP): How AI Apps Connect to the World",
+      "Description": "How MCP hosts, clients, servers, data layers, and transports give AI applications a standardized way to use external tools, data, and actions.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/understanding-the-model-context-protocol-mcp-how-ai-apps-connect-to-the-world-1d62690c2ec9",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Featured",
+      "Status": "Published",
+      "PublishedOn": "2025-11-13",
+      "DisplayOrder": 12,
+      "FeaturedOrder": 3
+    },
+    {
+      "ID": "ab2b6e2a-183a-56ee-981c-b5d1e5e98d3a",
+      "Version": 1,
+      "Slug": "from-monoliths-to-societies-understanding-agent-oriented-software-engineering-aose",
+      "Title": "From Monoliths to Societies: Understanding Agent-Oriented Software Engineering (AOSE)",
+      "Description": "An introduction to software systems built as societies of autonomous, goal-oriented agents that communicate, coordinate, and adapt to changing environments.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/from-monoliths-to-societies-understanding-agent-oriented-software-engineering-aose-6552d52c3514",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2025-09-10",
+      "DisplayOrder": 13,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "414c49a0-a276-5296-99f5-83499368a059",
+      "Version": 1,
+      "Slug": "the-ultimate-guide-to-deployment-strategies-blue-green-canary-rolling-and-beyond",
+      "Title": "The Ultimate Guide to Deployment Strategies: Blue-Green, Canary, Rolling, and Beyond",
+      "Description": "A comparison of recreate, rolling, blue-green, canary, shadow, A/B, feature-flag, and progressive deployment strategies and their tradeoffs.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/the-ultimate-guide-to-deployment-strategies-blue-green-canary-rolling-and-beyond-a5b916aed693",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2025-09-01",
+      "DisplayOrder": 14,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "397855a4-77b7-5657-b6eb-470f0317ee70",
+      "Version": 1,
+      "Slug": "cracking-the-code-why-you-should-finally-learn-design-patterns",
+      "Title": "Cracking the Code: Why You Should Finally Learn Design Patterns",
+      "Description": "Why recurring design problems deserve reusable solutions, and how design patterns help developers replace boilerplate with clearer, more maintainable structures.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/cracking-the-code-why-you-should-finally-learn-design-patterns-e604b830bae9",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2025-07-05",
+      "DisplayOrder": 15,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "e4812586-b4f5-5177-8017-acd23cc9b635",
+      "Version": 1,
+      "Slug": "managing-the-secure-software-development-life-cycle-bridging-methodologies-and-management",
+      "Title": "Managing the Secure Software Development Life Cycle: Bridging Methodologies and Management",
+      "Description": "A management-oriented look at integrating security across planning, design, implementation, testing, deployment, and maintenance in the software lifecycle.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/managing-the-secure-software-development-life-cycle-bridging-methodologies-and-management-3360ce472588",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2025-06-04",
+      "DisplayOrder": 16,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "49e7ebdb-eb74-5fa1-bad8-4ca2835bc375",
+      "Version": 1,
+      "Slug": "domain-driven-design-ddd-a-practical-guide-for-developers-who-want-to-build-real-business-software",
+      "Title": "Domain-Driven Design (DDD): A Practical Guide for Developers Who Want to Build Real Business Software",
+      "Description": "A jargon-light guide to domains, subdomains, ubiquitous language, bounded contexts, and modeling software around real business rules.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/domain-driven-design-ddd-a-practical-guide-for-developers-who-want-to-build-real-business-6baaf0d11941",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2025-05-09",
+      "DisplayOrder": 17,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "ed617b6b-4764-5337-8777-a0b27a560cfa",
+      "Version": 1,
+      "Slug": "how-generative-ai-and-large-language-models-are-transforming-software",
+      "Title": "How Generative AI and Large Language Models Are Transforming Software",
+      "Description": "An introduction to generative AI and LLM foundations—from tokens, transformers, and attention to sampling and context management—and their impact on software products.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/how-generative-ai-and-large-language-models-are-transforming-software-5e06c74b420b",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2025-05-02",
+      "DisplayOrder": 18,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "94a8c229-90a8-58dd-a028-5a3bfc8e4e2a",
+      "Version": 1,
+      "Slug": "understanding-acid-principles-in-dbms",
+      "Title": "Understanding ACID Principles in DBMS",
+      "Description": "A clear explanation of atomicity, consistency, isolation, and durability and how these guarantees protect data integrity and reliability in transactional systems.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/understanding-acid-principles-in-dbms-9435e81070b4",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2025-03-06",
+      "DisplayOrder": 19,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "b9121a5b-5508-5756-8613-0a398367f85b",
+      "Version": 1,
+      "Slug": "the-ultimate-guide-to-kubernetes-tools-management-monitoring-and-security",
+      "Title": "The Ultimate Guide to Kubernetes Tools: Management, Monitoring, and Security",
+      "Description": "A survey of tools that simplify Kubernetes cluster management, deployment, monitoring, networking, and security, with guidance on where each fits.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/the-ultimate-guide-to-kubernetes-tools-management-monitoring-and-security-83ab519c7a29",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2025-02-27",
+      "DisplayOrder": 20,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "bd8a496f-b5be-578a-ac57-48c5c5becaad",
+      "Version": 1,
+      "Slug": "essential-concepts-every-software-engineer-must-know",
+      "Title": "Essential Concepts Every Software Engineer Must Know",
+      "Description": "A broad guide to the fundamental data structures, algorithms, architecture practices, quality principles, and tools engineers use to build maintainable systems.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/essential-concepts-every-software-engineer-must-know-43a9cf6b7ef2",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2025-02-21",
+      "DisplayOrder": 21,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "94e5de3f-00eb-5a31-935d-b868199af155",
+      "Version": 1,
+      "Slug": "understanding-kubernetes-horizontal-pod-autoscaler-hpa",
+      "Title": "Understanding Kubernetes Horizontal Pod Autoscaler (HPA)",
+      "Description": "How Kubernetes HPA responds to changing demand, the metrics and configuration it relies on, and the role it plays in efficient application scaling.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/understanding-kubernetes-horizontal-pod-autoscaler-hpa-be134344706e",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2025-02-21",
+      "DisplayOrder": 22,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "1a6c723a-8fff-5369-b8ef-ec1abcee6a83",
+      "Version": 1,
+      "Slug": "unleashing-kubernetes-deploying-scalable-and-resilient-stateless-applications",
+      "Title": "Unleashing Kubernetes: Deploying Scalable and Resilient Stateless Applications",
+      "Description": "A practical introduction to deploying stateless workloads on Kubernetes for repeatable releases, horizontal scaling, and resilient operation.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/unleashing-kubernetes-deploying-scalable-and-resilient-stateless-applications-24075643cfae",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2025-02-01",
+      "DisplayOrder": 23,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "c71bc7ab-7cf1-58c9-b4ac-ced8d08ec35b",
+      "Version": 1,
+      "Slug": "kubernetes-architecture-an-in-depth-exploration",
+      "Title": "Kubernetes Architecture: An In-Depth Exploration",
+      "Description": "A detailed walkthrough of Kubernetes architecture and the control-plane and worker-node components that coordinate deployment, scaling, and cluster management.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/kubernetes-architecture-an-in-depth-exploration-4c625c65fa36",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2025-01-14",
+      "DisplayOrder": 24,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "deaef9a4-adc8-5204-a754-ac443ce5b79f",
+      "Version": 1,
+      "Slug": "common-pitfalls-in-net-development-and-how-to-avoid-them",
+      "Title": "Common Pitfalls in .NET Development and How to Avoid Them",
+      "Description": "A review of common .NET mistakes that undermine performance, reliability, and maintainability, with practical guidance for avoiding them.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/common-pitfalls-in-net-development-and-how-to-avoid-them-91854cb6a014",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2025-01-10",
+      "DisplayOrder": 25,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "cac337a5-c840-53f9-9d76-1e4306dd9dd7",
+      "Version": 1,
+      "Slug": "data-structures-in-c",
+      "Title": "Data Structures in C#",
+      "Description": "A practical comparison of core and concurrent C# data structures, their performance characteristics, and the workloads each collection best supports.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/data-structures-in-c-f88c310227af",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2025-01-03",
+      "DisplayOrder": 26,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "c88ee3d2-140f-5373-98e6-c386a3d2cb4a",
+      "Version": 1,
+      "Slug": "microservices-at-scale-docker-swarm-s-load-balancing-and-raft-consensus-mechanisms",
+      "Title": "Microservices at Scale: Docker Swarm’s Load Balancing and Raft Consensus Mechanisms",
+      "Description": "How Docker Swarm uses service discovery, load balancing, and Raft consensus to coordinate scalable, fault-tolerant microservice deployments.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/microservices-at-scale-docker-swarms-load-balancing-and-raft-consensus-mechanisms-6a90af924e98",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2025-01-03",
+      "DisplayOrder": 27,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "a9d460d5-ca4f-5e01-af5e-a252947efc0b",
+      "Version": 1,
+      "Slug": "cloud-computing-vs-serverless-computing",
+      "Title": "Cloud Computing vs. Serverless Computing",
+      "Description": "A comparison of traditional cloud and serverless models across infrastructure control, scaling, operational effort, cost, and suitable workloads.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/cloud-computing-vs-serverless-computing-1acf8324b5eb",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2024-12-27",
+      "DisplayOrder": 28,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "4ade368e-19b3-561e-a8ff-1fb756d63b18",
+      "Version": 1,
+      "Slug": "cloud-computing-and-its-ontology",
+      "Title": "Cloud Computing and Its Ontology",
+      "Description": "An overview of cloud computing concepts and the vocabulary that connects service models, deployment models, resources, providers, and consumers.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/cloud-computing-and-its-ontology-fe64dc1adea3",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2024-12-27",
+      "DisplayOrder": 29,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "1ccab96d-fd14-5d0e-806b-bc7a0de1c181",
+      "Version": 1,
+      "Slug": "c-multithreading-and-concurrency-a-comprehensive-overview",
+      "Title": "C# Multithreading and Concurrency: A Comprehensive Overview",
+      "Description": "A foundation in C# concurrency and multithreading, explaining how applications coordinate multiple operations while staying responsive and correct.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/c-multithreading-and-concurrency-a-comprehensive-overview-08b0734a7a0e",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2024-11-21",
+      "DisplayOrder": 30,
+      "FeaturedOrder": null
+    },
+    {
+      "ID": "3e643f4e-2a79-505a-aadc-a0dbdda9ffde",
+      "Version": 1,
+      "Slug": "message-queues-operational-models-features-and-comparative-analysis",
+      "Title": "Message Queues: Operational Models, Features, and Comparative Analysis",
+      "Description": "A comparison of message-queue models and features for reliable, decoupled communication between independently deployable microservices.",
+      "MediumURL": "https://medium.com/@nikoo.asadnejad.work/message-queues-operational-models-features-and-comparative-analysis-e5b0299cc47b",
+      "Body": "",
+      "Image": {},
+      "Metadata": {
+        "Tags": []
+      },
+      "Type": "Normal",
+      "Status": "Published",
+      "PublishedOn": "2024-11-21",
+      "DisplayOrder": 31,
+      "FeaturedOrder": null
+    }
+  ],
+  "Skills": [
+    {
+      "ID": "cceb32ed-f73f-5771-9701-18160bf14744",
+      "Version": 1,
+      "Name": "Python",
+      "IconKey": "python",
+      "Level": null
+    },
+    {
+      "ID": "6d0e5e32-f629-53f7-8147-1f583c3abae2",
+      "Version": 1,
+      "Name": "FastAPI",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "a7c8381b-6050-571e-b1f7-f4ce2644075e",
+      "Version": 1,
+      "Name": "LangChain",
+      "IconKey": "langchain",
+      "Level": null
+    },
+    {
+      "ID": "bfdbd12a-7407-5eb7-b79d-ef633effb480",
+      "Version": 1,
+      "Name": "Ollama",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "805fafa4-283d-5050-82f1-bd1864c69e22",
+      "Version": 1,
+      "Name": "Qwen",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "1c21cb91-381a-5d73-b90e-e9f9ab5d4789",
+      "Version": 1,
+      "Name": "RAG",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "a1cffa54-1b37-5555-ac27-17398b3c2923",
+      "Version": 1,
+      "Name": "Qdrant",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "eb6f1458-bd0f-5074-aebb-a8667a8166dd",
+      "Version": 1,
+      "Name": "PostgreSQL",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "f2959604-8139-5cbf-a9b3-2bd3e4365301",
+      "Version": 1,
+      "Name": "BM25",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "738ee065-a372-5546-acd5-6313c8950ea9",
+      "Version": 1,
+      "Name": "RRF",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "dc833ad2-42f6-5cd7-aef7-1baee553e0e9",
+      "Version": 1,
+      "Name": "Evaluation",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "5baf56d0-6f61-529b-b569-407d7452fdfd",
+      "Version": 1,
+      "Name": "Bi-encoder",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "1a921dbe-feea-566f-88cc-4e9c8ad6e67f",
+      "Version": 1,
+      "Name": "Cross-encoder",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "121297f4-5f3e-5577-a20f-4a9c83abfec1",
+      "Version": 1,
+      "Name": "Reranking",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "166d6704-2041-567a-8392-6598bb4b189b",
+      "Version": 1,
+      "Name": "RAG Pipeline",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "138bf835-7efa-564f-8746-70d6de494a20",
+      "Version": 1,
+      "Name": "Dense Vectors",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "6605f52f-b88f-54c4-8bfc-a4efae046fa5",
+      "Version": 1,
+      "Name": "Sparse Vectors",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "2501323a-9cfb-52fa-b922-b0327749c364",
+      "Version": 1,
+      "Name": "LangGraph",
+      "IconKey": "langgraph",
+      "Level": null
+    },
+    {
+      "ID": "eeb85581-b63f-58e8-8a91-16210906916d",
+      "Version": 1,
+      "Name": "OpenHands",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "bf85c163-3ccd-5174-84a4-de6850da9b16",
+      "Version": 1,
+      "Name": "ACP",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "cda0683e-a258-5812-8dc4-35a73feebbae",
+      "Version": 1,
+      "Name": "Docker",
+      "IconKey": "docker",
+      "Level": null
+    },
+    {
+      "ID": "b8ed3dd7-67cf-5f48-90d8-3583dc81322b",
+      "Version": 1,
+      "Name": "Codex",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "feb5b2fa-e11e-5cf8-8f4e-e1eb31bc950a",
+      "Version": 1,
+      "Name": "Pydantic",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "985322e4-05b2-5d7e-8842-22f2dd275544",
+      "Version": 1,
+      "Name": "Gitleaks",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "ad111e4c-295a-5035-b687-ee89c57fa3c2",
+      "Version": 1,
+      "Name": "C#",
+      "IconKey": "csharp",
+      "Level": null
+    },
+    {
+      "ID": "57363a09-0ccf-553d-bd0d-c2a24b0c0c37",
+      "Version": 1,
+      "Name": ".NET",
+      "IconKey": "dotnet",
+      "Level": null
+    },
+    {
+      "ID": "b6636336-0b6b-5ca5-b779-07e3bac39023",
+      "Version": 1,
+      "Name": "RabbitMQ",
+      "IconKey": "rabbitmq",
+      "Level": null
+    },
+    {
+      "ID": "ce7954bc-912b-5f62-856e-4c16e40db722",
+      "Version": 1,
+      "Name": "Microservices",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "e5b8d0ec-6659-5052-bf80-d93e0cda7adf",
+      "Version": 1,
+      "Name": ".NET 10",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "f00c30e1-5fae-52a0-ad72-373138137d20",
+      "Version": 1,
+      "Name": "Concurrency",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "7dcceef1-328a-586a-88cc-7f2e381ce950",
+      "Version": 1,
+      "Name": "TPL Dataflow",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "943bf086-60e8-5fc7-b055-1a93a8e71110",
+      "Version": 1,
+      "Name": "Channels",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "74d5c35c-6a9f-5d29-8cd6-41dab8b8505d",
+      "Version": 1,
+      "Name": "SemaphoreSlim",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "1860ec57-f62c-5a20-a943-69208d6bf85b",
+      "Version": 1,
+      "Name": "OpenTelemetry",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "916a4749-f7a5-5131-8c4d-700497068886",
+      "Version": 1,
+      "Name": "Observability",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "a21ce792-a2ae-5042-82a4-79f5b4800661",
+      "Version": 1,
+      "Name": "LCEL",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "f79dfc9f-cc8a-5bb0-86d9-2065779bf124",
+      "Version": 1,
+      "Name": "Agentic AI",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "ab825e53-05be-593f-a611-057d497ee7f0",
+      "Version": 1,
+      "Name": "Bash",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "15f6d64d-d4b7-591a-b825-d5b961e83139",
+      "Version": 1,
+      "Name": "Linux",
+      "IconKey": "linux",
+      "Level": null
+    },
+    {
+      "ID": "4abd773f-0c52-5302-8deb-7c4f0c2282f8",
+      "Version": 1,
+      "Name": "Automation",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "a80367de-5e35-5380-ad64-67b648f43781",
+      "Version": 1,
+      "Name": "Kibana",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "7ee1325d-5863-582c-8203-4ff1345bc619",
+      "Version": 1,
+      "Name": "OpenAPI",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "9ea80053-33d7-5507-9784-1aa5d42d8fe2",
+      "Version": 1,
+      "Name": "MCP",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "3c95a1d4-a87d-5188-a0b8-91898b89e2e4",
+      "Version": 1,
+      "Name": "FastMCP",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "42fd505e-c374-5674-8a15-8f2fce40eccc",
+      "Version": 1,
+      "Name": "HTTPX",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "b118cdfd-40df-59e4-97fe-97b9986f1374",
+      "Version": 1,
+      "Name": "AI",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "90fb4fba-286f-50c2-bc92-15089d1219af",
+      "Version": 1,
+      "Name": "Code Review",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "0aa74fe8-d22d-5585-a35e-898ebdc65b21",
+      "Version": 1,
+      "Name": "Kubernetes",
+      "IconKey": "kubernetes",
+      "Level": null
+    },
+    {
+      "ID": "f6ef5d90-a96f-5307-afca-3840b80b5029",
+      "Version": 1,
+      "Name": "Graceful Shutdown",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "5ff41fe9-6b14-5d1b-8905-4d2fa165c3b4",
+      "Version": 1,
+      "Name": "DDD",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "2f6a8d23-6018-5582-adf1-be254809ddc4",
+      "Version": 1,
+      "Name": "CQRS",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "af9ce8c0-2aa9-55f4-8598-1f8c291dd425",
+      "Version": 1,
+      "Name": "Shell",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "1ccefd53-2783-592e-a9cc-e86edb88c08d",
+      "Version": 1,
+      "Name": "System Administration",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "0edde488-c75e-50d0-8380-014a76c7ee91",
+      "Version": 1,
+      "Name": "LPIC",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "4f8d93de-6b49-5886-be8d-b0181582ee9d",
+      "Version": 1,
+      "Name": "Design Patterns",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "65a817a5-b9b4-539d-9c57-ce33728d594b",
+      "Version": 1,
+      "Name": "OOP",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "aa30d7c0-ca25-580e-8d98-bd6d7725aeab",
+      "Version": 1,
+      "Name": "Scripting",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "d401306a-97d7-5251-829f-471140cf316a",
+      "Version": 1,
+      "Name": "NFS",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "281adffc-7f40-5733-b50d-5be5103f8578",
+      "Version": 1,
+      "Name": "SQL Server",
+      "IconKey": "sqlserver",
+      "Level": null
+    },
+    {
+      "ID": "3119e8ff-a435-5d1d-92aa-4ac5ccab4319",
+      "Version": 1,
+      "Name": "Entity Framework",
+      "IconKey": "entityframework",
+      "Level": null
+    },
+    {
+      "ID": "2dbdc059-ce28-5543-896f-dd51d88ec1a0",
+      "Version": 1,
+      "Name": "Redis",
+      "IconKey": "redis",
+      "Level": null
+    },
+    {
+      "ID": "99ebe6ff-1e73-58d6-a652-229b9cb33fd7",
+      "Version": 1,
+      "Name": "MongoDB",
+      "IconKey": "mongodb",
+      "Level": null
+    },
+    {
+      "ID": "b1643352-d920-59ad-b85f-dc8e26196874",
+      "Version": 1,
+      "Name": "Elasticsearch",
+      "IconKey": "elasticsearch",
+      "Level": null
+    },
+    {
+      "ID": "ab1657f0-ad99-54ff-8206-3a341a3ec655",
+      "Version": 1,
+      "Name": "Go",
+      "IconKey": "go",
+      "Level": "Foundational"
+    },
+    {
+      "ID": "4ada94af-a4b5-5130-8e45-a996842f2871",
+      "Version": 1,
+      "Name": "Git",
+      "IconKey": "git",
+      "Level": null
+    },
+    {
+      "ID": "96f94f75-7448-5435-b62a-d28b2da8cbc5",
+      "Version": 1,
+      "Name": "JavaScript",
+      "IconKey": "javascript",
+      "Level": "Foundational"
+    },
+    {
+      "ID": "fc79d9d3-e6cb-5e25-a8bb-7bb157872038",
+      "Version": 1,
+      "Name": "SQL",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "a911c364-a317-5be6-ae3d-b0da9f45f690",
+      "Version": 1,
+      "Name": "Bash scripting",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "9836a9a7-81d6-5a7a-86f1-cede59c00d2a",
+      "Version": 1,
+      "Name": "Software engineering",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "54206cc4-f378-5bde-9090-449b56800aff",
+      "Version": 1,
+      "Name": "system design",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "f1ff5903-c4e3-57b0-98cc-01f81c6c74a0",
+      "Version": 1,
+      "Name": "software architecture",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "01235237-050d-53f1-9507-d43b01bef183",
+      "Version": 1,
+      "Name": "distributed systems",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "56522fea-ee0b-541f-abbe-595dad495381",
+      "Version": 1,
+      "Name": "event-driven architecture",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "0798a52b-4436-528e-bf7e-08d48f7ec81b",
+      "Version": 1,
+      "Name": "event sourcing",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "084a17c4-8d7d-588c-a4d5-ebf2fff12cad",
+      "Version": 1,
+      "Name": "clean architecture",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "7d5421d7-121a-5458-8ebc-add00892be18",
+      "Version": 1,
+      "Name": "modular monolith",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "309758a2-34b5-5363-b1ca-12fdd22ea42e",
+      "Version": 1,
+      "Name": "SOA",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "0ce1efff-0026-5c78-9d52-2420217d9314",
+      "Version": 1,
+      "Name": "SOLID",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "28d33583-e920-5ced-bcdc-c5fbf150dc8b",
+      "Version": 1,
+      "Name": "ASP.NET Core",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "92985f09-5902-586a-a4c9-a4df04dbcbf9",
+      "Version": 1,
+      "Name": "REST APIs",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "01777e37-a38f-5f82-8e1d-663bdc300b09",
+      "Version": 1,
+      "Name": "gRPC",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "944ceec6-71d1-54a6-a612-49573d7c81dc",
+      "Version": 1,
+      "Name": "SignalR",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "d2eaeb78-58e4-571e-b38e-b7976439a46b",
+      "Version": 1,
+      "Name": "YARP",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "b6152160-ba9e-5c97-b99a-6261f9004b26",
+      "Version": 1,
+      "Name": "Ocelot",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "fbe60423-00df-56c0-a2e6-0fe29d8b000d",
+      "Version": 1,
+      "Name": "MVC",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "f34fab25-a378-504f-a381-00d76076f4ae",
+      "Version": 1,
+      "Name": "WCF",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "6a0136e0-3135-5ffa-b3f0-24795bf015c3",
+      "Version": 1,
+      "Name": "GraphQL",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "9710ee00-6850-51c2-96c4-a054bf823db5",
+      "Version": 1,
+      "Name": "Quartz",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "9efb3e37-3578-5638-8c2b-f1a7223977ee",
+      "Version": 1,
+      "Name": "asynchronous programming",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "667abd95-cebc-54f0-b865-e96f3ea3d970",
+      "Version": 1,
+      "Name": "Large Language Models (LLMs)",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "51d32524-8d65-5d5f-8591-89caec0f64fe",
+      "Version": 1,
+      "Name": "AI agents",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "e762acbc-bff5-5d13-b1d5-64dac64da3cc",
+      "Version": 1,
+      "Name": "AI automation",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "42650ecf-9487-535d-8328-93b2e473cb5f",
+      "Version": 1,
+      "Name": "agentic workflows",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "0710bd34-ea14-5eda-8e5b-9077b9fbafd9",
+      "Version": 1,
+      "Name": "AI agent skills",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "51700801-787a-5072-a79e-656474cabeea",
+      "Version": 1,
+      "Name": "hybrid retrieval",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "fa30ec46-e21d-5485-801a-3a7fbaa1f4e3",
+      "Version": 1,
+      "Name": "RAG evaluation",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "36a55b74-fc01-5128-9773-53b2678174c9",
+      "Version": 1,
+      "Name": "Claude Code",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "fbc7872c-2412-5e2d-9920-58e2c1f20e6c",
+      "Version": 1,
+      "Name": "Cursor",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "f18e5df5-be41-5bd1-819b-2bd87dfa66e8",
+      "Version": 1,
+      "Name": "ELK Stack",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "06cf83f6-98de-54fb-80ca-2bc03ebe4fc8",
+      "Version": 1,
+      "Name": "Grafana",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "5ade8a19-a78b-5180-9bab-9ba962a55ea3",
+      "Version": 1,
+      "Name": "Prometheus",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "b37d6f77-fd70-5548-a972-ab64fa0a738f",
+      "Version": 1,
+      "Name": "Seq",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "50a09191-ece1-5369-ba67-9bf01d1fba8a",
+      "Version": 1,
+      "Name": "distributed tracing",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "1e8dbdd4-cc2d-5b0a-9381-c387bba635ad",
+      "Version": 1,
+      "Name": "health checks",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "e9fe947f-d31f-557a-bf51-dfc2922b1270",
+      "Version": 1,
+      "Name": "performance optimization",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "c5799efa-c759-5357-a366-429fd5a10f4e",
+      "Version": 1,
+      "Name": "CI/CD (continuous integration and continuous delivery)",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "cae30be6-6b94-5187-99ac-df9841e3ef08",
+      "Version": 1,
+      "Name": "xUnit",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "be8e6e98-fce9-5cd0-83fa-96ed576b7fde",
+      "Version": 1,
+      "Name": "unit testing",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "9693850f-409a-5196-9224-f392b9d223d4",
+      "Version": 1,
+      "Name": "architectural testing",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "2bdc9a85-d2a1-56b9-9bb2-876dd34b419c",
+      "Version": 1,
+      "Name": "TDD",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "fad4b7ba-17e1-5254-87e2-638656818af4",
+      "Version": 1,
+      "Name": "HTML",
+      "IconKey": "",
+      "Level": null
+    },
+    {
+      "ID": "1daa5c8d-a0d6-5ee1-84fd-5a5e58acf91a",
+      "Version": 1,
+      "Name": "CSS",
+      "IconKey": "",
+      "Level": null
+    }
+  ],
+  "Resume": {
+    "ID": "027f762a-5da9-5966-b89b-e9d094f3b5c4",
+    "Version": 1,
+    "Summary": [
+      "Senior Software Engineer with 5+ years of experience building scalable, business-critical applications using **C#/.NET**. Strong background in **system design**, **software architecture**, **distributed systems**, microservices, event-driven architecture, Domain-Driven Design (DDD), and Command Query Responsibility Segregation (CQRS), with a focus on performance, reliability, and maintainability. Experienced in production observability using **OpenTelemetry**, ELK, and Grafana.",
+      "Combining software engineering with practical AI solutions, I develop **AI agent skills** and custom tools for production incident investigation and financial discrepancy analysis, and automate development workflows using **autonomous coding agents**.",
+      "Beyond the Microsoft ecosystem, I have knowledge of **Python**, foundational knowledge of Go, and familiarity with Linux, Docker, **Kubernetes**, and cloud-native technologies. My personal projects include **LLM-powered applications** and AI agents built with **LangChain** and **LangGraph**, as well as Model Context Protocol (MCP) tools. My security-focused **Retrieval-Augmented Generation (RAG)** system uses Qdrant, hybrid retrieval with dense vector search and sparse BM25 retrieval, **cross-encoder reranking**, and retrieval and generation evaluation. I use Claude Code, Cursor, and Codex to streamline software delivery.",
+      "Currently pursuing a **Master’s degree in Software Engineering** with a strong interest in **AI research**. Passionate about solving complex engineering challenges, exploring emerging technologies, and delivering meaningful business value."
+    ],
+    "CVDocumentURL": "/assets/nikoo-asadnejad-cv.pdf",
+    "CVPreviewURL": "/assets/nikoo-asadnejad-cv-preview.html",
+    "ProjectIDs": [
+      "671e2a37-792b-54da-a588-89f32916d2b3",
+      "e7f28b06-a916-5c19-8d14-a65db93e3cf8",
+      "816410d2-e27e-5c25-a603-6e0104a6d684",
+      "5648c9c4-ddd1-5f49-802e-f96062ac16db",
+      "45721385-4e4b-53c0-944f-40680c689045",
+      "a008eeac-9ace-5296-81f5-8632d7e55316",
+      "0b40108f-e46b-5ceb-af48-622a7c425465"
+    ],
+    "Experiences": [
+      {
+        "ID": "6efeafd5-2c65-5b1e-8c59-f39a3aaebb72",
+        "StartDate": "2022-10",
+        "EndDate": null,
+        "CompanyName": "Fly Today",
+        "CompanyDescription": "One of Iran’s leading travel technology companies, with a team of up to 400 employees, connecting travelers to 900+ airlines and 2.5M hotels worldwide through a unified booking platform. Its platform recorded 300M+ website visits and 110% growth in new-user registrations in 2024–25.",
+        "CompanyLogoURL": "/assets/companies/flytoday.jpeg",
+        "CompanyURL": "https://www.flytoday.ir/",
+        "JobTitle": "Senior Backend Engineer",
+        "Achievements": [
+          "Owned the end-to-end delivery of train, bus, and activities booking systems and hotel recommendation systems, from requirements analysis and architecture design through development, deployment, monitoring, and maintenance.",
+          "Designed and developed scalable systems using **Clean Architecture**, **DDD**, **CQRS**, **microservices**, **Service-Oriented Architecture (SOA)**, and **modular monoliths**, with **gRPC**, **RabbitMQ**, **SignalR**, **YARP**, and **Ocelot**.",
+          "Designed a financial ledger system using **Event Sourcing**, focusing on transaction traceability, consistency, and auditability.",
+          "Improved API throughput and performance through **Redis** and in-memory caching, asynchronous and parallel programming, SQL query optimization, and **MongoDB** indexing.",
+          "Implemented an external wallet system using the **Chain of Responsibility**, **Strategy**, and **Factory** design patterns, focusing on extensibility and maintainability.",
+          "Implemented fuzzy and semantic hotel search using **Elasticsearch** to improve search relevance.",
+          "Enhanced observability and reliability using **OpenTelemetry**, **ELK**, **Prometheus**, distributed tracing, metrics, health checks, retry policies, and circuit breakers.",
+          "Designed **CI/CD pipelines**, containerized applications with **Docker**, and developed unit and architectural tests to ensure code quality and architectural consistency.",
+          "Developed **AI agent skills** and custom tools for production incident investigation and financial discrepancy analysis. Automated troubleshooting using **Elasticsearch**, **OpenTelemetry**, and **Seq** logs, application pool health checks, and dependency monitoring; correlated financial transaction and supplier logs in Elasticsearch to identify discrepancies and potential root causes.",
+          "Automated development workflows using **AI coding agents** with specialized skills to retrieve tasks, plan implementations, post comments and notify assignees when clarification is needed, implement changes, create pull requests, and address review feedback from **Grok**. Built an **observer agent** to monitor agent health and report task progress, completed work, and execution status.",
+          "Conducted **code reviews** and **mentored junior developers**."
+        ],
+        "DisplayOrder": 0
+      },
+      {
+        "ID": "ba7db973-9f47-5cf1-9345-5431212a5073",
+        "StartDate": "2021-08",
+        "EndDate": "2022-10",
+        "CompanyName": "Kahkeshan Group of Companies | Karan",
+        "CompanyDescription": "An enterprise technology and cybersecurity company within Kahkeshan Group, building software, hardware, and information security solutions for businesses and organizations.",
+        "CompanyLogoURL": "/assets/companies/kahkeshan.jpeg",
+        "CompanyURL": "http://www.kahkeshandana.com/",
+        "JobTitle": "Backend Engineer",
+        "Achievements": [
+          "Developed new features and refactored legacy APIs in the Karan project (12 microservices) using **ASP.NET Core**, **SQL Server**, **Redis**, and **MongoDB**.",
+          "Deployed and maintained a web crawler application and Telegram bots on **Linux** servers.",
+          "Optimized search queries, achieving **3× faster performance**.",
+          "Designed and implemented a multi-gateway payment service using the **Factory** pattern for flexible payment integrations.",
+          "Built a JobAlert matching service using **RabbitMQ** and **Quartz** jobs to automatically match resumes with relevant job ads based on skills and requirements."
+        ],
+        "DisplayOrder": 1
+      },
+      {
+        "ID": "78c9db7d-650a-5978-b987-47bece149018",
+        "StartDate": "2018-09",
+        "EndDate": "2022-10",
+        "CompanyName": "Kahkeshan Group of Companies | Karan",
+        "CompanyDescription": "",
+        "CompanyLogoURL": "/assets/companies/kahkeshan.jpeg",
+        "CompanyURL": "http://www.kahkeshandana.com/",
+        "JobTitle": "Software Support and QA Specialist",
+        "Achievements": [],
+        "DisplayOrder": 2
+      }
+    ],
+    "Education": [
+      {
+        "ID": "a04dde5b-4ae0-5141-bb13-52a3c2241364",
+        "StartDate": "2024",
+        "EndDate": null,
+        "InstitutionName": "Azad University, Science and Research Branch",
+        "FieldOfStudy": "Software Engineering",
+        "DegreeLevel": "Master",
+        "DisplayOrder": 0
+      },
+      {
+        "ID": "55e6cc2d-e293-5a6a-8044-c589211bdd8b",
+        "StartDate": "2018",
+        "EndDate": "2022",
+        "InstitutionName": "Azad University, Tehran North Branch",
+        "FieldOfStudy": "Software Engineering",
+        "DegreeLevel": "Bachelor",
+        "DisplayOrder": 1
+      }
+    ],
+    "Courses": [
+      {
+        "ID": "81927aa3-760e-5e98-bfb0-66bf732ae372",
+        "Title": "AI for Developers Conference",
+        "ProviderName": "Dubai World Trade Centre",
+        "IssuedOn": "2025-10",
+        "DurationHours": null,
+        "Topics": "Certificate of attendance as a delegate at GITEX Global.",
+        "CredentialKind": "Attendance",
+        "CertificateImageURL": "/assets/certificates/ai-for-developers-conference.jpeg",
+        "CertificateDocumentURL": "/assets/certificates/ai-for-developers-conference.jpeg",
+        "DisplayOrder": 0
+      },
+      {
+        "ID": "a5821f70-5e1f-557b-a11a-b5c88961a0f5",
+        "Title": "Docker and Kubernetes",
+        "ProviderName": "CanDo",
+        "IssuedOn": "2025-03",
+        "DurationHours": 60,
+        "Topics": "Docker, Docker Swarm, Kubernetes",
+        "CredentialKind": "",
+        "CertificateImageURL": "/assets/certificates/docker-kubernetes-preview.jpg",
+        "CertificateDocumentURL": "/assets/certificates/docker-kubernetes.pdf",
+        "DisplayOrder": 1
+      },
+      {
+        "ID": "923e74eb-30c5-513f-9cb7-39242b2253fe",
+        "Title": "LPIC-2",
+        "ProviderName": "Arjang",
+        "IssuedOn": "2024-07",
+        "DurationHours": 50,
+        "Topics": "Linux kernel, systemd, NGINX",
+        "CredentialKind": "",
+        "CertificateImageURL": "/assets/certificates/lpic-2.jpeg",
+        "CertificateDocumentURL": "/assets/certificates/lpic-2.jpeg",
+        "DisplayOrder": 2
+      },
+      {
+        "ID": "1c87aaba-c78b-5abb-addc-b73333b54677",
+        "Title": "LPIC-1",
+        "ProviderName": "CanDo",
+        "IssuedOn": "2024-04",
+        "DurationHours": 45,
+        "Topics": "Linux commands, Bash scripts",
+        "CredentialKind": "",
+        "CertificateImageURL": "/assets/certificates/lpic-1-preview.jpg",
+        "CertificateDocumentURL": "/assets/certificates/lpic-1.pdf",
+        "DisplayOrder": 3
+      },
+      {
+        "ID": "ce7512c2-890c-5459-836e-636856ddc2d8",
+        "Title": "ASP.NET Core",
+        "ProviderName": "Kahkeshan Noor",
+        "IssuedOn": "2021-11",
+        "DurationHours": 15,
+        "Topics": ".NET Core, REST APIs",
+        "CredentialKind": "",
+        "CertificateImageURL": "/assets/certificates/asp-net-core-preview.jpg",
+        "CertificateDocumentURL": "/assets/certificates/asp-net-core.pdf",
+        "DisplayOrder": 4
+      },
+      {
+        "ID": "0f732790-8e6f-5aa8-9772-41d314fd51a2",
+        "Title": "MCSA Web Applications",
+        "ProviderName": "Kahkeshan Noor",
+        "IssuedOn": "2020-08",
+        "DurationHours": 140,
+        "Topics": "C#, .NET, ASP.NET, MVC",
+        "CredentialKind": "",
+        "CertificateImageURL": "/assets/certificates/mcsa-web-applications-preview.jpg",
+        "CertificateDocumentURL": "/assets/certificates/mcsa-web-applications.pdf",
+        "DisplayOrder": 5
+      },
+      {
+        "ID": "ce127159-18e5-544e-8881-da2f39b50c3e",
+        "Title": "Web Design",
+        "ProviderName": "Tehran Institute of Technology",
+        "IssuedOn": "2019-04",
+        "DurationHours": 80,
+        "Topics": "HTML, CSS, JavaScript, jQuery",
+        "CredentialKind": "",
+        "CertificateImageURL": "",
+        "CertificateDocumentURL": "",
+        "DisplayOrder": 6
+      }
+    ],
+    "Links": [
+      {
+        "ID": "8b6cebb7-c34f-5661-9474-d63693dd3d11",
+        "Title": "GitHub",
+        "URL": "https://github.com/Nikoo-Asadnejad",
+        "IconKey": "github",
+        "DisplayOrder": 0
+      },
+      {
+        "ID": "934565cc-e54d-52d9-907d-b24c9b4a468a",
+        "Title": "LinkedIn",
+        "URL": "https://www.linkedin.com/in/nikoo-asadnejad-84611b180/",
+        "IconKey": "linkedin",
+        "DisplayOrder": 1
+      },
+      {
+        "ID": "e966bdb9-509c-5d90-9489-cdad229c1db0",
+        "Title": "Medium",
+        "URL": "https://medium.com/@nikoo.asadnejad.work",
+        "IconKey": "medium",
+        "DisplayOrder": 2
+      }
+    ],
+    "Languages": [
+      {
+        "ID": "644dd192-dfa8-5b64-ae13-74e71d5727f0",
+        "Name": "English",
+        "Proficiency": "Professional",
+        "DisplayOrder": 0
+      },
+      {
+        "ID": "661988c7-6a8d-5e6d-99a6-aa281c881f32",
+        "Name": "French (Français)",
+        "Proficiency": "Basic",
+        "DisplayOrder": 1
+      }
+    ],
+    "SkillGroups": [
+      {
+        "ID": "31988aec-2bc8-5f3c-b4ad-8f093409b724",
+        "Name": "Languages",
+        "SkillIDs": [
+          "ad111e4c-295a-5035-b687-ee89c57fa3c2",
+          "fc79d9d3-e6cb-5e25-a8bb-7bb157872038",
+          "cceb32ed-f73f-5771-9701-18160bf14744",
+          "ab1657f0-ad99-54ff-8206-3a341a3ec655",
+          "96f94f75-7448-5435-b62a-d28b2da8cbc5",
+          "a911c364-a317-5be6-ae3d-b0da9f45f690"
+        ],
+        "DisplayOrder": 0
+      },
+      {
+        "ID": "3da02b82-6f20-559d-b1cb-febbec6770b5",
+        "Name": "Architecture & Design",
+        "SkillIDs": [
+          "9836a9a7-81d6-5a7a-86f1-cede59c00d2a",
+          "54206cc4-f378-5bde-9090-449b56800aff",
+          "f1ff5903-c4e3-57b0-98cc-01f81c6c74a0",
+          "01235237-050d-53f1-9507-d43b01bef183",
+          "ce7954bc-912b-5f62-856e-4c16e40db722",
+          "56522fea-ee0b-541f-abbe-595dad495381",
+          "5ff41fe9-6b14-5d1b-8905-4d2fa165c3b4",
+          "2f6a8d23-6018-5582-adf1-be254809ddc4",
+          "0798a52b-4436-528e-bf7e-08d48f7ec81b",
+          "084a17c4-8d7d-588c-a4d5-ebf2fff12cad",
+          "7d5421d7-121a-5458-8ebc-add00892be18",
+          "309758a2-34b5-5363-b1ca-12fdd22ea42e",
+          "0ce1efff-0026-5c78-9d52-2420217d9314",
+          "65a817a5-b9b4-539d-9c57-ce33728d594b",
+          "4f8d93de-6b49-5886-be8d-b0181582ee9d"
+        ],
+        "DisplayOrder": 1
+      },
+      {
+        "ID": "017fdc0e-d7ac-5003-b009-148e6f0beecd",
+        "Name": "Backend & Communication",
+        "SkillIDs": [
+          "57363a09-0ccf-553d-bd0d-c2a24b0c0c37",
+          "28d33583-e920-5ced-bcdc-c5fbf150dc8b",
+          "3119e8ff-a435-5d1d-92aa-4ac5ccab4319",
+          "6d0e5e32-f629-53f7-8147-1f583c3abae2",
+          "92985f09-5902-586a-a4c9-a4df04dbcbf9",
+          "01777e37-a38f-5f82-8e1d-663bdc300b09",
+          "944ceec6-71d1-54a6-a612-49573d7c81dc",
+          "b6636336-0b6b-5ca5-b779-07e3bac39023",
+          "d2eaeb78-58e4-571e-b38e-b7976439a46b",
+          "b6152160-ba9e-5c97-b99a-6261f9004b26",
+          "fbe60423-00df-56c0-a2e6-0fe29d8b000d",
+          "f34fab25-a378-504f-a381-00d76076f4ae",
+          "6a0136e0-3135-5ffa-b3f0-24795bf015c3",
+          "9710ee00-6850-51c2-96c4-a054bf823db5",
+          "9efb3e37-3578-5638-8c2b-f1a7223977ee",
+          "f00c30e1-5fae-52a0-ad72-373138137d20"
+        ],
+        "DisplayOrder": 2
+      },
+      {
+        "ID": "062db7ea-128c-5852-92e1-1448905c44da",
+        "Name": "Databases & Search",
+        "SkillIDs": [
+          "281adffc-7f40-5733-b50d-5be5103f8578",
+          "eb6f1458-bd0f-5074-aebb-a8667a8166dd",
+          "99ebe6ff-1e73-58d6-a652-229b9cb33fd7",
+          "2dbdc059-ce28-5543-896f-dd51d88ec1a0",
+          "b1643352-d920-59ad-b85f-dc8e26196874"
+        ],
+        "DisplayOrder": 3
+      },
+      {
+        "ID": "98c7056d-2bd7-537f-89fa-d817083f66e8",
+        "Name": "AI & Automation",
+        "SkillIDs": [
+          "667abd95-cebc-54f0-b865-e96f3ea3d970",
+          "51d32524-8d65-5d5f-8591-89caec0f64fe",
+          "e762acbc-bff5-5d13-b1d5-64dac64da3cc",
+          "42650ecf-9487-535d-8328-93b2e473cb5f",
+          "0710bd34-ea14-5eda-8e5b-9077b9fbafd9",
+          "1c21cb91-381a-5d73-b90e-e9f9ab5d4789",
+          "a7c8381b-6050-571e-b1f7-f4ce2644075e",
+          "2501323a-9cfb-52fa-b922-b0327749c364",
+          "a1cffa54-1b37-5555-ac27-17398b3c2923",
+          "51700801-787a-5072-a79e-656474cabeea",
+          "f2959604-8139-5cbf-a9b3-2bd3e4365301",
+          "121297f4-5f3e-5577-a20f-4a9c83abfec1",
+          "fa30ec46-e21d-5485-801a-3a7fbaa1f4e3",
+          "9ea80053-33d7-5507-9784-1aa5d42d8fe2",
+          "bfdbd12a-7407-5eb7-b79d-ef633effb480",
+          "36a55b74-fc01-5128-9773-53b2678174c9",
+          "fbc7872c-2412-5e2d-9920-58e2c1f20e6c",
+          "b8ed3dd7-67cf-5f48-90d8-3583dc81322b"
+        ],
+        "DisplayOrder": 4
+      },
+      {
+        "ID": "07c725c8-849f-5f61-bf62-7e49975215f0",
+        "Name": "Observability & Reliability",
+        "SkillIDs": [
+          "1860ec57-f62c-5a20-a943-69208d6bf85b",
+          "f18e5df5-be41-5bd1-819b-2bd87dfa66e8",
+          "06cf83f6-98de-54fb-80ca-2bc03ebe4fc8",
+          "5ade8a19-a78b-5180-9bab-9ba962a55ea3",
+          "b37d6f77-fd70-5548-a972-ab64fa0a738f",
+          "50a09191-ece1-5369-ba67-9bf01d1fba8a",
+          "1e8dbdd4-cc2d-5b0a-9381-c387bba635ad",
+          "e9fe947f-d31f-557a-bf51-dfc2922b1270"
+        ],
+        "DisplayOrder": 5
+      },
+      {
+        "ID": "9a1219b2-2179-50e8-8aea-669f9c8e6e92",
+        "Name": "DevOps & Testing",
+        "SkillIDs": [
+          "4ada94af-a4b5-5130-8e45-a996842f2871",
+          "c5799efa-c759-5357-a366-429fd5a10f4e",
+          "15f6d64d-d4b7-591a-b825-d5b961e83139",
+          "cda0683e-a258-5812-8dc4-35a73feebbae",
+          "0aa74fe8-d22d-5585-a35e-898ebdc65b21",
+          "cae30be6-6b94-5187-99ac-df9841e3ef08",
+          "be8e6e98-fce9-5cd0-83fa-96ed576b7fde",
+          "9693850f-409a-5196-9224-f392b9d223d4",
+          "2bdc9a85-d2a1-56b9-9bb2-876dd34b419c"
+        ],
+        "DisplayOrder": 6
+      },
+      {
+        "ID": "efc47c2f-1fa7-591f-b11c-0bcf7682672f",
+        "Name": "Web",
+        "SkillIDs": [
+          "fad4b7ba-17e1-5254-87e2-638656818af4",
+          "1daa5c8d-a0d6-5ee1-84fd-5a5e58acf91a",
+          "96f94f75-7448-5435-b62a-d28b2da8cbc5"
+        ],
+        "DisplayOrder": 7
+      }
+    ]
+  },
+  "CheatSheets": [
+    {
+      "ID": "1eeb14df-9339-5d71-8d2e-abdb0319b3f4",
+      "Version": 1,
+      "Slug": "linux",
+      "Title": "Linux Commands Cheat Sheet",
+      "ShortTitle": "Linux",
+      "Description": "A field guide to navigation, permissions, processes, systemd, networking, SSH, monitoring, the kernel, and boot management.",
+      "RepositoryURL": "https://github.com/Nikoo-Asadnejad/Linux-Commands-Cheat-Sheet",
+      "SourceCommit": "1d3c081578637b107b5c6c427b034066d500e19f",
+      "BodyMarkdown": "# Linux-Commands-Cheat-Sheet\n\nA collection of common Linux commands for system navigation, file management, networking, and more.\n\n## Table of Contents\n1. [Basic Commands](#basic-commands)\n2. [Operators](#operators)\n3. [File and Directory Management](#file-and-directory-management)\n4. [File Permissions](#file-permissions)\n5. [Screen](#screen)\n6. [Shutdown and Sleep](#shutdown_and_sleep)\n7. [User Management](#user-management)\n8. [Package Management](#package-management)\n9. [Cron Jobs and Scheduling](#cron-jobs-and-scheduling)\n10. [Process Management](#process-management)\n11. [System Monitoring](#system-monitoring)\n12. [Systemd Management](systemd-management)\n13. [Networking](#networking)\n14. [SSH Management](#ssh-management)\n15. [Mail Management](mail-management)\n16. [Kernel and Modules Management](#kernel-and-modules-management)\n17. [Boot, Bootloader (GRUB), and EFI Firmware](#boot-bootloader-grub-and-efi-firmware)\n\n---\n\n## Basic Commands\n\n| Command            | Description                         |\n|--------------------|-------------------------------------|\n| `pwd`              | Print the current working directory |\n| `ls`               | List files in the directory         |\n| `cd <directory>`   | Change directory                    |\n| `whoami`           | Display current user                |\n| `echo <text>`      | Print text to terminal              |\n| `history`          | Show command history                |\n\n---\n\n### System Information\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `uname -a`                                   | Display detailed system information (kernel, hostname, etc.)                |\n| `uname -r`                                   | Show the kernel version                                                     |\n| `hostname`                                   | Show or set the system hostname                                             |\n| `hostnamectl`                                | Display or set the system's hostname and related settings                   |\n| `uptime`                                     | Show how long the system has been running and system load                   |\n| `whoami`                                     | Display the current user                                                    |\n| `id`                                         | Show the current user’s ID and group information                            |\n| `who`                                        | Show who is currently logged into the system                                |\n| `w`                                          | Display who is logged in and what they are doing                            |\n| `date`                                       | Show or set the system date and time                                        |\n| `cal`                                        | Display a calendar for the current month                                    |\n| `df -h`                                      | Show disk space usage in human-readable format                              |\n| `du -h <directory>`                          | Display the disk usage of files and directories in human-readable format    |\n| `du -sh <directory>`                         | Display the total size of a directory                                       |\n| `top`                                        | Display real-time system resource usage and processes                       |\n| `free -h`                                    | Show memory usage in human-readable format                                  |\n| `lscpu`                                      | Display CPU architecture information                                        |\n| `lsblk`                                      | List information about block devices (disks, partitions)                    |\n| `dmesg`                                      | Display messages from the kernel ring buffer                                |\n| `lsusb`                                      | List information about USB devices                                          |\n| `lspci`                                      | List information about PCI devices                                          |\n| `uptime`                                     | Display the system’s uptime and load averages                               |\n| `last`                                       | Show the last logins of users                                               |\n| `uname -m`                                   | Show the machine hardware name (e.g., x86_64)                               |\n\n---\n\n## Operators\n\n| Operator        | Description                                                                 |\n|-----------------|-----------------------------------------------------------------------------|\n| `|` (Pipe)      | Pass the output of one command as input to another command (`ls | grep txt`) |\n| `>`             | Redirect output to a file, overwriting the file if it exists (`echo \"Hello\" > file.txt`) |\n| `>>`            | Redirect output to a file, appending if the file exists (`echo \"Hello\" >> file.txt`) |\n| `<`             | Redirect input from a file to a command (`sort < file.txt`)                 |\n| `2>`            | Redirect error output to a file (`command 2> error.log`)                    |\n| `2>&1`          | Redirect error output to standard output (`command > file.txt 2>&1`)        |\n| `&`             | Run a command in the background (`command &`)                               |\n| `&&`            | Run the next command only if the previous command succeeds (`command1 && command2`) |\n| `||`            | Run the next command only if the previous command fails (`command1 || command2`) |\n| `;`             | Run multiple commands in sequence (`command1; command2; command3`)          |\n| `$(command)`    | Command substitution: use the output of a command as an argument (`echo $(date)`) |\n| `&>`            | Redirect both standard output and error output to a file (`command &> output.log`) |\n\n___\n\n## File and Directory Management\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `ls`                                         | List files and directories in the current directory                         |\n| `ls -l`                                      | List files and directories with detailed information                        |\n| `ls -a`                                      | List all files, including hidden files                                      |\n| `cd <directory>`                             | Change to a specific directory                                              |\n| `cd ..`                                      | Move up one directory level                                                 |\n| `pwd`                                        | Display the current working directory                                       |\n| `mkdir <directory>`                          | Create a new directory                                                      |\n| `rmdir <directory>`                          | Remove an empty directory                                                   |\n| `rm <file>`                                  | Delete a file                                                               |\n| `rm -r <directory>`                          | Remove a directory and its contents recursively                             |\n| `rm -rf <directory>`                         | Forcefully remove a directory and its contents                              |\n| `cp <source> <destination>`                  | Copy files or directories                                                   |\n| `cp -r <source-directory> <destination>`     | Copy directories recursively                                                |\n| `mv <source> <destination>`                  | Move or rename files and directories                                        |\n| `touch <file>`                               | Create an empty file or update the timestamp of an existing file            |\n| `ln -s <target> <link>`                      | Create a symbolic link (soft link)                                          |\n| `ln <target> <link>`                         | Create a hard link                                                          |\n| `cat <file>`                                 | Display the contents of a file                                              |\n| `less <file>`                                | View the contents of a file page by page                                    |\n| `more <file>`                                | View the contents of a file page by page (older than `less`)                |\n| `head <file>`                                | Display the first 10 lines of a file                                        |\n| `tail <file>`                                | Display the last 10 lines of a file                                         |\n| `tail -f <file>`                             | Display the contents of a file in real-time (follow the file as it grows)   |\n| `find <directory> -name <filename>`          | Search for a file or directory by name                                      |\n| `find <directory> -type d -name <dirname>`   | Find directories matching a specific name                                   |\n| `find <directory> -type f -name <filename>`  | Find files matching a specific name                                         |\n| `grep \"<pattern>\" <file>`                    | Search for a specific pattern in a file                                     |\n| `grep -r \"<pattern>\" <directory>`            | Search for a pattern recursively in a directory                             |\n\n---\n\n## File Permissions\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `ls -l`                                      | List files and show their permissions, owner, and group                     |\n| `chmod <permissions> <file>`                 | Change the permissions of a file or directory                               |\n| `chmod 644 <file>`                           | Set read/write for owner and read-only for group and others                 |\n| `chmod 755 <directory>`                      | Set read/write/execute for owner, read/execute for group and others         |\n| `chown <owner>:<group> <file>`               | Change the owner and group of a file or directory                           |\n| `chown <owner> <file>`                       | Change the owner of a file                                                  |\n| `chgrp <group> <file>`                       | Change the group of a file                                                  |\n\n---\n\n## Screen\n\n| Command                      | Description                                         |\n|------------------------------|-----------------------------------------------------|\n| `screen`                     | Start a new screen session                          |\n| `screen -S <session_name>`    | Start a new screen session with a custom name       |\n| `screen -ls`                 | List all active screen sessions                     |\n| `screen -r <session_id>`      | Reattach to a detached screen session               |\n| `Ctrl + a + d`               | Detach from the current screen session               |\n| `screen -X -S <session_id> quit` | Force quit a screen session                     |\n| `Ctrl + a + k`               | Kill the current screen                             |\n| `screen -x <session_id>`      | Attach to a running session shared by multiple users|\n| `Ctrl + a + n`               | Switch to the next window in the screen session      |\n| `Ctrl + a + p`               | Switch to the previous window in the screen session  |\n| `Ctrl + a + c`               | Create a new window in the current screen session    |\n| `Ctrl + a + \"`               | List all windows in the current session              |\n\n___\n\n## Shutdown and Sleep\n\n| Command                      | Description                                           |\n|------------------------------|-------------------------------------------------------|\n| `shutdown now`               | Shut down the system immediately                      |\n| `shutdown -h now`            | Halt the system immediately                           |\n| `shutdown -r now`            | Restart the system immediately                        |\n| `shutdown -h +<time>`        | Schedule shutdown after a specified time (e.g., `+10` for 10 minutes) |\n| `shutdown -c`                | Cancel a scheduled shutdown                           |\n| `reboot`                     | Reboot the system                                     |\n| `halt`                       | Halt the system without powering it off               |\n| `systemctl poweroff`         | Power off the system                                  |\n| `systemctl reboot`           | Reboot the system                                     |\n| `systemctl suspend`          | Suspend the system (sleep mode)                       |\n| `systemctl hibernate`        | Hibernate the system                                  |\n| `systemctl hybrid-sleep`     | Hibernate and suspend the system                      |\n| `pm-suspend`                 | Suspend the system (if `pm-utils` is installed)       |\n| `pm-hibernate`               | Hibernate the system (if `pm-utils` is installed)     |\n| `pm-suspend-hybrid`          | Hibernate and suspend the system (if `pm-utils` is installed) |\n\n___\n\n## User Management\n\n| Command                                      | Description                                                       |\n|----------------------------------------------|-------------------------------------------------------------------|\n| `adduser <username>`                         | Create a new user with home directory and default shell            |\n| `useradd <username>`                         | Create a new user (minimal setup, no home directory by default)    |\n| `userdel <username>`                         | Delete a user account                                              |\n| `userdel -r <username>`                      | Delete a user account and their home directory                     |\n| `passwd <username>`                          | Change the password for a user                                     |\n| `chage -l <username>`                        | Display password aging information for a user                      |\n| `usermod -aG <groupname> <username>`         | Add a user to a group                                              |\n| `groups <username>`                          | List groups a user is part of                                      |\n| `id <username>`                              | Show user ID (UID), group ID (GID), and other group memberships    |\n| `deluser <username>`                         | Remove a user from the system                                      |\n| `deluser <username> <groupname>`             | Remove a user from a specific group                                |\n| `sudo <command>`                             | Execute a command as the superuser                                 |\n| `su <username>`                              | Switch to another user account (requires that user's password)     |\n| `who`                                        | Show who is logged in                                              |\n| `whoami`                                     | Display the current logged-in user                                 |\n| `last`                                       | Show last logins of users                                          |\n| `w`                                          | Display who is logged in and what they are doing                   |\n| `finger <username>`                          | Display detailed information about a user                          |\n| `getent passwd`                              | Display all users in the system                                    |\n| `vipw`                                       | Safely edit the `/etc/passwd` file (user accounts)                 |\n| `visudo`                                     | Safely edit the `/etc/sudoers` file                                |\n| `chown <owner>:<group> <file>`               | Change ownership of a file                                         |\n| `chmod <permissions> <file>`                 | Change file permissions                                            |\n\n---\n\n### Group Management\n\n| Command                                      | Description                                                       |\n|----------------------------------------------|-------------------------------------------------------------------|\n| `groupadd <groupname>`                       | Create a new group                                                 |\n| `groupdel <groupname>`                       | Delete a group                                                     |\n| `gpasswd -a <username> <groupname>`          | Add a user to a group (alternative to `usermod -aG`)               |\n| `gpasswd -d <username> <groupname>`          | Remove a user from a group                                         |\n| `newgrp <groupname>`                         | Switch to a new group for the current session                      |\n| `groups <username>`                          | Display the groups a user belongs to                               |\n| `getent group <groupname>`                   | Show group entry in `/etc/group`                                   |\n\n---\n\n### Account and Session Management\n\n| Command                                      | Description                                                       |\n|----------------------------------------------|-------------------------------------------------------------------|\n| `chage -E <date> <username>`                 | Set an account expiration date for a user                          |\n| `chage -M <days> <username>`                 | Set maximum number of days a password remains valid                |\n| `chage -m <days> <username>`                 | Set minimum number of days before a password can be changed        |\n| `chage -I <days> <username>`                 | Set the number of days after a password expires before an account is disabled |\n| `faillog -u <username>`                      | Show login failure statistics for a user                           |\n| `faillog -r <username>`                      | Reset failed login count for a user                                |\n| `lastlog`                                    | Show the last login of all users                                   |\n| `pkill -u <username>`                        | Terminate all processes owned by a user                            |\n| `passwd -l <username>`                       | Lock a user account (disallow login)                               |\n| `passwd -u <username>`                       | Unlock a user account                                              |\n| `nologin`                                    | Prevent a user from logging in by setting their shell to `/sbin/nologin` |\n\n---\n\n## Package Management\n\n### Debian/Ubuntu\n\n| Command                      | Description                                 |\n|------------------------------|---------------------------------------------|\n| `apt-get update`              | Update package list                         |\n| `apt-get upgrade`             | Upgrade all installed packages              |\n| `apt-get install <package>`   | Install a package                           |\n| `apt-get remove <package>`    | Remove a package                            |\n\n### Red Hat/CentOS\n\n| Command                      | Description                                 |\n|------------------------------|---------------------------------------------|\n| `yum update`                  | Update package list                         |\n| `yum install <package>`       | Install a package                           |\n| `yum remove <package>`        | Remove a package                            |\n\n---\n\n## Cron Jobs and Scheduling\n\n### Managing Cron Jobs\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `crontab -e`                                | Edit the current user's crontab file                                      |\n| `crontab -l`                                | List the current user's cron jobs                                          |\n| `crontab -r`                                | Remove the current user's crontab file                                     |\n| `sudo crontab -e -u <username>`            | Edit the crontab for a specified user                                      |\n| `sudo crontab -l -u <username>`            | List the crontab for a specified user                                      |\n| `sudo crontab -r -u <username>`            | Remove the crontab for a specified user                                    |\n\n---\n\n### Cron Job Syntax\nCron jobs are defined using the following syntax:\n<p>* * * * * command_to_run</p>\n\n#### Example Cron Job Entries\n\n| Entry                                        | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `0 5 * * * /path/to/script.sh`             | Run a script every day at 5:00 AM                                         |\n| `*/15 * * * * /path/to/backup.sh`          | Run a backup script every 15 minutes                                       |\n| `0 0 1 * * /path/to/report.sh`             | Run a report script at midnight on the first day of every month           |\n| `30 2 * * 1 /path/to/cleanup.sh`           | Run a cleanup script every Monday at 2:30 AM                              |\n\n---\n\n### System-Wide Cron Jobs\n\nSystem-wide cron jobs are configured in `/etc/crontab` and can also be found in the `/etc/cron.d/` directory.\n\n### Scheduling with `at`\n\nThe `at` command is used to schedule one-time tasks.\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `at 10:00`                                  | Schedule a command to run at 10:00 AM (prompt for the command)            |\n| `echo \"command_to_run\" | at 10:00`         | Schedule a command to run at 10:00 AM                                     |\n| `atq`                                       | List scheduled jobs for the current user                                   |\n| `atrm <job_number>`                         | Remove a scheduled job by its job number                                   |\n\n---\n\n## Process Management:\n\n### Viewing Processes\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `ps aux`                                     | List all running processes in detail                                        |\n| `ps -ef`                                     | List processes with full-format output                                      |\n| `top`                                        | Show real-time system resource usage (CPU, memory, processes)               |\n| `htop`                                       | Enhanced interactive process viewer (`htop` needs to be installed separately)|\n| `pgrep <name>`                               | Find the PID(s) of a process by name                                        |\n| `pidof <process>`                            | Find the PID of a running process                                           |\n| `pstree`                                     | Display processes in a tree-like format                                     |\n\n### Managing Processes\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `kill <PID>`                                 | Terminate a process by PID                                                  |\n| `kill -9 <PID>`                              | Forcefully kill a process                                                   |\n| `killall <name>`                             | Kill all processes by name                                                  |\n| `pkill <name>`                               | Kill processes by name (supports regular expressions)                       |\n| `bg`                                         | Resume a suspended job in the background                                    |\n| `fg`                                         | Bring a background job to the foreground                                    |\n| `jobs`                                       | List all background jobs in the current shell                               |\n| `nice -n <priority> <command>`               | Start a process with a specified priority (lower value = higher priority)   |\n| `renice <priority> <PID>`                    | Change the priority of a running process                                    |\n\n### Monitoring Processes\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `top`                                        | Display real-time information about running processes and resource usage    |\n| `htop`                                       | Interactive version of `top` (install separately with `sudo apt-get install htop`) |\n| `uptime`                                     | Show how long the system has been running                                   |\n| `free -m`                                    | Display system memory usage in megabytes                                    |\n| `vmstat`                                     | Report virtual memory statistics                                            |\n| `lsof`                                       | List open files by processes                                                |\n| `strace -p <PID>`                            | Trace system calls made by a process                                        |\n| `watch <command>`                            | Execute a command repeatedly and monitor its output in real-time            |\n\n### Signals\n\nLinux processes can be sent various signals to control their behavior.\n\n| Signal    | Number  | Description                           |\n|-----------|---------|---------------------------------------|\n| `SIGHUP`  | 1       | Hangup, reload configuration          |\n| `SIGINT`  | 2       | Interrupt from keyboard (Ctrl + C)    |\n| `SIGKILL` | 9       | Kill signal, cannot be ignored        |\n| `SIGTERM` | 15      | Termination signal                    |\n| `SIGSTOP` | 19      | Stop process (cannot be ignored)      |\n| `SIGCONT` | 18      | Continue a stopped process            |\n\n---\n\n### Background & Foreground Process Management\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `command &`                                  | Run a command in the background                                             |\n| `bg`                                         | Resume a suspended job in the background                                    |\n| `fg`                                         | Bring a background job to the foreground                                    |\n| `jobs`                                       | List current jobs and their statuses                                        |\n| `nohup <command> &`                          | Run a command immune to hangups, in the background                          |\n| `disown <job>`                               | Remove a job from the job table, leaving it running                         |\n\n---\n\n### Process Ownership and Security\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `ps -u <username>`                           | List all processes belonging to a user                                      |\n| `sudo -u <username> <command>`               | Run a command as a different user                                           |\n| `chown <owner>:<group> <file>`               | Change ownership of files or directories                                    |\n| `chmod <permissions> <file>`                 | Modify permissions for a file or directory                                  |\n| `setfacl -m u:<user>:rwx <file>`             | Set file access control lists (ACLs) for a user on a file                   |\n| `getfacl <file>`                             | View ACL permissions of a file                                              |\n\n---\n\n### Monitoring CPU and Memory Usage by Process\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `top`                                        | Display processes sorted by CPU usage                                       |\n| `htop`                                       | Interactive real-time process viewer                                        |\n| `ps -eo pid,ppid,cmd,%mem,%cpu --sort=-%cpu` | List processes sorted by CPU usage                                          |\n| `ps -eo pid,ppid,cmd,%mem,%cpu --sort=-%mem` | List processes sorted by memory usage                                       |\n\n---\n\n## Systemd Management\n\n**systemd** is the system and service manager for Linux operating systems. It is responsible for managing services, processes, and various units.\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `systemctl`                                  | Main command for managing systemd services and units                        |\n| `systemctl status <service>`                 | Check the status of a service                                               |\n| `systemctl start <service>`                  | Start a service                                                             |\n| `systemctl stop <service>`                   | Stop a running service                                                      |\n| `systemctl restart <service>`                | Restart a service                                                           |\n| `systemctl reload <service>`                 | Reload the configuration of a service without restarting it                 |\n| `systemctl enable <service>`                 | Enable a service to start on boot                                           |\n| `systemctl disable <service>`                | Disable a service from starting on boot                                     |\n| `systemctl is-enabled <service>`             | Check if a service is enabled to start at boot                              |\n| `systemctl daemon-reload`                    | Reload systemd manager configuration files after changes                    |\n| `systemctl list-units --type=service`        | List all systemd services                                                   |\n| `systemctl list-units --failed`              | List failed services                                                        |\n| `journalctl -u <service>`                    | View logs for a specific service                                            |\n| `journalctl -xe`                             | View systemd logs with more details on errors                               |\n| `systemctl mask <service>`                   | Completely disable a service, even if another service tries to start it     |\n| `systemctl unmask <service>`                 | Re-enable a masked service                                                  |\n| `systemctl show <service>`                   | Show detailed properties of a service                                       |\n| `systemctl cat <service>`                    | View the unit file for a service                                            |\n| `systemctl isolate <target>`                 | Switch to a specific system target (e.g., `multi-user.target`, `rescue.target`) |\n\n### Systemd Unit Types\n\nSystemd manages various types of units, not just services.\n\n| Unit Type            | Description                                              |\n|----------------------|----------------------------------------------------------|\n| `.service`           | A system service (e.g., web servers, databases)           |\n| `.socket`            | A socket for inter-process communication                  |\n| `.device`            | A device unit exposed by the Linux kernel                 |\n| `.mount`             | A file system mount point                                |\n| `.automount`         | A mount point that is automatically mounted on access     |\n| `.swap`              | A swap device or file                                     |\n| `.target`            | A group of systemd units (e.g., `multi-user.target`)      |\n| `.timer`             | A scheduling unit similar to cron jobs                    |\n\n### Common Targets\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `systemctl get-default`                      | Show the current default target (e.g., multi-user, graphical)               |\n| `systemctl set-default <target>`             | Set the default target (e.g., `multi-user.target`, `graphical.target`)      |\n| `systemctl isolate <target>`                 | Switch the system to the specified target (e.g., `rescue.target`)           |\n\n---\n\n## Networking\n\n### Network Interface Management\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `ip addr`                                    | Show all network interfaces and their IP addresses                          |\n| `ip -a`                                      | Show all network interfaces and their IP addresses                          |\n| `ip addr show <interface>`                   | Display information about a specific network interface                      |\n| `ip link set <interface> up`                 | Bring a network interface up                                                |\n| `ip link set <interface> down`               | Bring a network interface down                                              |\n| `ifconfig`                                   | Display or configure network interface (older command, use `ip` for new systems) |\n| `ifconfig <interface>`                       | Show details about a specific network interface                             |\n| `ifdown <interface>`                         | Take a network interface down (Debian-based systems)                        |\n| `ifup <interface>`                           | Bring a network interface up (Debian-based systems)                         |\n| `ethtool <interface>`                        | Display or change Ethernet device settings                                  |\n| `ip route`                                   | Display or manipulate the routing table                                     |\n| `ip route add <destination> via <gateway>`   | Add a new route to the routing table                                        |\n| `ip route del <destination>`                 | Remove a route from the routing table                                       |\n| `hostname`                                   | Show or set the system’s hostname                                           |\n| `hostname -I`                                | Display all IP addresses of the host                                        |\n| `nmcli dev show <interface>`                 | Display the connection status of a specific network interface (NetworkManager) |\n| `nmcli device status`                        | Show status of all network interfaces (NetworkManager)                      |\n| `nmcli connection show`                      | Display saved network connections (NetworkManager)                          |\n| `nmcli connection up <connection-name>`      | Bring up a specific network connection (NetworkManager)                     |\n| `nmcli connection down <connection-name>`    | Bring down a specific network connection (NetworkManager)                   |\n| `sudo nmcli connection reload`               | Reload connection                                                           |\n| `nmtui`                                      | Text-based user interface for managing network connections                  |\n| `sudo systemctl restart NetworkManager`      | Apply configs                                                               |\n| `sudo nmtui`                                 |  Ui for managing network in RHel                                            |\n| `cat /etc/sysconfig/network-scripts/ifcfg-eth160` | ip configs in redhat                                                   |\n\n---\n\n### DNS Management\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `dig <domain>`                               | Query DNS information for a domain                                          |\n| `dig +short <domain>`                        | Get the short output (e.g., only the IP address)                            |\n| `dig @<nameserver> <domain>`                 | Query a specific DNS server for domain resolution                           |\n| `nslookup <domain>`                          | Query DNS information for a domain                                          |\n| `host <domain>`                              | Perform DNS lookup and reverse lookup                                       |\n| `systemd-resolve --status`                   | Show DNS resolution status (systemd-resolved)                               |\n| `resolvectl query <domain>`                  | Query DNS using systemd-resolved                                            |\n| `cat /etc/resolv.conf`                       | Display DNS server configuration                                            |\n\n---\n\n### Network Troubleshooting\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `ping <host>`                                | Check connectivity to a host                                                |\n| `ping -c <count> <host>`                     | Send a specific number of ICMP echo requests to a host                      |\n| `ping6 <host>`                               | Send an ICMP echo request to a host using IPv6                              |\n| `traceroute <host>`                          | Trace the path packets take to reach a host                                 |\n| `tracepath <host>`                           | Similar to traceroute, but does not require superuser privileges            |\n| `mtr <host>`                                 | Combines `ping` and `traceroute` to provide continuous network analysis     |\n| `netstat -tuln`                              | Show listening ports and services                                           |\n| `ss -tuln`                                   | Show listening sockets (more modern than `netstat`)                         |\n| `nc -zv <host> <port>`                       | Check if a specific port is open on a host (TCP/UDP connection test)        |\n| `nc -l <port>`                               | Open a port and listen for incoming connections                             |\n| `telnet <host> <port>`                       | Check TCP connectivity to a host and port                                   |\n| `curl <url>`                                 | Perform a basic HTTP request and display the response                       |\n| `curl -I <url>`                              | Display HTTP headers for a URL                                              |\n| `curl -O <url>`                              | Download a file from a URL                                                  |\n| `wget <url>`                                 | Download files from the web using HTTP, HTTPS, or FTP                       |\n| `arp -a`                                     | Display the system's ARP table (shows MAC to IP mappings)                   |\n| `tcpdump`                                    | Capture and analyze network traffic                                         |\n| `tcpdump -i <interface>`                     | Capture packets on a specific network interface                             |\n| `tcpdump -nn -X port <port>`                 | Capture packets on a port and display the packet contents in hexadecimal    |\n\n---\n\n### Firewall Management (iptables and firewalld)\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `iptables -L`                                | List all firewall rules                                                     |\n| `iptables -A <chain> -p <protocol> --dport <port> -j <target>` | Add a rule to a chain (e.g., ACCEPT, DROP)                                 |\n| `iptables -D <chain> <rule-number>`          | Delete a specific rule from a chain                                         |\n| `iptables -F`                                | Flush (delete) all firewall rules                                           |\n| `firewall-cmd --list-all`                    | List all active firewalld rules (CentOS, Fedora)                            |\n| `firewall-cmd --add-service=<service>`       | Temporarily allow a service through the firewall                            |\n| `firewall-cmd --permanent --add-service=<service>` | Permanently allow a service through the firewall                         |\n| `firewall-cmd --remove-service=<service>`    | Remove a service from the firewall                                          |\n| `ufw status`                                 | Display the status of UFW (Uncomplicated Firewall) (Ubuntu)                 |\n| `ufw enable`                                 | Enable UFW                                                                  |\n| `ufw disable`                                | Disable UFW                                                                 |\n| `ufw allow <port>/<protocol>`                | Allow traffic on a port (e.g., `ufw allow 22/tcp`)                          |\n| `ufw deny <port>/<protocol>`                 | Deny traffic on a port                                                      |\n\n---\n\n### Network File Transfer\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `scp <source> <user>@<host>:<destination>`   | Securely copy files to a remote host                                        |\n| `scp <user>@<host>:<source> <destination>`   | Securely copy files from a remote host                                      |\n| `rsync -avz <source> <user>@<host>:<destination>` | Synchronize files between local and remote hosts                         |\n| `rsync -avz <user>@<host>:<source> <destination>` | Synchronize files from remote to local                                    |\n| `sftp <user>@<host>`                         | Start a secure file transfer session                                       |\n| `ftp <host>`                                 | Start an FTP session (unencrypted)                                         |\n\n---\n\n### SSH and Remote Connections\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `ssh <user>@<host>`                          | Connect to a remote host via SSH                                            |\n| `ssh -i <keyfile> <user>@<host>`             | Connect to a remote host using a specific private key                       |\n| `ssh -L <local-port>:<remote-host>:<remote-port> <user>@<host>` | Create an SSH tunnel with port forwarding                                |\n| `ssh-copy-id <user>@<host>`                  | Copy local SSH key to a remote host to enable passwordless login            |\n| `scp <user>@<host>:<source> <destination>`   | Securely copy files between local and remote hosts                          |\n| `sftp <user>@<host>`                         | Securely transfer files to/from a remote host using SFTP                    |\n| `tmux`                                       | Start a terminal multiplexer session (maintain SSH sessions)                |\n| `screen`                                     | Start a screen session (maintain SSH sessions)                              |\n\n## System Monitoring\n\nThis section provides commands for monitoring system performance, processes, CPU, memory, disk I/O, and network activity.\n\n### General System Monitoring\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `top`                                        | Real-time view of CPU and memory usage by processes                         |\n| `htop`                                       | Enhanced, interactive version of `top` with additional features (may require installation) |\n| `vmstat`                                     | Report virtual memory statistics, including processes, memory, paging, block I/O, and CPU activity |\n| `glances`                                    | Comprehensive system monitoring tool (requires installation)                |\n| `uptime`                                     | Show how long the system has been running and system load                   |\n| `watch <command>`                            | Run a command repeatedly at regular intervals and display the output live   |\n\n---\n\n### CPU Monitoring\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `mpstat`                                     | Display CPU usage per core (from `sysstat` package)                         |\n| `sar`                                        | Collect, report, and save system activity information (including CPU, memory, I/O, etc.) |\n| `lscpu`                                      | Display CPU architecture information (model, cores, speed)                  |\n| `cat /proc/cpuinfo`                          | Display detailed CPU information                                            |\n| `iostat`                                     | CPU and I/O statistics, part of the `sysstat` package                       |\n\n---\n\n### Memory Monitoring\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `free -h`                                    | Display memory usage in human-readable format (total, used, free, swap)     |\n| `vmstat -s`                                  | Memory and swap statistics in a detailed format                             |\n| `cat /proc/meminfo`                          | View detailed memory statistics                                             |\n| `watch free -h`                              | Monitor memory usage in real-time                                           |\n| `dmidecode --type memory`                    | Display detailed information about installed memory (requires root)         |\n\n---\n\n### Disk Usage and I/O Monitoring\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `df -h`                                      | Display disk space usage in human-readable format                           |\n| `du -sh <directory>`                         | Display the total size of a directory in human-readable format              |\n| `iostat`                                     | Show disk I/O and CPU usage statistics (from `sysstat` package)             |\n| `iotop`                                      | Display real-time disk I/O usage by processes (requires installation)       |\n| `dstat`                                      | Comprehensive resource statistics (including disk I/O)                      |\n| `lsblk`                                      | List block devices, partitions, and file systems                            |\n| `blkid`                                      | Display block device attributes such as UUIDs and file system types         |\n| `df -i`                                      | Show inode usage for file systems                                           |\n| `du -ah <directory>`                         | Show disk usage for all files and directories                               |\n| `hdparm -t /dev/sda`                         | Test read speed of a disk (may require installation)                        |\n\n---\n\n### Process Monitoring\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `ps aux`                                     | List all running processes with detailed information                        |\n| `pgrep <process-name>`                       | Search for a running process by name                                        |\n| `pidof <process-name>`                       | Find the process ID (PID) of a running process                              |\n| `pstree`                                     | Show processes in a tree-like format                                        |\n| `kill <PID>`                                 | Send a signal to terminate a process using its PID                          |\n| `killall <process-name>`                     | Terminate all processes matching a specific name                            |\n| `pkill <process-name>`                       | Send a signal to processes based on name and other attributes               |\n| `renice <priority> <PID>`                    | Change the priority of a running process                                    |\n| `strace -p <PID>`                            | Trace system calls and signals for a specific process                       |\n| `lsof`                                       | List open files by processes                                                |\n| `lsof -i :<port>`                            | List processes using a specific network port                                |\n| `nice -n <priority> <command>`               | Start a command with a specified priority                                   |\n\n---\n\n### Network Monitoring\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `netstat -tuln`                              | Show listening ports and their associated services                          |\n| `ss -tuln`                                   | More modern version of `netstat`, shows listening ports                     |\n| `iftop`                                      | Display real-time network bandwidth usage (requires installation)           |\n| `nload`                                      | Show incoming and outgoing network traffic (requires installation)          |\n| `tcpdump -i <interface>`                     | Capture and display network packets on a specific interface                 |\n| `iptraf-ng`                                  | Real-time network traffic monitoring (requires installation)                |\n| `ping <hostname/IP>`                         | Test network connectivity by sending ICMP echo requests                     |\n| `traceroute <hostname/IP>`                   | Trace the path packets take to reach a network host                         |\n| `ss -s`                                      | Show detailed socket statistics                                             |\n| `arp -a`                                     | Display the system's ARP table (address resolution protocol)                |\n| `dig <hostname>`                             | Query DNS servers for information about a hostname                          |\n| `host <hostname>`                            | Perform DNS lookup for a domain or IP address                               |\n| `nslookup <hostname>`                        | Query DNS to resolve a hostname to an IP address                            |\n| `mtr <hostname>`                             | Network diagnostic tool combining `ping` and `traceroute` (requires installation) |\n\n---\n\n### Miscellaneous System Monitoring\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `uptime`                                     | Show how long the system has been running and the current load average      |\n| `last`                                       | Show the last logins of users on the system                                 |\n| `sar`                                        | Collect and display system activity statistics (CPU, memory, I/O, network)  |\n| `dstat`                                      | Tool for generating detailed performance and resource statistics            |\n| `vmstat`                                     | Report information about processes, memory, paging, and I/O                 |\n| `iostat -x`                                  | Show extended I/O statistics, including disk utilization                    |\n| `tload`                                      | Show a graphical representation of system load in the terminal              |\n| `uptime`                                     | Display system uptime and load averages                                     |\n| `w`                                          | Show who is logged in and what they are doing                               |\n| `who`                                        | Show who is logged in to the system                                         |\n\n\n## SSH Management\n\nSSH (Secure Shell) is a protocol used for securely accessing remote machines over a network. This section covers commands for managing SSH connections, keys, and configuration.\n\n### Basic SSH Commands\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `ssh <user>@<host>`                          | Connect to a remote host as a specified user                               |\n| `ssh -p <port> <user>@<host>`               | Connect to a remote host on a specific port                                |\n| `ssh -i <keyfile> <user>@<host>`            | Connect using a specific private key file                                   |\n| `ssh -L <local_port>:<remote_host>:<remote_port> <user>@<host>` | Create an SSH tunnel for local port forwarding                              |\n| `ssh -R <remote_port>:<local_host>:<local_port> <user>@<host>` | Create an SSH tunnel for remote port forwarding                             |\n| `ssh -D <local_port> <user>@<host>`         | Set up a SOCKS proxy on the specified local port                           |\n| `scp <file> <user>@<host>:<remote_path>`    | Copy a file to a remote host using SSH                                    |\n| `scp <user>@<host>:<remote_path> <local_path>` | Copy a file from a remote host to the local machine                       |\n| `rsync -avz -e \"ssh -p <port>\" <source> <user>@<host>:<destination>` | Sync files with a remote host over SSH                                    |\n\n---\n\n### SSH Key Management\n\nSSH keys provide a secure way to authenticate without using passwords.\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `ssh-keygen -t rsa -b 4096 -C \"your_email@example.com\"` | Generate a new SSH key pair (RSA, 4096 bits)                               |\n| `ssh-add <keyfile>`                         | Add a private key to the SSH authentication agent                          |\n| `ssh-copy-id <user>@<host>`                  | Install your public key on a remote host for passwordless authentication    |\n| `cat ~/.ssh/id_rsa.pub`                     | Display your public key for sharing                                        |\n| `ssh-agent bash`                            | Start a new shell with the SSH agent running                               |\n| `ssh-keygen -R <host>`                       | Remove the specified host from the known_hosts file                        |\n| `ssh -Q key`                                 | List supported key types                                                  |\n\n---\n\n### Common SSH Configuration Options\n\n| Option                                       | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `Host <name>`                               | Alias for a host configuration                                             |\n| `HostName <hostname>`                       | Actual hostname or IP address to connect to                                |\n| `User <username>`                           | Default username to log in as                                             |\n| `Port <port_number>`                        | Port to connect to (default is 22)                                        |\n| `IdentityFile <path>`                       | Path to the private key file for authentication                            |\n| `ForwardAgent yes`                          | Enable SSH agent forwarding                                                |\n| `StrictHostKeyChecking no`                  | Disable host key verification (not recommended for security)              |\n\n---\n\n### SSH Key Management for Users\n\n| Command                                      | Description                                                       |\n|----------------------------------------------|-------------------------------------------------------------------|\n| `ssh-keygen`                                 | Generate a new SSH key pair                                        |\n| `ssh-copy-id <username>@<host>`              | Copy SSH key to a remote host for passwordless login               |\n| `cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys` | Manually add SSH public key for user authentication            |\n| `chmod 600 ~/.ssh/authorized_keys`           | Set correct permissions for SSH authorized keys                    |\n\n---\n\n### SSH Security Best Practices\n\n| Best Practice                                 | Description                                                                 |\n|-----------------------------------------------|-----------------------------------------------------------------------------|\n| Use SSH keys instead of passwords             | SSH keys provide better security than passwords.                           |\n| Disable root login                            | Prevent direct SSH login as root by editing `/etc/ssh/sshd_config`:      |\n|                                               | ```plaintext                                                               |\n| PermitRootLogin no                            |\n| ```                                          |\n| Use strong passphrases for SSH keys          | Protect private keys with strong passphrases.                              |\n| Change the default SSH port                   | Edit `/etc/ssh/sshd_config` and change `Port 22` to another port.        |\n| Enable two-factor authentication               | Add an extra layer of security with 2FA using tools like `Google Authenticator`. |\n\n---\n\n### SSH Configuration\n\nThe SSH client can be configured using the `~/.ssh/config` file for convenience and ease of use.\n\n#### Example SSH Configurations\n\n```plaintext\n# Default settings\nHost *\n    User your_username\n    Port 22\n    IdentityFile ~/.ssh/id_rsa\n\n# Specific host configuration\nHost myserver\n    HostName myserver.example.com\n    User myuser\n    Port 2222\n    IdentityFile ~/.ssh/myserver_id_rsa\n```\n\n## Mail Management\n\n### Sending Mail\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `mail <recipient>`                           | Open the mail client to send an email                                      |\n| `echo \"Email body\" | mail -s \"Subject\" <recipient>` | Send an email with a subject from the command line                      |\n| `sendmail <recipient>`                       | Send an email using the sendmail command                                   |\n| `mailx -s \"Subject\" <recipient> < <file>`   | Send the contents of a file as the body of the email                       |\n| `mutt -s \"Subject\" <recipient> < <file>`    | Send an email with a subject using mutt                                    |\n| `ssmtp <recipient>`                          | Send an email using ssmtp (simple SMTP client)                            |\n| `mail -c <cc_recipient>`                    | Send a carbon copy (CC) of the email to another recipient                  |\n| `mail -b <bcc_recipient>`                   | Send a blind carbon copy (BCC) of the email to another recipient           |\n\n---\n\n### Common Mail Services\n\n| Service                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `postfix`                                   | A widely used mail transfer agent (MTA)                                   |\n| `sendmail`                                  | A traditional mail transfer agent, often used for sending mail            |\n| `exim`                                      | Another popular mail transfer agent                                        |\n| `ssmtp`                                     | A simple utility to send emails via SMTP                                   |\n| `mutt`                                      | A text-based email client for Unix                                         |\n| `mailx`                                     | An enhanced version of the mail command                                    |\n\n---\n\n### Mail Troubleshooting\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `tail -f /var/log/mail.log`                 | Monitor mail logs for sending issues (Debian/Ubuntu)                      |\n| `grep \"error\" /var/log/mail.log`            | Search for errors in the mail log                                          |\n| `mailq`                                     | View the mail queue                                                       |\n| `sendmail -bv <recipient>`                  | Verify if an email can be sent to a recipient                             |\n\n### Mail Configuration\n\nConfiguration files for mail services can typically be found in `/etc/mail/` or `/etc/`.\n\n#### Example `/etc/ssmtp/ssmtp.conf` Configuration\n\n```plaintext\nroot=postmaster\nmailhub=smtp.example.com:587\nAuthUser=username\nAuthPass=password\nUseSTARTTLS=YES\n```\n\n## Kernel and Modules Management\n\nThis section provides commands for managing the Linux kernel and its modules, including loading, unloading, and querying kernel modules.\n\n### Kernel Information\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `uname -r`                                   | Display the current kernel version                                          |\n| `uname -a`                                   | Display all system information, including the kernel version                |\n| `hostnamectl`                                | Show information about the host, including kernel version                   |\n| `cat /proc/version`                          | Display kernel version information from the `/proc` filesystem              |\n| `dmesg`                                      | Display boot and kernel log messages                                        |\n| `dmesg | grep <keyword>`                     | Filter kernel messages for specific keywords                                |\n| `ls /boot/`                                  | List the files related to the kernel, including kernel images               |\n\n---\n\n### Kernel Module Management\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `lsmod`                                      | List currently loaded kernel modules                                        |\n| `modinfo <module_name>`                      | Display detailed information about a specific kernel module                 |\n| `modprobe <module_name>`                     | Load a kernel module into the running kernel                                |\n| `modprobe -r <module_name>`                  | Remove a kernel module from the running kernel                              |\n| `insmod <path_to_module>`                    | Insert a module into the kernel (requires the full path to the module file) |\n| `rmmod <module_name>`                        | Remove a kernel module                                                      |\n| `depmod -a`                                  | Generate a list of module dependencies                                      |\n| `modprobe --show-depends <module_name>`      | Show module dependencies before loading it                                  |\n| `ls /lib/modules/$(uname -r)/kernel/`        | List the kernel modules available for the current kernel                    |\n\n---\n\n### Kernel Parameters Management\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `sysctl -a`                                  | Display all kernel parameters (sysctl settings)                             |\n| `sysctl <parameter>`                         | View the current value of a specific kernel parameter                       |\n| `sysctl -w <parameter>=<value>`              | Set the value of a kernel parameter at runtime                              |\n| `cat /proc/sys/<parameter>`                  | View a kernel parameter's current value directly from the `/proc` filesystem|\n| `echo <value> > /proc/sys/<parameter>`       | Temporarily change a kernel parameter (until reboot)                        |\n| `nano /etc/sysctl.conf`                      | Edit the sysctl configuration file to apply kernel parameter changes permanently |\n| `sysctl -p`                                  | Reload sysctl settings from the configuration file                          |\n\n---\n\n### Kernel Boot Parameters\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `cat /proc/cmdline`                          | Show the kernel parameters passed at boot time                              |\n| `nano /etc/default/grub`                     | Edit GRUB configuration to permanently modify kernel boot parameters        |\n| `grub-mkconfig -o /boot/grub/grub.cfg`       | Rebuild the GRUB configuration file after making changes                    |\n| `update-grub`                                | Update GRUB to apply boot configuration changes                             |\n\n---\n\n### Rebuilding the Initramfs\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `mkinitcpio -p linux`                        | Rebuild the initramfs for Arch-based systems                                |\n| `update-initramfs -u`                        | Update the initramfs for the current kernel (Debian/Ubuntu)                 |\n| `dracut -f`                                  | Regenerate initramfs on systems using Dracut                                |\n\n---\n\n### Kernel Upgrade and Management\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `apt-cache search linux-image`               | Search for available kernel versions (Debian/Ubuntu)                        |\n| `apt install linux-image-<version>`          | Install a specific kernel version (Debian/Ubuntu)                           |\n| `dnf list kernel`                            | List available kernel versions (Fedora)                                     |\n| `dnf install kernel-<version>`               | Install a specific kernel version (Fedora)                                  |\n| `yum update kernel`                          | Update the kernel to the latest version (CentOS/Red Hat)                    |\n| `grubby --default-kernel`                    | Show the default kernel used at boot time                                   |\n| `grubby --set-default /boot/vmlinuz-<version>`| Set a specific kernel as the default for booting (RHEL/CentOS)              |\n| `reboot`                                     | Reboot the system to load the newly installed kernel                        |\n\n---\n\n### Kernel Compilation (Advanced)\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `make menuconfig`                            | Configure kernel options before compiling                                   |\n| `make -j$(nproc)`                            | Compile the kernel using all available CPU cores                            |\n| `make modules_install`                       | Install compiled kernel modules                                             |\n| `make install`                               | Install the compiled kernel                                                 |\n| `make mrproper`                              | Clean up all kernel build files and configurations                          |\n| `cp /boot/config-$(uname -r) .config`        | Copy the current kernel config file as a base for compiling                 |\n\n---\n\n## Boot, Bootloader (GRUB), and EFI Firmware\n\nThis section covers commands related to system boot, managing the GRUB bootloader, and working with EFI/UEFI firmware.\n\n---\n\n### GRUB Bootloader Management\n\nGRUB (GRand Unified Bootloader) is the default bootloader for many Linux distributions, and it manages which kernel or operating system to boot.\n\n#### Common GRUB Commands\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `grub-install /dev/sda`                      | Install GRUB bootloader on the specified disk (e.g., `/dev/sda`)            |\n| `grub-mkconfig -o /boot/grub/grub.cfg`       | Generate the GRUB configuration file (run after installing or updating GRUB)|\n| `update-grub`                                | Update GRUB configuration (Debian/Ubuntu)                                   |\n| `grub-set-default <entry>`                   | Set the default boot entry by specifying the menu entry index or title      |\n| `grub-reboot <entry>`                        | Reboot the system into a specific GRUB entry once                           |\n| `grub-editenv list`                          | List the saved GRUB environment variables                                   |\n| `grub2-mkconfig -o /boot/grub2/grub.cfg`     | Generate GRUB configuration (Red Hat/CentOS/Fedora)                         |\n| `grub2-install /dev/sda`                     | Install GRUB on Red Hat-based systems (RHEL/CentOS/Fedora)                  |\n| `nano /etc/default/grub`                     | Edit GRUB configuration file for setting timeout, default OS, etc.          |\n\n#### GRUB Configuration Example\n\nYou can manually edit `/etc/default/grub` to modify boot options, such as default kernel, timeout, or adding kernel boot parameters.\n\n```bash\nGRUB_DEFAULT=0\nGRUB_TIMEOUT=5\nGRUB_CMDLINE_LINUX=\"quiet splash\"\nGRUB_GFXMODE=1920x1080\n```\nAfter making changes, update the GRUB configuration:\n```bash\nsudo update-grub\n```\n\n### EFI/UEFI Firmware Management\n\nEFI (Extensible Firmware Interface) or UEFI (Unified Extensible Firmware Interface) is the modern replacement for the traditional BIOS. It manages the system boot process and offers advanced features like secure boot, boot entries management, and boot order control.\n\n#### EFI/UEFI Commands\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `efibootmgr`                                 | Manage UEFI boot entries and settings                                       |\n| `efibootmgr -v`                              | List all UEFI boot entries in verbose mode                                  |\n| `efibootmgr -n <boot-number>`                | Set the next boot entry for the system to boot from once                    |\n| `efibootmgr -o 0001,0002`                    | Change the boot order to prioritize boot entry 0001 followed by 0002        |\n| `efibootmgr -b 0003 -B`                      | Remove the UEFI boot entry number 0003                                      |\n| `efibootmgr -c -d /dev/sda -p 1 -L \"Linux\" -l /vmlinuz` | Create a new boot entry for Linux on the EFI partition on `/dev/sda1`     |\n| `efibootmgr -t 5`                            | Set a 5-second timeout for the UEFI boot menu                               |\n| `efibootmgr -a <boot-number>`                | Activate a specific boot entry                                              |\n\n---\n\n#### Viewing and Modifying EFI Variables\n\nEFI variables contain information about system settings and configuration.\n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `ls /sys/firmware/efi/efivars/`              | List all EFI variables on the system                                        |\n| `cat /sys/firmware/efi/fw_platform_size`     | Display whether the platform is 32-bit or 64-bit UEFI                       |\n| `efivar --list`                              | List all UEFI variables in a readable format                                |\n| `efivar --print <variable>`                  | Display detailed information about a specific EFI variable                  |\n| `modprobe efivars`                           | Load the `efivars` module to access UEFI variables                         |\n\n---\n\n#### Secure Boot Management\n\nSecure Boot is a feature of UEFI that only allows signed software (such as bootloaders and operating systems) to boot. \n\n| Command                                      | Description                                                                 |\n|----------------------------------------------|-----------------------------------------------------------------------------|\n| `mokutil --sb-state`                         | Check the current state of Secure Boot                                      |\n| `mokutil --enable-validation`                | Enable Secure Boot validation                                               |\n| `mokutil --disable-validation`               | Disable Secure Boot validation                                              |\n| `mokutil --list-enrolled`                    | List the keys enrolled in Secure Boot                                       |\n| `mokutil --import <keyfile>`                 | Import a new key to be used for Secure Boot                                 |\n| `mokutil --reset`                            | Reset all Secure Boot keys to their default state                           |\n\n---\n\n#### Booting into UEFI Firmware\n\nTo enter the UEFI firmware settings from Linux:\n\n1. **Systemd-based distributions**:\n   ```bash\n   systemctl reboot --firmware-setup\n\n",
+      "Accent": "cyan",
+      "SkillIDs": [
+        "15f6d64d-d4b7-591a-b825-d5b961e83139"
+      ],
+      "DisplayOrder": 0,
+      "Status": "Published"
+    },
+    {
+      "ID": "4f2e9f27-9374-53b6-87f4-5cc2724fc754",
+      "Version": 1,
+      "Slug": "git",
+      "Title": "Git Commands Cheat Sheet",
+      "ShortTitle": "Git",
+      "Description": "Everyday and advanced Git commands for commits, branches, remotes, worktrees, recovery, configuration, and maintenance.",
+      "RepositoryURL": "https://github.com/Nikoo-Asadnejad/Git_Comands_Cheat_Sheet",
+      "SourceCommit": "240a4a791556420f6a773cfd79e2cb93cf7232f8",
+      "BodyMarkdown": "# Git Commands Cheat Sheet\n\nThis cheat sheet provides a quick reference to commonly used Git commands, from beginner to advanced.\n\n---\n\n# Basic Commands\n\n| Command | Description |\n|---------|-------------|\n| `git init` | Initialize a new Git repository. |\n| `git clone <repo>` | Clone a repository. |\n| `git status` | Show working tree status. |\n| `git add <file>` | Stage a file. |\n| `git add .` | Stage all changes. |\n| `git add -p` | Interactively stage parts of files. |\n| `git commit -m \"message\"` | Commit staged changes. |\n| `git commit -a -m \"message\"` | Stage tracked files and commit. |\n| `git commit --amend` | Modify the previous commit. |\n| `git commit --amend --no-edit` | Add staged changes to the previous commit without changing its message. |\n| `git log` | View commit history. |\n| `git log --oneline` | Compact commit history. |\n| `git log --graph --all --decorate` | Visualize the complete commit graph. |\n| `git diff` | Show unstaged changes. |\n| `git diff --cached` | Show staged changes. |\n| `git diff HEAD` | Show all changes since last commit. |\n| `git diff <commit1> <commit2>` | Compare two commits. |\n| `git shortlog -sn` | Show commit counts per contributor. |\n\n---\n\n# Branching\n\n| Command | Description |\n|---------|-------------|\n| `git branch` | List branches. |\n| `git branch -a` | List local and remote branches. |\n| `git branch <branch>` | Create a branch. |\n| `git checkout <branch>` | Switch branches. |\n| `git checkout -b <branch>` | Create and switch to a branch. |\n| `git switch <branch>` | Switch branches (modern alternative). |\n| `git switch -c <branch>` | Create and switch to a new branch. |\n| `git merge <branch>` | Merge a branch. |\n| `git merge --no-ff <branch>` | Force a merge commit. |\n| `git rebase <branch>` | Rebase onto another branch. |\n| `git rebase -i HEAD~5` | Interactive rebase of the last 5 commits. |\n| `git cherry-pick <commit>` | Apply a specific commit. |\n| `git branch -d <branch>` | Delete a merged branch. |\n| `git branch -D <branch>` | Force delete a branch. |\n| `git branch -m <new-name>` | Rename current branch. |\n\n---\n\n# Remote Repositories\n\n| Command | Description |\n|---------|-------------|\n| `git remote -v` | Show remotes. |\n| `git remote add <name> <url>` | Add a remote. |\n| `git remote remove <name>` | Remove a remote. |\n| `git remote rename <old> <new>` | Rename a remote. |\n| `git remote show <remote>` | Show remote details. |\n| `git fetch` | Fetch all remotes. |\n| `git fetch --all --prune` | Fetch all remotes and remove deleted remote branches. |\n| `git pull` | Fetch and merge. |\n| `git pull --rebase` | Fetch and rebase instead of merge. |\n| `git push` | Push current branch. |\n| `git push -u origin <branch>` | Push and set upstream branch. |\n| `git push --force-with-lease` | Safer force push. |\n| `git push origin --delete <branch>` | Delete remote branch. |\n\n---\n\n# Git Worktrees\n\nGit Worktrees allow you to work on multiple branches simultaneously without creating multiple clones.\n\n| Command | Description |\n|---------|-------------|\n| `git worktree list` | List all worktrees. |\n| `git worktree add ../feature feature-branch` | Create a worktree for an existing branch. |\n| `git worktree add -b feature ../feature` | Create a new branch and worktree. |\n| `git worktree remove ../feature` | Remove a worktree. |\n| `git worktree prune` | Remove stale worktree metadata. |\n| `git worktree lock` | Prevent a worktree from being pruned. |\n| `git worktree unlock` | Unlock a worktree. |\n| `git worktree repair` | Repair broken worktree metadata. |\n\n### Example\n\n```bash\ngit checkout main\n\ngit worktree add ../feature-login feature/login\n\ncd ../feature-login\n\n# main and feature/login are now open simultaneously\n```\n\n### Benefits\n\n- Work on multiple branches simultaneously.\n- No need to stash changes when switching tasks.\n- Faster than cloning repositories.\n- Great for code reviews and hotfixes.\n\n---\n\n# Stashing Changes\n\n| Command | Description |\n|---------|-------------|\n| `git stash` | Stash current changes. |\n| `git stash push -m \"message\"` | Stash with a message. |\n| `git stash -u` | Include untracked files. |\n| `git stash list` | List stashes. |\n| `git stash show` | Show stash summary. |\n| `git stash show -p` | Show full stash diff. |\n| `git stash apply` | Apply a stash. |\n| `git stash pop` | Apply and remove latest stash. |\n| `git stash drop` | Delete a stash. |\n| `git stash clear` | Delete all stashes. |\n\n---\n\n# Viewing Changes\n\n| Command | Description |\n|---------|-------------|\n| `git show <commit>` | Show commit details. |\n| `git show HEAD` | Show latest commit. |\n| `git blame <file>` | Show line authorship. |\n| `git log --stat` | Show commit statistics. |\n| `git log --name-only` | Show modified files. |\n| `git log --follow <file>` | Track file history across renames. |\n| `git diff --word-diff` | Show word-level changes. |\n| `git whatchanged` | Show changed files for each commit. |\n\n---\n\n# Undoing Changes\n\n| Command | Description |\n|---------|-------------|\n| `git restore <file>` | Restore a file. |\n| `git restore --staged <file>` | Unstage a file. |\n| `git checkout -- <file>` | Discard changes (legacy). |\n| `git reset <file>` | Unstage a file. |\n| `git reset --soft HEAD~1` | Undo last commit and keep changes staged. |\n| `git reset HEAD~1` | Undo last commit and keep changes unstaged. |\n| `git reset --hard HEAD` | Reset everything to the latest commit. |\n| `git revert <commit>` | Undo a commit with a new commit. |\n| `git clean -fd` | Remove untracked files and directories. |\n| `git clean -fdx` | Remove ignored files as well. |\n\n---\n\n# Tags\n\n| Command | Description |\n|---------|-------------|\n| `git tag` | List tags. |\n| `git tag <tag>` | Create a lightweight tag. |\n| `git tag -a <tag> -m \"message\"` | Create an annotated tag. |\n| `git show <tag>` | Show tag details. |\n| `git push origin <tag>` | Push a tag. |\n| `git push --tags` | Push all tags. |\n| `git tag -d <tag>` | Delete a local tag. |\n| `git push origin --delete <tag>` | Delete a remote tag. |\n\n---\n\n# Advanced Commands\n\n| Command | Description |\n|---------|-------------|\n| `git reflog` | View all HEAD movements (excellent for recovering lost commits). |\n| `git bisect start` | Start binary search for a bug. |\n| `git bisect good` | Mark a commit as good. |\n| `git bisect bad` | Mark a commit as bad. |\n| `git bisect reset` | Finish bisect session. |\n| `git cherry -v` | Show commits not yet merged upstream. |\n| `git describe --tags` | Show the nearest tag to the current commit. |\n| `git archive` | Create a ZIP/TAR archive of the repository. |\n| `git fsck` | Verify repository integrity. |\n| `git gc` | Optimize and clean the repository. |\n| `git maintenance run` | Run Git maintenance tasks. |\n| `git sparse-checkout init` | Enable sparse checkout. |\n| `git sparse-checkout set <dir>` | Check out only selected directories. |\n| `git submodule update --init --recursive` | Initialize and update submodules. |\n| `git submodule foreach git pull` | Pull updates in all submodules. |\n\n---\n\n# Configuration\n\n| Command | Description |\n|---------|-------------|\n| `git config --global user.name \"Name\"` | Set your username. |\n| `git config --global user.email \"email@example.com\"` | Set your email. |\n| `git config --list` | Display current configuration. |\n| `git config --global alias.st status` | Create a Git alias. |\n| `git config --global core.editor \"code --wait\"` | Set default editor. |\n| `git config --global init.defaultBranch main` | Set default branch name. |\n\n---\n\n# Helpful Aliases\n\n| Alias | Expands To |\n|------|-------------|\n| `git st` | `git status` |\n| `git co` | `git checkout` |\n| `git sw` | `git switch` |\n| `git br` | `git branch` |\n| `git ci` | `git commit` |\n| `git lg` | `git log --graph --decorate --oneline --all` |\n| `git last` | `git log -1 HEAD` |\n\n### Configure aliases\n\n```bash\ngit config --global alias.st status\ngit config --global alias.co checkout\ngit config --global alias.sw switch\ngit config --global alias.br branch\ngit config --global alias.ci commit\ngit config --global alias.last \"log -1 HEAD\"\ngit config --global alias.lg \"log --graph --decorate --oneline --all\"\n```\n\n---\n\n# Help\n\n| Command | Description |\n|---------|-------------|\n| `git help` | Show Git help. |\n| `git <command> --help` | Show help for a specific command. |\n| `git config --help` | Configuration documentation. |\n\n---\n\n# Professional Tips\n\n- Use `git pull --rebase` to maintain a cleaner commit history.\n- Use `git push --force-with-lease` instead of `--force`.\n- Learn `git reflog`—it's one of Git's most valuable recovery tools.\n- Use Git Worktrees to work on multiple branches simultaneously.\n- Clean up your commit history with `git rebase -i` before opening a pull request.\n- Use `git bisect` to quickly identify the commit that introduced a bug.\n- Consider sparse checkout when working in very large monorepositories.\n",
+      "Accent": "magenta",
+      "SkillIDs": [
+        "4ada94af-a4b5-5130-8e45-a996842f2871"
+      ],
+      "DisplayOrder": 1,
+      "Status": "Published"
+    },
+    {
+      "ID": "8d865410-b156-5614-8348-c49a90847109",
+      "Version": 1,
+      "Slug": "kubernetes",
+      "Title": "Kubernetes Commands Cheat Sheet",
+      "ShortTitle": "Kubernetes",
+      "Description": "Quick kubectl and Helm references for pods, deployments, services, configuration, storage, debugging, networking, and RBAC.",
+      "RepositoryURL": "https://github.com/Nikoo-Asadnejad/Kubernetes-Cheat-Sheet",
+      "SourceCommit": "ea5e3f5d54b5210836bf65cb3ff0966400298fcd",
+      "BodyMarkdown": "# Kubernetes Commands Cheat Sheet\n\nA comprehensive Kubernetes (k8s) cheat sheet covering common commands, concepts, and configurations.\n\n## Table of Contents\n- [Basic Commands](#basic-commands)\n- [Pods](#pods)\n- [Deployments](#deployments)\n- [Services](#services)\n- [ConfigMaps & Secrets](#configmaps--secrets)\n- [Namespaces](#namespaces)\n- [Volumes & Persistent Volumes](#volumes--persistent-volumes)\n- [Logging & Debugging](#logging--debugging)\n- [Helm](#helm)\n- [Networking](#networking)\n- [RBAC (Role-Based Access Control)](#rbac-role-based-access-control)\n- [Miscellaneous](#miscellaneous)\n\n---\n\n## Basic Commands\n| Command | Description |\n|---------|-------------|\n| `kubectl version --client` | Check Kubernetes version |\n| `kubectl cluster-info` | Get cluster information |\n| `kubectl get nodes` | List all nodes |\n| `kubectl describe node <node-name>` | Get detailed node information |\n| `kubectl get componentstatuses` | View system component statuses |\n\n## Pods\n| Command | Description |\n|---------|-------------|\n| `kubectl get pods` | List all pods |\n| `kubectl describe pod <pod-name>` | Get pod details |\n| `kubectl apply -f pod.yaml` | Create a pod from YAML |\n| `kubectl delete pod <pod-name>` | Delete a pod |\n| `kubectl exec -it <pod-name> -- /bin/sh` | Execute a command inside a pod |\n\n## Deployments\n| Command | Description |\n|---------|-------------|\n| `kubectl get deployments` | List all deployments |\n| `kubectl describe deployment <deployment-name>` | Describe a deployment |\n| `kubectl scale deployment <deployment-name> --replicas=3` | Scale a deployment |\n| `kubectl rollout undo deployment <deployment-name>` | Rollback a deployment |\n\n## Services\n| Command | Description |\n|---------|-------------|\n| `kubectl get services` | List all services |\n| `kubectl describe service <service-name>` | Describe a service |\n| `kubectl expose deployment <deployment-name> --type=LoadBalancer --port=80` | Expose a deployment as a service |\n\n## ConfigMaps & Secrets\n| Command | Description |\n|---------|-------------|\n| `kubectl create configmap <name> --from-literal=key=value` | Create a ConfigMap |\n| `kubectl get configmaps` | List all ConfigMaps |\n| `kubectl create secret generic <name> --from-literal=password=secret` | Create a Secret |\n| `kubectl get secrets` | List all Secrets |\n\n## Namespaces\n| Command | Description |\n|---------|-------------|\n| `kubectl get namespaces` | List all namespaces |\n| `kubectl create namespace <namespace-name>` | Create a new namespace |\n| `kubectl delete namespace <namespace-name>` | Delete a namespace |\n\n## Volumes & Persistent Volumes\n| Command | Description |\n|---------|-------------|\n| `kubectl get pv` | List persistent volumes |\n| `kubectl get pvc` | List persistent volume claims |\n| `kubectl describe pv <pv-name>` | Describe a persistent volume |\n\n## Logging & Debugging\n| Command | Description |\n|---------|-------------|\n| `kubectl logs <pod-name>` | View logs of a pod |\n| `kubectl logs <pod-name> -c <container-name>` | View logs of a container within a pod |\n| `kubectl describe pod <pod-name>` | Debug a failing pod |\n\n## Helm\n| Command | Description |\n|---------|-------------|\n| `helm install <release-name> <chart-name>` | Install Helm chart |\n| `helm list` | List installed Helm releases |\n| `helm uninstall <release-name>` | Uninstall a Helm release |\n\n## Networking\n| Command | Description |\n|---------|-------------|\n| `kubectl get services` | List all services |\n| `kubectl get ingress` | List all ingress resources |\n| `kubectl describe ingress <ingress-name>` | Describe an ingress resource |\n| `kubectl get networkpolicy` | List all network policies |\n\n## RBAC (Role-Based Access Control)\n| Command | Description |\n|---------|-------------|\n| `kubectl get roles` | List all roles |\n| `kubectl get rolebindings` | List all role bindings |\n| `kubectl get clusterroles` | List all cluster roles |\n| `kubectl get clusterrolebindings` | List all cluster role bindings |\n| `kubectl describe role <role-name>` | Describe a specific role |\n\n## Miscellaneous\n| Command | Description |\n|---------|-------------|\n| `kubectl apply -f <file.yaml>` | Apply configuration from a YAML file |\n| `kubectl delete -f <file.yaml>` | Delete resources using a YAML file |\n| `kubectl api-resources` | Get API resources |\n\n---\n\n",
+      "Accent": "blue",
+      "SkillIDs": [
+        "0aa74fe8-d22d-5585-a35e-898ebdc65b21"
+      ],
+      "DisplayOrder": 2,
+      "Status": "Published"
+    },
+    {
+      "ID": "88e05fa0-c1bd-51b5-bc9d-81b9f1b67d06",
+      "Version": 1,
+      "Slug": "docker",
+      "Title": "Docker Commands Cheat Sheet",
+      "ShortTitle": "Docker",
+      "Description": "Practical Docker commands for images, containers, networks, volumes, Compose, Buildx, registries, monitoring, and Swarm.",
+      "RepositoryURL": "https://github.com/Nikoo-Asadnejad/Docker-Commands-Cheat-Sheet",
+      "SourceCommit": "90d2e4dddba24e70f555c3c095c1e43e1ee93142",
+      "BodyMarkdown": "# Docker Command Cheat Sheet\n\nThis cheat sheet provides a quick reference for common Docker commands.\n\n## Table of Contents\n\n- [Getting Started](#getting-started)\n- [Images](#images)\n- [Containers](#containers)\n- [Networking](#networking)\n- [Volumes](#volumes)\n- [Inspection & Formatting](#inspection--formatting)\n- [Resource Monitoring](#resource-monitoring)\n- [Security](#security)\n- [Context & Remote Hosts](#context--remote-hosts)\n- [Buildx & Multi-Platform](#buildx--multi-platform)\n- [Registry & Login](#registry--login)\n- [Docker Compose](#docker-compose)\n- [Docker Swarm](#docker-swarm)\n\n## Getting Started\n\n| Command                                      | Description                                         |\n|----------------------------------------------|-----------------------------------------------------|\n| `docker --version`                           | Display the installed Docker version                |\n| `docker info`                                | Display system-wide information about Docker        |\n| `docker help`                                | Display help for Docker commands                    |\n\n---\n\n## Images\n\n| Command                                      | Description                                         |\n|----------------------------------------------|-----------------------------------------------------|\n| `docker pull <image>`                        | Pull an image from Docker Hub                       |\n| `docker images`                              | List all available images                           |\n| `docker rmi <image>`                         | Remove an image                                     |\n| `docker build -t <image-name>:<tag> <path>`| Build an image from a Dockerfile                    |\n| `docker tag <source-image> <target-image>`  | Tag an image with a new name                       |\n| `docker search <term>`                       | Search for images on Docker Hub                     |\n| `docker history <image>` | Show image layer history |\n| `docker save -o file.tar <image>` | Save image to tar archive |\n| `docker load -i file.tar` | Load image from tar archive |\n| `docker image inspect <image>` | Detailed image info |\n| `docker image prune -a` | Remove unused images |\n---\n\n## Containers\n\n| Command                                      | Description                                         |\n|----------------------------------------------|-----------------------------------------------------|\n| `docker run <image>`                         | Run a command in a new container                    |\n| `docker run -d <image>`                      | Run a container in detached mode                    |\n| `docker run -d  --name <name> -p <Serverport>:<containerport> <image>`                      | Run a container in detached mode give it specific name and map the port of the container                   |\n| `docker run -tid --name <name> --memory 60mb -p 5050:80`                 | Run a container and specify memory for it    |\n| `docker run -tid <image> sh`                 | Open shell of the container in current terminal     |\n| `docker ps` or `docker container ls`         | List running containers                             |\n| `docker ps -a` or `docker container ls -a`   | List all containers, including stopped ones         |\n| `docker stop <container>`                    | Stop a running container                            |\n| `docker stop -60 <container>`                | Stop a running container in 60 sec                  |\n| `docker container kill <container>`          | Kill a running container                            |\n| `docker start <container>`                   | Start a stopped container                           |\n| `docker restart <container>`                 | Restart a container                                 |\n| `docker rm <container>`                      | Remove a stopped container                          |\n| `docker rm <container> --force`              | Remove a stopped container forcably                 |\n| `docker exec -it <container> <command>`      | Execute a command inside a running container        |\n| `docker logs <container>`                    | Fetch the logs of a container                       |\n| `docker attach <container>` | Attach terminal to running container |\n| `docker pause <container>` | Pause all processes |\n| `docker unpause <container>` | Resume paused container |\n| `docker rename <old> <new>` | Rename container |\n| `docker update --memory 200m <container>` | Update container resources |\n| `docker wait <container>` | Wait until container stops |\n---\n\n## Networking\n\n\n| Command                                      | Description                                         |\n|----------------------------------------------|-----------------------------------------------------|\n| `docker network ls`                          | List all existing Docker networks. Displays details such as network name, ID, driver type, and scope. |\n| `docker network create <network-name>`      | Create a new user-defined network with the specified name. By default, it uses the `bridge` driver. |\n| `docker network create --driver <driver-name> <network-name>` | Create a network using a specific driver (e.g., `bridge`, `overlay`, `host`, or `none`). |\n| `docker network rm <network-name>`          | Remove a Docker network. The network must not be in use by any containers. |\n| `docker network inspect <network-name>`     | Display detailed information about a network, including connected containers, IP ranges, and driver type. |\n| `docker run --network <network-name> <image>`| Start a container and connect it to a specific network at runtime. |\n| `docker network connect <network-name> <container-id>` | Connect an existing container to a specified network. |\n| `docker network disconnect <network-name> <container-id>` | Disconnect a container from a specific network. |\n| `docker network prune`                      | Remove all unused Docker networks. Be cautious as it deletes networks not being used by containers. |\n| `docker-compose up`                         | Automatically creates and manages a network for the services defined in the `docker-compose.yml` file. |\n| `docker network create --subnet=<CIDR> <network-name>` | Create a network with a custom subnet (CIDR notation). |\n| `docker network create --gateway=<IP> <network-name>` | Create a network with a custom gateway IP address. |\n| `docker network create -o com.docker.network.bridge.name=<bridge-name> <network-name>` | Create a `bridge` network with a specific bridge name. |\n\n## Inspection & Formatting\n\n| Command | Description |\n|--------|-------------|\n| `docker inspect <object>` | Low-level details (JSON) |\n| `docker inspect -f '{{.State.Status}}' <container>` | Format output |\n| `docker ps --format \"table {{.Names}}\\t{{.Status}}\"` | Custom table output |\n\n---\n\n## Volumes\n\n| Command                                      | Description                                         |\n|----------------------------------------------|-----------------------------------------------------|\n| `docker volume ls`                           | List all volumes                                    |\n| `docker volume create <volume-name>`        | Create a new volume                                 |\n| `docker volume rm <volume-name>`            | Remove a volume                                     |\n| `docker run -v <volume-name>:<container-path> <image>`| Mount a volume into a container             |\n| `docker volume create --driver local --opt type=nfs  --opt o=addr=<NFS_SERVER_IP>,rw --opt device=:/export/shared  my-nfs-volume` | Create centrlized nfs sharing volume |\n\n---\n\n## Resource Monitoring\n\n| Command | Description |\n|--------|-------------|\n| `docker stats` | Live resource usage of containers |\n| `docker top <container>` | Running processes in container |\n| `docker events` | Real-time Docker events |\n\n---\n\n## Security\n\n| Command | Description |\n|--------|-------------|\n| `docker scan <image>` | Scan image for vulnerabilities |\n| `docker trust inspect <image>` | Verify image signatures |\n\n---\n\n## Registry & Login\n\n| Command | Description |\n|--------|-------------|\n| `docker login` | Login to registry |\n| `docker logout` | Logout |\n| `docker push <image>` | Push image to registry |\n| `docker pull <image>` | Pull image |\n\n---\n\n## Context & Remote Hosts\n\n| Command | Description |\n|--------|-------------|\n| `docker context ls` | List contexts |\n| `docker context create <name>` | Create new context |\n| `docker context use <name>` | Switch context |\n\n---\n\n## Buildx & Multi-Platform\n\n| Command | Description |\n|--------|-------------|\n| `docker buildx ls` | List builders |\n| `docker buildx create` | Create builder |\n| `docker buildx build --platform linux/amd64,linux/arm64 .` | Multi-arch build |\n| `docker buildx bake` | Build from config |\n\n---\n\n## Docker Compose\n\n| Command                                      | Description                                         |\n|----------------------------------------------|-----------------------------------------------------|\n| `docker-compose up`                          | Start all services defined in a `docker-compose.yml` file. Creates and starts containers as needed. |\n| `docker-compose up -d`                       | Start services in detached mode (running in the background). |\n| `docker-compose down`                        | Stop and remove containers, networks, volumes, and images created by `docker-compose up`. |\n| `docker-compose down -v`                     | Stop and remove services along with their associated volumes. |\n| `docker-compose ps`                          | List the status of containers for the services defined in the `docker-compose.yml` file. |\n| `docker-compose logs`                        | View logs for all running services. By default, it displays real-time logs. |\n| `docker-compose logs -f`                     | Follow logs in real-time for services defined in the `docker-compose.yml` file. |\n| `docker-compose build`                       | Build or rebuild images for services defined in the `docker-compose.yml` file. |\n| `docker-compose build --no-cache`            | Build services without using the cache. Forces a fresh build. |\n| `docker-compose pull`                        | Pull the latest images for all services defined in the `docker-compose.yml` file. |\n| `docker-compose start`                       | Start containers for services that were stopped but not removed. |\n| `docker-compose stop`                        | Stop running containers without removing them. They can be restarted later using `docker-compose start`. |\n| `docker-compose restart`                     | Restart running containers for services defined in the `docker-compose.yml` file. |\n| `docker-compose exec <service-name> <command>` | Execute a command inside a running service container. |\n| `docker-compose run <service-name> <command>` | Run a one-off command in a new container for a service. |\n| `docker-compose config`                      | Validate and view the configuration of the `docker-compose.yml` file. |\n| `docker-compose config --services`           | List all services defined in the `docker-compose.yml` file. |\n| `docker-compose config --volumes`            | List all volumes defined in the `docker-compose.yml` file. |\n| `docker-compose kill`                        | Forcefully stop running containers for all services. |\n| `docker-compose rm`                          | Remove stopped service containers. Prompts for confirmation by default. |\n| `docker-compose rm -f`                       | Remove stopped service containers without confirmation. |\n| `docker-compose version`                     | Display the installed version of Docker Compose. |\n\n---\n\n## Docker Swarm\n\n| Command                                      | Description                                         |\n|----------------------------------------------|-----------------------------------------------------|\n| `docker swarm init`                          | Initialize a new Swarm and make the current node the Swarm manager. |\n| `docker swarm join --token <token> <manager-ip>:<port>` | Join a Swarm as a worker node using the provided token and manager IP. |\n| `docker swarm join-token manager`           | Display the join token command to add another manager node. |\n| `docker swarm join-token worker`            | Display the join token command to add a worker node. |\n| `docker swarm leave`                        | Leave the Swarm. Use `--force` if the node is a manager. |\n| `docker service create --name <service-name> <image>` | Create a new service in the Swarm using the specified image. |\n| `docker service update <service-name> --image <new-image>` | Update an existing service to use a new image. |\n| `docker service ls`                          | List all services running in the Swarm. |\n| `docker service ps <service-name>`           | List all tasks (containers) of a specific service. |\n| `docker service logs <service-name>`         | View logs for a specific service. |\n| `docker service rm <service-name>`           | Remove a service from the Swarm. |\n| `docker service scale <service-name>=<replica-count>` | Scale a service to the specified number of replicas. |\n| `docker node ls`                             | List all nodes in the Swarm, showing their roles, availability, and status. |\n| `docker node ps <node-id>`                   | List tasks running on a specific node. |\n| `docker node rm <node-id>`                   | Remove a node from the Swarm. The node must leave the Swarm first. |\n| `docker node update --availability <active|pause|drain> <node-id>` | Change the availability state of a node. |\n| `docker stack deploy -c <compose-file.yml> <stack-name>` | Deploy a stack using a Docker Compose file. |\n| `docker stack ls`                            | List all deployed stacks in the Swarm. |\n| `docker stack ps <stack-name>`               | List all tasks in a stack. |\n| `docker stack rm <stack-name>`               | Remove a deployed stack. |\n| `docker inspect <object>`                    | Inspect the details of any Docker object (node, service, task, etc.). |\n| `docker events`                              | Display real-time events from the Swarm. |\n| `docker swarm update --task-history-limit <value>` | Update Swarm settings, such as task history limit. |\n",
+      "Accent": "green",
+      "SkillIDs": [
+        "cda0683e-a258-5812-8dc4-35a73feebbae"
+      ],
+      "DisplayOrder": 3,
+      "Status": "Published"
+    }
+  ]
+}
