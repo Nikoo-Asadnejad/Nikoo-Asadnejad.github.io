@@ -4,7 +4,7 @@
 
 Build a separate Next.js App Router, React and TypeScript application in `admin/`. Keep its build and packaging independent of the public homepage's static export. The panel calls the existing Go service from `backend/go.mod` over versioned REST JSON. Go 1.24 `net/http` owns authentication, authorization, validation and commands. PostgreSQL and GORM handle durable storage, and Redis serves the public read cache.
 
-As of this design, the Go router and OpenAPI document expose the public API. The admin paths below are Phase 3 proposals. Confirm the request schemas, permissions and error shapes in admin OpenAPI before wiring live forms. Reuse the Go feature handlers and transaction rules where they match the admin use cases.
+The admin application is implemented in `src/` and uses the current Go admin routes. Local TypeScript, production build and HTTP route checks pass. Live authenticated saves require the Go service, database, Redis and an owner account. Public article export and discovery work below remains a separate public-frontend integration step. See [README.md](README.md) for running the panel.
 
 References · [Backend Go module](../backend/go.mod) · [Backend plan, Phase 3](../backend/plan.md#8-phase-3-admin-apis-jwt-authentication-and-authorization) · [Portfolio plan](../spec/portfolio-website-plan.md#phase-3---authenticated-administration) · [Current OpenAPI](../backend/api/openapi.yaml)
 
