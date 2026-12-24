@@ -5,3 +5,7 @@
 bin
 coverage.out
 *.test
+
+secrets/
+*.pem
+*.key

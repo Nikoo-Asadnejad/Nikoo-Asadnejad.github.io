@@ -7,6 +7,17 @@ x-api: &api
     REDIS_URL: redis://redis:6379/0
     HTTP_PORT: "8080"
     ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3000}
+    JWT_PRIVATE_KEY_FILE: ${JWT_PRIVATE_KEY_FILE:-}
+    JWT_PUBLIC_KEY_FILE: ${JWT_PUBLIC_KEY_FILE:-}
+    JWT_ISSUER: ${JWT_ISSUER:-nikoo-portfolio}
+    JWT_AUDIENCE: ${JWT_AUDIENCE:-nikoo-portfolio-admin}
+    JWT_KEY_ID: ${JWT_KEY_ID:-local-1}
+    CSRF_SECRET: ${CSRF_SECRET:-}
+    COOKIE_SECURE: ${COOKIE_SECURE:-true}
+    ASSET_DIRECTORY: /var/lib/portfolio-assets
+    ASSET_PUBLIC_BASE_URL: ${ASSET_PUBLIC_BASE_URL:-}
+    BUILD_WEBHOOK_URL: ${BUILD_WEBHOOK_URL:-}
+    BUILD_WEBHOOK_SECRET: ${BUILD_WEBHOOK_SECRET:-}
     SMTP_ADDR: ${SMTP_ADDR:-}
     SMTP_USER: ${SMTP_USER:-}
     SMTP_PASSWORD: ${SMTP_PASSWORD:-}
@@ -46,8 +57,22 @@ services:
     depends_on:
       migrate:
         condition: service_completed_successfully
+  bootstrap-admin:
+    <<: *api
+    profiles: [admin]
+    command: [bootstrap-admin]
+    environment:
+      DATABASE_URL: postgres://portfolio:${POSTGRES_PASSWORD:-portfolio_local}@postgres:5432/portfolio?sslmode=disable
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
   api:
     <<: *api
+    volumes:
+      - ./secrets:/run/secrets:ro
+      - assets_data:/var/lib/portfolio-assets
     depends_on:
       seed:
         condition: service_completed_successfully
@@ -61,4 +86,5 @@ services:
       timeout: 5s
       retries: 5
 volumes:
+  assets_data:
   postgres_data:
