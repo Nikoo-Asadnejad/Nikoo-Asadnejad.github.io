@@ -8,6 +8,14 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    title: "The OWASP Top 10 for LLM Applications in 2026",
+    abstract:
+      "An overview of the OWASP Top 10 security risks for LLM applications and practical guidance for developers building with large language models.",
+    published: "Dec 24, 2026",
+    url: "https://medium.com/@nikoo.asadnejad.work/the-owasp-top-10-for-llm-applications-in-2026-6b056ed2ce3a",
+    featured: false,
+  },
+  {
     title: "How to Evaluate a RAG Pipeline: The Metrics That Matter",
     abstract:
       "A practical guide to measuring retrieval, ranking, and answer quality in RAG pipelines, with evaluation results from my Security Knowledge Assistant and checks for citations, abstention, latency, and cost.",
