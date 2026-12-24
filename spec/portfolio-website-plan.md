@@ -3,7 +3,7 @@
 ## Target architecture
 
 - `backend/`: Go HTTP API containing all business logic, validation, authentication, public website endpoints, and protected admin endpoints.
-- PostgreSQL: persistent storage for website content, resume data, inquiries, notification jobs, and admin sessions.
+- PostgreSQL: persistent storage for website content, resume data, inquiries, notification jobs, and admin users, roles and refresh sessions.
 - `frontend/`: existing public website using Next.js, React, and TypeScript; consumes the website APIs.
 - `admin/`: separate administration panel using Next.js App Router, React, and TypeScript; consumes the protected admin APIs.
 - The Go service owns database access and authorization. Neither Next.js application connects directly to PostgreSQL. Next.js route handlers, if needed for integration, do not duplicate backend business logic.
@@ -98,35 +98,69 @@ Keep static generation initially. Published content changes require a frontend r
 
 ### Admin API endpoints - Go backend
 
-All admin endpoints use `/api/v1/admin`. Except login, every endpoint requires a valid owner session. Login still requires origin/CSRF protection and rate limiting. Admin reads include drafts and management metadata; public website endpoints never expose these fields. Use stable IDs for admin operations and slugs for public detail routes.
+All paths use `/api/v1/admin`. The [detailed backend plan, section 8](../backend/plan.md#8-phase-3-admin-apis-jwt-authentication-and-authorization) is authoritative for admin contracts, domain ownership, permission codes, JWT/session behavior, migrations and acceptance criteria. The detailed backend plan distinguishes the implemented Contact/Link and Resume child APIs plus JWT access login/logout from the remaining target admin/identity workflows.
 
-In the table, `{resource}` stands for each explicitly listed resource and expands into a separate endpoint in OpenAPI.
+Use JWT bearer access tokens and role-based authorization for protected endpoints. Bootstrap the first Owner through an explicit CLI; there is no public registration. Authentication uses short-lived access JWTs and rotating opaque refresh tokens backed by PostgreSQL. This replaces the earlier session-cookie-only proposal; only the refresh proof is stored in a browser cookie.
 
-| Methods | Endpoint | Purpose |
+| Aggregate | Create | Read | Update | Delete |
+| --- | --- | --- | --- | --- |
+| Profile | `POST /profile` | `GET /profile` | `PATCH /profile` | `DELETE /profile` |
+| Resume | `POST /resume` | `GET /resume` | `PATCH /resume` | `DELETE /resume` |
+| Project | `POST /projects` | `GET /projects`, `GET /projects/{id}` | `PATCH /projects/{id}` | `DELETE /projects/{id}` |
+| Article | `POST /articles` | `GET /articles`, `GET /articles/{id}` | `PATCH /articles/{id}` | `DELETE /articles/{id}` |
+| CheatSheet | `POST /cheat-sheets` | `GET /cheat-sheets`, `GET /cheat-sheets/{id}` | `PATCH /cheat-sheets/{id}` | `DELETE /cheat-sheets/{id}` |
+| Contact | `POST /contacts` | `GET /contacts`, `GET /contacts/{id}` | `PATCH /contacts/{id}` | `DELETE /contacts/{id}` |
+| Link | `POST /links` | `GET /links`, `GET /links/{id}` | `PATCH /links/{id}` | `DELETE /links/{id}` |
+| Skill | `POST /skills` | `GET /skills`, `GET /skills/{id}` | `PATCH /skills/{id}` | `DELETE /skills/{id}` |
+| Inquiry | `POST /inquiries` | `GET /inquiries`, `GET /inquiries/{id}` | `PATCH /inquiries/{id}` | `DELETE /inquiries/{id}` |
+| User | `POST /users` | `GET /users`, `GET /users/{id}` | `PATCH /users/{id}` | `DELETE /users/{id}` |
+| Role | `POST /roles` | `GET /roles`, `GET /roles/{id}` | `PATCH /roles/{id}` | `DELETE /roles/{id}` |
+
+**Project, Article and Skill are independent aggregate roots with their own CRUD, repositories, versions and lifecycle.** Resume stores Project/Skill/Contact/Link IDs and selection/grouping metadata only; it does not own their records, and has no Article relationship in the current model. Resume endpoints cannot create/update/delete Project, Article or Skill records; resolved public query DTOs do not imply aggregate ownership. Deleting Resume removes only owned children and reference rows, never the referenced roots.
+
+Profile and Resume remain singletons: POST only when absent, PATCH only when present, deletion removes owned children only, and recreation is explicit. User is independent of the public Profile and owns Role-ID assignments; Role owns permission codes from a fixed catalog. User deletion disables/tombstones the account and revokes sessions. Protect the last active Owner against concurrent deletion, disable or demotion. Reject deletion of system/referenced roles and referenced Project/Skill records. Every mutation checks permissions and concurrency in the application use case.
+
+| Method | Additional endpoint | Purpose |
 | --- | --- | --- |
-| POST | `/api/v1/admin/auth/login` | Authenticate the owner and establish a secure session. |
-| POST | `/api/v1/admin/auth/logout` | Revoke the current session. |
-| GET | `/api/v1/admin/auth/me` | Return the authenticated owner's minimal profile. |
-| GET, POST | `/api/v1/admin/{resource}` | List/create projects, articles or cheat sheets. |
-| GET, PATCH, DELETE | `/api/v1/admin/{resource}/{id}` | Read, update, or delete a project, article or cheat sheet. |
-| POST | `/api/v1/admin/{resource}/{id}/publish` | Publish a project, article or cheat sheet. |
-| POST | `/api/v1/admin/{resource}/{id}/unpublish` | Remove a project, article or cheat sheet from public responses. |
-| PUT | `/api/v1/admin/{resource}/order` | Atomically reorder projects, articles or cheat sheets using expected versions. |
-| GET, PUT | `/api/v1/admin/resume/summary` | Read or replace the professional summary. |
-| GET, POST | `/api/v1/admin/resume/{resource}` | List/create experiences, skills, languages, or certificates. |
-| GET, PATCH, DELETE | `/api/v1/admin/resume/{resource}/{id}` | Read/update/delete an experience, skill group, language, or certificate. |
-| PUT | `/api/v1/admin/resume/{resource}/order` | Atomically reorder experiences, skill groups, languages, or certificates. |
-| GET, PUT | `/api/v1/admin/resume/projects` | Read/replace the ordered selection of shared project IDs shown on the resume. |
-| GET, PUT, DELETE | `/api/v1/admin/profile/image` | Read, set, or remove the profile image reference and alternative text. |
-| POST | `/api/v1/admin/assets` | Upload a validated profile image, certificate, or preview asset. |
-| GET | `/api/v1/admin/inquiries` | Paginate and filter stored inquiries. |
-| GET, PATCH | `/api/v1/admin/inquiries/{id}` | Read an inquiry or update its management status. |
+| GET | `/auth/csrf` | No-session CSRF bootstrap for browser authentication flows |
+| POST | `/auth/login` | Validate `username`/`password`, return JWT access token, set refresh cookie |
+| POST | `/auth/refresh` | Rotate refresh token and issue access JWT |
+| POST | `/auth/logout` | Revoke refresh session and clear cookie, including when access has expired |
+| POST | `/auth/logout-all` | Revoke all current User sessions |
+| GET | `/auth/me` | Current identity, roles, permissions and forced-password-change status |
+| PUT | `/auth/password` | Change own password and revoke sessions |
+| PUT | `/users/{id}/roles` | Replace User role assignments |
+| PUT | `/users/{id}/password` | Privileged password reset, force change and revoke sessions |
+| PUT | `/roles/{id}/permissions` | Replace permission codes |
+| GET | `/permissions` | Read the fixed permission catalog for role management |
+| POST | `/{resource}/{id}/publish`, `/{resource}/{id}/unpublish`, `/{resource}/{id}/archive` | Project/Article/CheatSheet lifecycle commands; each suffix is a separate full path |
+| PUT | `/{resource}/order` | Atomic expected-version reorder for projects, articles and cheat sheets |
+| GET, PUT, DELETE | `/profile/image` | Manage the Profile-owned image reference |
+| GET, PUT | `/profile/highlight-skills` | Replace ordered catalog Skill references |
+| GET, PUT | `/resume/summary` | Read/replace professional summary |
+| GET, POST | `/resume/{section}` | List/create owned experiences, education, courses or languages |
+| GET, PUT, PATCH, DELETE | `/resume/{section}/{childId}` | Read/update/remove an owned entity through Resume |
+| PUT | `/resume/{section}/order` | Atomic Resume-owned section reorder |
+| GET | `/resume/references` | Read selections and owning Resume version |
+| PATCH | `/resume/contacts`, `/resume/skills`, `/resume/links` | Add/remove references; Skill PATCH targets an existing group |
+| GET, PATCH | `/profile/links` | Read/patch Profile Link-ID references |
+| GET, PUT | `/resume/projects` | Replace selected Project IDs/order only, without modifying Project roots |
+| GET, PUT | `/resume/skills` | Read/replace grouping and selected Skill IDs only, without modifying Skill roots |
+| GET, POST | `/resume/skills/groups` | List/create owned SkillGroups |
+| GET, PATCH, DELETE | `/resume/skills/groups/{childId}` | Manage a Resume-owned SkillGroup |
+| PUT | `/resume/skills/groups/order` | Reorder SkillGroups |
+| GET, PUT, DELETE | `/resume/cv` | Read/set/clear document and preview references |
+| POST | `/assets` | Upload a validated image/PDF to external storage |
 
-Project and article updates include `featured`, `displayOrder` and `featuredOrder`. Cheat sheets have their own `displayOrder` and Markdown editing workflow. Each resume skill resource represents a group with its ordered skill items, updated atomically. Reserve literal `order` paths so they cannot be interpreted as IDs. Resume project selection validates unique IDs and does not create duplicate projects. Public responses still exclude unpublished selected projects.
+Expand `{resource}` only to projects, articles and cheat sheets, and `{section}` only to the explicitly listed Resume collections. Use the complete paths and explicit schemas in OpenAPI; literal action routes cannot be interpreted as IDs. Resume children stay inside the Resume aggregate and use its expected version; they are not independent roots. Skill catalog CRUD is separate from resume grouping. Project/Article write contracts use `type` (`Featured`/`Normal`), `displayOrder` and `featuredOrder`; public `featured` remains derived.
 
-Use session cookies with HttpOnly, Secure in production, and an appropriate SameSite policy; enforce CSRF/origin checks on mutations and server-side authorization on every protected endpoint. Bootstrap a single owner securely without public registration. Include session expiry/revocation and concurrent-edit checks using record versions. Stale writes return 409, unauthenticated requests return 401, and forbidden requests return 403.
+Login is explicitly `POST /api/v1/admin/auth/login` with JSON `{ "username": "nikoo", "password": "<password>" }`. The example password is a placeholder; users are provisioned beforehand. Add required `Username` and unique `NormalizedUsername` to User; email is optional contact data, not a login identifier. Normalize username consistently for case-insensitive lookup and pass passwords unchanged. Success returns 200 with `accessToken`, `tokenType: Bearer`, `expiresIn` (seconds) and minimal User, plus the refresh cookie. Invalid credentials return a generic 401; see the detailed backend plan for the complete contract.
 
-Store uploaded files outside the application container filesystem and keep their metadata/references in PostgreSQL. Validate actual file types and sizes, generate storage keys server-side, and prevent deletion of referenced assets. Initially support only image and PDF types required by the website.
+Initial roles are Owner (all permissions), Editor (portfolio and inquiry management, without identity management or singleton deletion), and Viewer (read-only portfolio administration, no inquiries or identities). Custom roles can be created through Role CRUD. Permission and role grants cannot exceed the actor's current authority; only an existing Owner grants Owner or identity-management capabilities. Default deny, with permission checks in every application use case. All protected requests validate current User/session status, security version and current Role permissions from PostgreSQL, so subsequent requests respect logout, disabling, password reset and permission changes immediately. Redis remains exclusively a public read cache.
+
+Chosen authentication defaults: RS256, 15-minute JWT access tokens, 7-day absolute refresh family lifetime and 24-hour idle expiry. Validate signatures, fixed algorithm/type, issuer, audience and required claims; use managed keys and planned rotation. The browser keeps access JWTs in memory and sends Bearer headers; the refresh cookie is host-only, HttpOnly, Secure in production, SameSite=Strict, scoped to `/api/v1/admin/auth`. Refresh/logout/login require explicit origin and CSRF protections. Refresh rotation is transactional with replay detection and family revocation; passwords use an Argon2id adapter. No tokens in browser local/session storage. See the backend plan for security references and configuration details.
+
+Admin reads include drafts and management metadata and use `Cache-Control: no-store`; public responses never expose these records or credentials. Require write preconditions using expected aggregate versions: missing precondition returns 428 and stale versions return 409. Unauthenticated requests return 401, insufficient permission 403, and unavailable identity storage 503 with no protected operation. Maintain redacted admin audit events. Validate actual upload content types and sizes, keep files outside the application container, and prevent deletion of referenced assets. Published changes persist cache-invalidation/rebuild jobs transactionally and appear on the static website after rebuilding.
 
 ### Admin panel - Next.js, React, TypeScript
 
@@ -134,21 +168,32 @@ Build the panel in `admin/`, independently of the public website's static export
 
 | Admin route | Function |
 | --- | --- |
-| `/admin/login` | Owner sign-in. |
-| `/admin` | Dashboard with content and inquiry overview. |
-| `/admin/projects` | Project CRUD, draft/publish actions, featuring, display and featured ordering. |
-| `/admin/articles` | Article metadata CRUD, draft/publish actions, featuring, display and featured ordering. |
-| `/admin/cheat-sheets` | Cheat-sheet Markdown and source management, display ordering, draft/publish actions. |
-| `/admin/resume` | Edit summary, experiences, skill groups/items, languages, resume project selection, and certificates. |
-| `/admin/profile` | Upload/select the profile image and edit its alternative text. |
-| `/admin/inquiries` | Review/filter inquiries and change their status. |
+| `/admin/login` | Sign-in, refresh/logout and required password change |
+| `/admin` | Permission-aware content and inquiry overview |
+| `/admin/projects` | Project CRUD, draft/publish actions, featuring and ordering |
+| `/admin/articles` | Article CRUD, publication, featuring and ordering |
+| `/admin/cheat-sheets` | CheatSheet CRUD, Markdown/source management and ordering |
+| `/admin/skills` | Shared Skill catalog CRUD |
+| `/admin/resume` | Resume lifecycle, summary, children, groups, selections and CV assets |
+| `/admin/profile` | Profile lifecycle, identity/contact/highlight data and image |
+| `/admin/inquiries` | Inquiry CRUD and status changes |
+| `/admin/users` | Owner account CRUD, role assignment and password reset |
+| `/admin/roles` | Owner role CRUD and permission selection |
 
-Provide loading, empty, validation, error, and save-success states; warn before discarding unsaved edits; confirm destructive actions; and display version conflicts without silently overwriting changes. Client route guards improve navigation only; the Go API remains the authorization boundary.
+Provide loading, empty, validation, error and save-success states; warn before discarding unsaved edits; confirm destructive actions; and display conflicts without overwriting changes. Controls reflect effective permissions; Go API/application policies remain authoritative.
 
 ### Admin implementation sequence and acceptance criteria
 
-1. **Authentication and API contracts:** implement owner bootstrap, sessions, authorization, CSRF protection, and explicit admin schemas. Acceptance: unauthenticated mutations are rejected and logout revokes access.
-2. **Content management APIs:** implement CRUD, publishing, featuring, resume ordering/selection, profile assets, and inquiry status changes. Acceptance: draft data stays private, stale writes fail, and reorder/selection updates are atomic.
-3. **Admin application:** build the Next.js, React, and TypeScript panel using generated API types. Acceptance: the owner can manage each listed section through the UI, including uploads and recoverable error states.
-4. **Publishing integration:** successful public content changes enqueue a deduplicated frontend rebuild, including unpublishing, deletion, resume edits, and profile image changes. Show rebuild status/failures separately from database save success; allow retry. Acceptance: published changes appear after a successful build, and private drafts do not trigger publication.
-5. **Verification and delivery:** run Go checks/integration tests, admin lint/type checks and production build, and end-to-end checks for login, edit, publish, public visibility, inquiry management, and logout. Package the API, database, and admin panel for reproducible local operation. Do not deploy automatically.
+1. **Identity foundations:** User/Role aggregates, repository interfaces, GORM implementations, SQL migrations, owner bootstrap and audit. Acceptance: unique identities and concurrent last-owner protection; no credentials in DTOs/logs.
+2. **JWT authentication:** login, CSRF bootstrap, refresh, logout/all, me and password flows. Acceptance: claim validation, rotation/replay, expiry, revoked access, browser protections and signing-key rotation tested.
+3. **Admin CRUD and authorization:** all eleven aggregate contracts, identity assignments/permissions, Resume-owned commands, lifecycle and ordering. Acceptance: permission matrix enforced through direct API calls, stale writes rejected, root boundaries and rollback preserved.
+4. **Assets and publishing:** external storage and durable cache/rebuild work. Acceptance: public changes appear after rebuilding; failed external work cannot lose saves or expose drafts.
+5. **Admin application and verification:** separate Next.js panel, generated API types, relevant Go integration/race checks, client checks and end-to-end flows. Acceptance: complete authorized management through the UI and reproducible local packaging. Keep existing public frontend unchanged during backend/admin API work; do not deploy automatically.
+
+### Contact/Link ownership and current Resume endpoints
+
+Contact and Link are independent aggregate roots. Contact stores email, phone and ordered Link IDs. Profile and Resume reference Link IDs; Resume also references ordered Contact IDs. Resume no longer owns Link entities, and Profile no longer stores duplicated email/phone values. Existing public Profile contact fields are projected from the first selected Resume Contact. Public `GET /api/v1/profile/links` and `/api/v1/resume/contacts` expose selected references as resolved DTOs.
+
+Implemented admin child CRUD uses `/api/v1/admin/resume/{experiences|education|languages|courses}`, with GET list/detail, POST, PUT, PATCH and DELETE. Each child write uses the Resume version via If-Match. Public `/resume/certificates` remains unchanged. Resume contact/skill/link PATCH accepts `add` and `remove` ID arrays; skill changes also require `groupId`. These operations never change the referenced aggregate. Contact/Link CRUD and Profile link reference APIs are implemented separately. Referenced roots cannot be deleted; per-owner membership rows cascade only with their owner.
+
+The backend now includes admin CRUD, identity management, CSRF-protected JWT/refresh/password flows, audit persistence, validated asset uploads and durable build-trigger delivery. The admin UI remains separate work. Migration details, exact payloads, verification limits and deployment configuration are documented in backend plan section 8.0 and backend README. Build-trigger acknowledgement does not represent completion of an external build; key replacement currently requires re-login.
