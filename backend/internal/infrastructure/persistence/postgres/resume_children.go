@@ -75,26 +75,6 @@ func fromCourse(m CourseRow) resume.Course {
 	return resume.Course{ID: m.ID, Title: m.Title, ProviderName: m.ProviderName, DurationHours: m.DurationHours, IssuedOn: m.IssuedOn, Topics: m.Topics, CredentialKind: m.CredentialKind, CertificateImageURL: m.CertificateImageURL, CertificateDocumentURL: m.CertificateDocumentURL, CredentialURL: m.CredentialURL, DisplayOrder: m.DisplayOrder}
 }
 
-type LinkRow struct {
-	ID           s.ID `gorm:"type:uuid;primaryKey"`
-	ResumeID     s.ID
-	Title        string
-	URL          string
-	LogoURL      string
-	IconKey      string
-	DisplayOrder int
-}
-
-func (LinkRow) TableName() string { return "resume_links" }
-
-func toLink(id s.ID, x resume.Link) LinkRow {
-	return LinkRow{ID: x.ID, ResumeID: id, Title: x.Title, URL: x.URL, LogoURL: x.LogoURL, IconKey: x.IconKey, DisplayOrder: x.DisplayOrder}
-}
-
-func fromLink(m LinkRow) resume.Link {
-	return resume.Link{ID: m.ID, Title: m.Title, URL: m.URL, LogoURL: m.LogoURL, IconKey: m.IconKey, DisplayOrder: m.DisplayOrder}
-}
-
 type LanguageRow struct {
 	ID           s.ID `gorm:"type:uuid;primaryKey"`
 	ResumeID     s.ID

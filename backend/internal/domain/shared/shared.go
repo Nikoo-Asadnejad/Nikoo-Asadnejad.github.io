@@ -52,6 +52,8 @@ func (r Root) Validate() error {
 	return nil
 }
 
+var ErrUnauthorized = errors.New("unauthorized")
+var ErrForbidden = errors.New("forbidden")
 var ErrInvalid = errors.New("invalid input")
 var ErrNotFound = errors.New("not found")
 var ErrConflict = errors.New("conflict")

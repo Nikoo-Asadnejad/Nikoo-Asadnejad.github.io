@@ -8,6 +8,7 @@ import (
 )
 
 type ResumeEndpoints struct {
+	Contacts     func(context.Context) ([]resume.Contact, error)
 	Summary      func(context.Context) ([]string, error)
 	Experiences  func(context.Context) ([]resume.Experience, error)
 	Education    func(context.Context) ([]resume.Education, error)
@@ -20,6 +21,9 @@ type ResumeEndpoints struct {
 }
 
 func (e ResumeEndpoints) register(mux *http.ServeMux, prefix string) {
+	if e.Contacts != nil {
+		mux.HandleFunc("GET "+prefix+"/resume/contacts", get(e.Contacts))
+	}
 	if e.Summary != nil {
 		mux.HandleFunc("GET "+prefix+"/resume/summary", get(e.Summary))
 	}

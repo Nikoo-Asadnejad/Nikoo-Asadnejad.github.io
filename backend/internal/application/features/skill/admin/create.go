@@ -1,0 +1,27 @@
+package admin
+
+import (
+	"context"
+	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/application/command"
+	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/application/ports"
+	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/application/security"
+	s "github.com/Nikoo-Asadnejad/portfolio/backend/internal/domain/shared"
+)
+
+type CreateHandler struct{ Transaction command.Transaction }
+
+func (h CreateHandler) Handle(ctx context.Context, input Fields) (Item, error) {
+	var out Item
+	if e := security.Require(ctx, "skills.create"); e != nil {
+		return out, e
+	}
+	e := h.Transaction.Change(ctx, func(w ports.Work) error {
+		x := input.entity(s.NewRoot(s.NewID()))
+		if e := w.Skills().Add(ctx, x); e != nil {
+			return e
+		}
+		out = FromEntity(x)
+		return nil
+	})
+	return out, e
+}

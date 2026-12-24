@@ -21,7 +21,13 @@ type databaseProbe interface{ PingContext(context.Context) error }
 func routes(reader postgres.Reader, store ports.UnitOfWork, cache ports.Cache, db databaseProbe, ttl time.Duration) httpapi.Config {
 	policy := caching.Policy{Store: cache, TTL: ttl}
 	return httpapi.Config{
+		Focused:        focusedEndpoints(store),
+		Identity:       identityEndpoints(reader, store),
+		ResumeSections: resumeSections(store),
+		ContentAdmin:   contentAdmin(reader, store),
+		Admin:          adminEndpoints(reader, store),
 		Profile: httpapi.ProfileEndpoints{
+			Links:      (profile.GetLinksHandler{Reader: reader, Cache: policy}).Handle,
 			Get:        (profile.GetProfileHandler{Reader: reader, Cache: policy}).Handle,
 			Image:      (profile.GetImageHandler{Reader: reader, Cache: policy}).Handle,
 			Highlights: (profile.GetHighlightsHandler{Reader: reader, Cache: policy}).Handle,
@@ -41,6 +47,7 @@ func routes(reader postgres.Reader, store ports.UnitOfWork, cache ports.Cache, d
 			Get:  (cheatsheet.GetCheatSheetHandler{Reader: reader, Cache: policy}).Handle,
 		},
 		Resume: httpapi.ResumeEndpoints{
+			Contacts:     (resume.GetContactsHandler{Reader: reader, Cache: policy}).Handle,
 			Summary:      (resume.GetSummaryHandler{Reader: reader, Cache: policy}).Handle,
 			Experiences:  (resume.GetExperiencesHandler{Reader: reader, Cache: policy}).Handle,
 			Education:    (resume.GetEducationHandler{Reader: reader, Cache: policy}).Handle,

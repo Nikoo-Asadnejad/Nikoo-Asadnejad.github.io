@@ -14,6 +14,9 @@ func (c SaveHandler) Handle(ctx context.Context, x *domain.Profile, v int64) err
 		if e := command.EnsureSkills(ctx, w, x.HighlightSkillIDs); e != nil {
 			return e
 		}
+		if e := command.EnsureLinks(ctx, w, x.LinkIDs); e != nil {
+			return e
+		}
 		return command.Persist(ctx, w.Profiles(), x, v)
 	})
 }

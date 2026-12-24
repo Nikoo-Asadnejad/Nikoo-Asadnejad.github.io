@@ -3,14 +3,22 @@ package article
 import (
 	"context"
 	s "github.com/Nikoo-Asadnejad/portfolio/backend/internal/domain/shared"
+	"reflect"
+	"regexp"
 	"strings"
+	"time"
 )
 
 type Metadata struct {
 	SEOTitle, SEODescription string
 	Tags                     []string
 }
+
+var languageTag = regexp.MustCompile(`^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$`)
+
 type Article struct {
+	ContentLanguage   string
+	ContentModifiedAt *time.Time
 	s.Root
 	s.Ordering
 	Slug, Title, Description, MediumURL, Body string
@@ -24,6 +32,9 @@ type Article struct {
 func (a Article) Validate() error {
 	if e := a.Root.Validate(); e != nil {
 		return e
+	}
+	if a.ContentLanguage != "" && !languageTag.MatchString(a.ContentLanguage) {
+		return s.Invalid("invalid content language")
 	}
 	if !s.ValidSlug(a.Slug) || !s.Required(a.Title, 300) || !s.Required(a.Description, 20000) || !a.Image.Valid(true) || !s.URL(a.MediumURL, true, false) || len(a.Body) > 2<<20 || !a.Type.Valid() || !a.Status.Valid() || !a.Ordering.Valid() {
 		return s.Invalid("invalid article")
@@ -58,4 +69,18 @@ type Repository interface {
 	Add(context.Context, *Article) error
 	Save(context.Context, *Article, int64) error
 	Delete(context.Context, s.ID, int64) error
+}
+
+func (a *Article) TrackContentChange(previous *Article) {
+	if a.ContentLanguage == "" {
+		a.ContentLanguage = "en"
+	}
+	if previous != nil {
+		a.ContentModifiedAt = previous.ContentModifiedAt
+	}
+	changed := previous == nil || a.Title != previous.Title || a.Description != previous.Description || a.Body != previous.Body || a.MediumURL != previous.MediumURL || a.ContentLanguage != previous.ContentLanguage || !reflect.DeepEqual(a.Metadata, previous.Metadata) || !reflect.DeepEqual(a.Image, previous.Image)
+	if a.Status == s.Published && (changed || previous.Status != s.Published) {
+		now := time.Now().UTC()
+		a.ContentModifiedAt = &now
+	}
 }

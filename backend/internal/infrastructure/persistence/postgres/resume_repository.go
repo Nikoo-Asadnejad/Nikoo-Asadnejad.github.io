@@ -1,6 +1,7 @@
 package postgres
 
 import (
+	"context"
 	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/domain/resume"
 	s "github.com/Nikoo-Asadnejad/portfolio/backend/internal/domain/shared"
 	"gorm.io/gorm"
@@ -24,7 +25,19 @@ func fromResume(m ResumeRow) *resume.Resume {
 }
 
 func (w Work) Resumes() resume.Repository {
-	return repository[resume.Resume, ResumeRow]{w.DB, toResume, fromResume, func(x *resume.Resume) error { return x.Validate() }, loadResume, saveResume, func(x *resume.Resume) s.ID { return x.ID }}
+	return resumeRepository{repository[resume.Resume, ResumeRow]{w.DB, toResume, fromResume, func(x *resume.Resume) error { return x.Validate() }, loadResume, saveResume, func(x *resume.Resume) s.ID { return x.ID }}}
+}
+
+type resumeRepository struct {
+	repository[resume.Resume, ResumeRow]
+}
+
+func (r resumeRepository) Get(ctx context.Context) (*resume.Resume, error) {
+	var m ResumeRow
+	if e := r.db.WithContext(ctx).Select("id").First(&m).Error; e != nil {
+		return nil, translate(e)
+	}
+	return r.GetByID(ctx, m.ID)
 }
 
 func loadResume(db *gorm.DB, x *resume.Resume, id s.ID) error {
@@ -62,17 +75,6 @@ func loadResume(db *gorm.DB, x *resume.Resume, id s.ID) error {
 		}
 	}
 	{
-		rows, e := childrenRows[LinkRow](db, id)
-		if e != nil {
-			return e
-		}
-		x.Links = []resume.Link{}
-		for _, m := range rows {
-			v := fromLink(m)
-			x.Links = append(x.Links, v)
-		}
-	}
-	{
 		rows, e := childrenRows[LanguageRow](db, id)
 		if e != nil {
 			return e
@@ -107,7 +109,13 @@ func loadResume(db *gorm.DB, x *resume.Resume, id s.ID) error {
 	for _, m := range rows {
 		x.ProjectIDs = append(x.ProjectIDs, m.ProjectID)
 	}
-	return nil
+	var e error
+	x.LinkIDs, e = loadReferences(db, "resume_link_refs", id)
+	if e != nil {
+		return e
+	}
+	x.ContactIDs, e = loadReferences(db, "resume_contacts", id)
+	return e
 }
 
 func saveResume(db *gorm.DB, x *resume.Resume, id s.ID) error {
@@ -139,15 +147,6 @@ func saveResume(db *gorm.DB, x *resume.Resume, id s.ID) error {
 		}
 	}
 	{
-		rows := []LinkRow{}
-		for _, v := range x.Links {
-			rows = append(rows, toLink(id, v))
-		}
-		if e := replaceChildren(db, id, rows); e != nil {
-			return e
-		}
-	}
-	{
 		rows := []LanguageRow{}
 		for _, v := range x.Languages {
 			rows = append(rows, toLanguage(id, v))
@@ -169,6 +168,12 @@ func saveResume(db *gorm.DB, x *resume.Resume, id s.ID) error {
 				return e
 			}
 		}
+	}
+	if e := saveReferences(db, "resume_link_refs", id, x.LinkIDs); e != nil {
+		return e
+	}
+	if e := saveReferences(db, "resume_contacts", id, x.ContactIDs); e != nil {
+		return e
 	}
 	if e := db.Where("resume_id = ?", id).Delete(&ProjectMembership{}).Error; e != nil {
 		return e

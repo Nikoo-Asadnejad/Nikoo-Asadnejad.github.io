@@ -22,6 +22,35 @@ func TestSeedContentValid(t *testing.T) {
 	if e = c.Resume.Validate(); e != nil {
 		t.Fatal(e)
 	}
+	links := map[s.ID]bool{}
+	for _, x := range c.Links {
+		if e = x.Validate(); e != nil {
+			t.Fatal(e)
+		}
+		links[x.ID] = true
+	}
+	contacts := map[s.ID]bool{}
+	for _, x := range c.Contacts {
+		if e = x.Validate(); e != nil {
+			t.Fatal(e)
+		}
+		contacts[x.ID] = true
+		for _, id := range x.LinkIDs {
+			if !links[id] {
+				t.Fatal("missing contact link")
+			}
+		}
+	}
+	for _, id := range append(c.Profile.LinkIDs, c.Resume.LinkIDs...) {
+		if !links[id] {
+			t.Fatal("missing selected link")
+		}
+	}
+	for _, id := range c.Resume.ContactIDs {
+		if !contacts[id] {
+			t.Fatal("missing selected contact")
+		}
+	}
 	skills := map[s.ID]bool{}
 	projects := map[s.ID]bool{}
 	for _, x := range c.Skills {

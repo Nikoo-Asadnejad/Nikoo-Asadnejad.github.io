@@ -28,11 +28,6 @@ type Course struct {
 	Topics, CredentialKind, CertificateImageURL, CertificateDocumentURL, CredentialURL string
 	DisplayOrder                                                                       int
 }
-type Link struct {
-	ID                           s.ID
-	Title, URL, LogoURL, IconKey string
-	DisplayOrder                 int
-}
 type Language struct {
 	ID                s.ID
 	Name, Proficiency string
@@ -52,7 +47,8 @@ type Resume struct {
 	ProjectIDs                  []s.ID
 	SkillGroups                 []SkillGroup
 	Courses                     []Course
-	Links                       []Link
+	LinkIDs                     []s.ID
+	ContactIDs                  []s.ID
 	Languages                   []Language
 	CVDocumentURL, CVPreviewURL string
 }
@@ -74,7 +70,7 @@ func (r Resume) Validate() error {
 	if e := r.Root.Validate(); e != nil {
 		return e
 	}
-	if len(r.Summary) == 0 || !s.UniqueIDs(r.ProjectIDs) || !s.URL(r.CVDocumentURL, true, true) || !s.URL(r.CVPreviewURL, true, true) {
+	if len(r.Summary) == 0 || !s.UniqueIDs(r.ProjectIDs) || !s.UniqueIDs(r.LinkIDs) || !s.UniqueIDs(r.ContactIDs) || !s.URL(r.CVDocumentURL, true, true) || !s.URL(r.CVPreviewURL, true, true) {
 		return s.Invalid("invalid resume")
 	}
 	for _, p := range r.Summary {
@@ -113,11 +109,6 @@ func (r Resume) Validate() error {
 		case "", "Training", "Certification", "Attendance":
 		default:
 			return s.Invalid("invalid credential kind")
-		}
-	}
-	for _, x := range r.Links {
-		if !child(x.ID, x.DisplayOrder) || !s.Required(x.Title, 160) || !s.URL(x.URL, false, false) || !s.URL(x.LogoURL, true, true) {
-			return s.Invalid("invalid link")
 		}
 	}
 	for _, x := range r.Languages {
@@ -159,6 +150,7 @@ func (r *Resume) SetSkillGroups(groups []SkillGroup) error {
 }
 
 type Repository interface {
+	Get(context.Context) (*Resume, error)
 	GetByID(context.Context, s.ID) (*Resume, error)
 	Add(context.Context, *Resume) error
 	Save(context.Context, *Resume, int64) error
@@ -292,36 +284,6 @@ func (r *Resume) RemoveCourse(id s.ID) error {
 	return r.apply(q)
 }
 
-func (r *Resume) AddLink(x Link) error {
-	q := *r
-	var e error
-	q.Links, e = addChild(r.Links, x.ID, x, func(x Link) s.ID { return x.ID })
-	if e != nil {
-		return e
-	}
-	return r.apply(q)
-}
-
-func (r *Resume) UpdateLink(x Link) error {
-	q := *r
-	var e error
-	q.Links, e = updateChild(r.Links, x.ID, x, func(x Link) s.ID { return x.ID })
-	if e != nil {
-		return e
-	}
-	return r.apply(q)
-}
-
-func (r *Resume) RemoveLink(id s.ID) error {
-	q := *r
-	var e error
-	q.Links, e = removeChild(r.Links, id, func(x Link) s.ID { return x.ID })
-	if e != nil {
-		return e
-	}
-	return r.apply(q)
-}
-
 func (r *Resume) AddLanguage(x Language) error {
 	q := *r
 	var e error
@@ -357,4 +319,26 @@ func (r *Resume) SetCVAssets(document, preview string) error {
 	q.CVDocumentURL = document
 	q.CVPreviewURL = preview
 	return r.apply(q)
+}
+
+func (r *Resume) AddSkillGroup(x SkillGroup) error {
+	groups, e := addChild(r.SkillGroups, x.ID, x, func(g SkillGroup) s.ID { return g.ID })
+	if e != nil {
+		return e
+	}
+	return r.SetSkillGroups(groups)
+}
+func (r *Resume) UpdateSkillGroup(x SkillGroup) error {
+	groups, e := updateChild(r.SkillGroups, x.ID, x, func(g SkillGroup) s.ID { return g.ID })
+	if e != nil {
+		return e
+	}
+	return r.SetSkillGroups(groups)
+}
+func (r *Resume) RemoveSkillGroup(id s.ID) error {
+	groups, e := removeChild(r.SkillGroups, id, func(g SkillGroup) s.ID { return g.ID })
+	if e != nil {
+		return e
+	}
+	return r.SetSkillGroups(groups)
 }

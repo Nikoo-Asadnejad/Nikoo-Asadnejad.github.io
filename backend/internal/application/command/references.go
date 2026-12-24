@@ -22,3 +22,20 @@ func EnsureProjects(ctx context.Context, w ports.Work, ids []s.ID) error {
 	}
 	return nil
 }
+
+func EnsureLinks(ctx context.Context, w ports.Work, ids []s.ID) error {
+	for _, id := range ids {
+		if _, e := w.Links().GetByID(ctx, id); e != nil {
+			return e
+		}
+	}
+	return nil
+}
+func EnsureContacts(ctx context.Context, w ports.Work, ids []s.ID) error {
+	for _, id := range ids {
+		if _, e := w.Contacts().GetByID(ctx, id); e != nil {
+			return e
+		}
+	}
+	return nil
+}

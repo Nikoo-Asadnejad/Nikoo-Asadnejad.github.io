@@ -1,0 +1,1 @@
+DROP INDEX role_normalized_name;ALTER TABLE roles DROP COLUMN normalized_name,DROP COLUMN description;ALTER TABLE users DROP COLUMN display_name,DROP COLUMN email,DROP COLUMN deleted,DROP COLUMN must_change_password;

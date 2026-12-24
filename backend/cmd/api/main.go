@@ -2,12 +2,21 @@ package main
 
 import (
 	"context"
+	"crypto/rand"
+	"encoding/base64"
 	"errors"
+	assetapp "github.com/Nikoo-Asadnejad/portfolio/backend/internal/application/features/assets"
+	appauth "github.com/Nikoo-Asadnejad/portfolio/backend/internal/application/features/auth"
+	userapp "github.com/Nikoo-Asadnejad/portfolio/backend/internal/application/features/user"
+	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/application/security"
+	assetinfra "github.com/Nikoo-Asadnejad/portfolio/backend/internal/infrastructure/assets"
+	authinfra "github.com/Nikoo-Asadnejad/portfolio/backend/internal/infrastructure/auth"
 	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/infrastructure/cache"
 	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/infrastructure/config"
 	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/infrastructure/markdown"
 	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/infrastructure/notifications"
 	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/infrastructure/persistence/postgres"
+	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/infrastructure/publishing"
 	httpapi "github.com/Nikoo-Asadnejad/portfolio/backend/internal/transport/http"
 	"github.com/redis/go-redis/v9"
 	"log/slog"
@@ -67,6 +76,44 @@ func run(log *slog.Logger) error {
 	go func() { defer close(done); worker.Run(ctx) }()
 	defer func() { stop(); <-done }()
 	settings := routes(postgres.Reader{DB: db, Parser: markdown.Parser{}}, store, rc, sql, c.CacheTTL)
+	tokenAdapter, e := authinfra.Load(os.Getenv("JWT_PRIVATE_KEY_FILE"), os.Getenv("JWT_PUBLIC_KEY_FILE"), os.Getenv("JWT_ISSUER"), os.Getenv("JWT_AUDIENCE"), os.Getenv("JWT_KEY_ID"))
+	if e != nil {
+		return e
+	}
+	authStore := postgres.AuthStore{DB: db}
+	var tokens appauth.Tokens
+	if tokenAdapter != nil {
+		tokens = tokenAdapter
+	}
+	randomPassword := make([]byte, 32)
+	if _, e = rand.Read(randomPassword); e != nil {
+		return e
+	}
+	passwords := authinfra.Passwords{}
+	dummy, e := passwords.Hash(base64.RawStdEncoding.EncodeToString(randomPassword))
+	if e != nil {
+		return e
+	}
+	settings.Account = httpapi.AccountEndpoints{Me: (appauth.MeHandler{UOW: store}).Handle, ChangePassword: (appauth.ChangePasswordHandler{UOW: store, Passwords: passwords, Hasher: passwords}).Handle, LogoutAll: (appauth.LogoutAllHandler{UOW: store}).Handle, ResetPassword: (userapp.ResetPasswordHandler{UOW: store, Passwords: passwords}).Handle}
+	csrfSecret := []byte(os.Getenv("CSRF_SECRET"))
+	if tokenAdapter != nil && len(csrfSecret) < 32 {
+		return errors.New("CSRF_SECRET must contain at least 32 bytes")
+	}
+	settings.Auth = httpapi.AuthEndpoints{CSRFSecret: csrfSecret, SecureCookies: os.Getenv("COOKIE_SECURE") != "false", Origins: c.Origins, Refresh: (appauth.RefreshHandler{Store: authStore, Tokens: tokens}).Handle, CookieLogout: (appauth.CookieLogoutHandler{Store: authStore}).Handle, Login: (appauth.LoginHandler{Store: authStore, Tokens: tokens, Passwords: passwords, DummyHash: dummy, TTL: 15 * time.Minute}).Handle, Authenticate: (appauth.AuthenticateHandler{Store: authStore, Tokens: tokens}).Handle, Logout: (appauth.LogoutHandler{Store: authStore}).Handle}
+	reader := postgres.Reader{DB: db}
+	settings.RecordRejection = reader.RecordRejection
+	settings.Operations = httpapi.OperationsEndpoints{Upload: (assetapp.UploadHandler{Store: assetinfra.Files{Directory: os.Getenv("ASSET_DIRECTORY"), PublicBase: os.Getenv("ASSET_PUBLIC_BASE_URL"), Metadata: reader}}).Handle, Publishing: func(ctx context.Context) (any, error) {
+		if e := security.Require(ctx, "profile.read"); e != nil {
+			return nil, e
+		}
+		return reader.PublishingJobs(ctx)
+	}}
+	publishingDone := make(chan struct{})
+	go func() {
+		defer close(publishingDone)
+		(publishing.Worker{Store: store, URL: os.Getenv("BUILD_WEBHOOK_URL"), Secret: os.Getenv("BUILD_WEBHOOK_SECRET")}).Run(ctx)
+	}()
+	defer func() { stop(); <-publishingDone }()
 	settings.AllowedOrigins = c.Origins
 	settings.Log = log
 	settings.Timeout = c.RequestTimeout

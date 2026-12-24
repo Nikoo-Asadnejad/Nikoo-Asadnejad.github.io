@@ -60,6 +60,9 @@ func translate(e error) error {
 	if e == nil {
 		return nil
 	}
+	if errors.Is(e, s.ErrUnauthorized) || errors.Is(e, s.ErrForbidden) || errors.Is(e, s.ErrInvalid) || errors.Is(e, s.ErrConflict) || errors.Is(e, s.ErrNotFound) {
+		return e
+	}
 	if errors.Is(e, gorm.ErrRecordNotFound) {
 		return s.ErrNotFound
 	}
@@ -99,6 +102,7 @@ func (r repository[D, M]) Add(ctx context.Context, x *D) error {
 		return e
 	}
 	m := r.to(x)
+	r.markAuditTarget(r.id(x))
 	db := r.db.WithContext(ctx)
 	if e := db.Create(&m).Error; e != nil {
 		return translate(e)
@@ -117,6 +121,7 @@ func (r repository[D, M]) Save(ctx context.Context, x *D, expected int64) error 
 		return s.ErrConflict
 	}
 	m := r.to(x)
+	r.markAuditTarget(r.id(x))
 	db := r.db.WithContext(ctx)
 	versioned, ok := any(&m).(interface{ setNewVersion(int64) })
 	if !ok {
@@ -137,6 +142,7 @@ func (r repository[D, M]) Save(ctx context.Context, x *D, expected int64) error 
 }
 
 func (r repository[D, M]) Delete(ctx context.Context, id s.ID, v int64) error {
+	r.markAuditTarget(id)
 	q := r.db.WithContext(ctx).Where("id = ? AND version = ?", id, v).Delete(new(M))
 	if q.Error != nil {
 		return translate(q.Error)
@@ -145,4 +151,12 @@ func (r repository[D, M]) Delete(ctx context.Context, id s.ID, v int64) error {
 		return s.ErrConflict
 	}
 	return nil
+}
+
+func (r repository[D, M]) markAuditTarget(id s.ID) {
+	if r.db.Statement != nil && r.db.Statement.Context != nil {
+		if scope, ok := r.db.Statement.Context.Value(auditScopeKey{}).(*auditScope); ok {
+			scope.TargetID = string(id)
+		}
+	}
 }

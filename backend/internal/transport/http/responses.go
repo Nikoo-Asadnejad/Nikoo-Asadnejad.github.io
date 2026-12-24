@@ -23,6 +23,9 @@ func write(w http.ResponseWriter, status int, v any) {
 	_ = json.NewEncoder(w).Encode(v)
 }
 func fail(w http.ResponseWriter, r *http.Request, status int, code, message string) {
+	if fn, ok := r.Context().Value(rejectionKey{}).(func(context.Context, int)); ok && fn != nil {
+		fn(r.Context(), status)
+	}
 	failures.Add(1)
 	w.Header().Set("Cache-Control", "no-store")
 	id, _ := r.Context().Value(requestKey{}).(string)
@@ -30,6 +33,10 @@ func fail(w http.ResponseWriter, r *http.Request, status int, code, message stri
 }
 func report(w http.ResponseWriter, r *http.Request, e error) {
 	switch {
+	case errors.Is(e, s.ErrUnauthorized):
+		fail(w, r, 401, "invalid_credentials", "Invalid credentials or session")
+	case errors.Is(e, s.ErrForbidden):
+		fail(w, r, 403, "forbidden", "Permission denied")
 	case errors.Is(e, s.ErrInvalid):
 		fail(w, r, 400, "validation_error", e.Error())
 	case errors.Is(e, s.ErrNotFound):
@@ -68,6 +75,9 @@ func public(w http.ResponseWriter, r *http.Request, v any) {
 }
 func filter(r *http.Request) (query.Filter, error) {
 	f := query.Filter{Search: r.URL.Query().Get("search")}
+	if r.URL.Path == "/api/v1/admin/skills" && r.URL.Query().Has("q") {
+		f.Search = r.URL.Query().Get("q")
+	}
 	for key, target := range map[string]*int{"page": &f.Page, "limit": &f.Limit} {
 		if v := r.URL.Query().Get(key); v != "" {
 			n, e := strconv.Atoi(v)

@@ -19,7 +19,7 @@ func articleDTO(m ArticleRow, detail bool) articleview.Article {
 		body = m.Body
 	}
 	meta := m.Metadata.ValueData
-	return articleview.Article{ID: string(m.ID), Slug: m.Slug, Title: m.Title, Description: m.Description, Abstract: m.Description, MediumURL: m.MediumURL, URL: m.MediumURL, PublishedOn: string(m.PublishedOn), Published: dateText(string(m.PublishedOn)), Image: im, Metadata: articleview.Metadata{SEOTitle: meta.SEOTitle, SEODescription: meta.SEODescription, Tags: nonnil(meta.Tags)}, Body: body, Type: string(m.Type), Featured: m.Type == s.Featured, DisplayOrder: m.DisplayOrder, FeaturedOrder: m.FeaturedOrder}
+	return articleview.Article{ContentLanguage: m.ContentLanguage, ContentModifiedAt: m.ContentModifiedAt, ID: string(m.ID), Slug: m.Slug, Title: m.Title, Description: m.Description, Abstract: m.Description, MediumURL: m.MediumURL, URL: m.MediumURL, PublishedOn: string(m.PublishedOn), Published: dateText(string(m.PublishedOn)), Image: im, Metadata: articleview.Metadata{SEOTitle: meta.SEOTitle, SEODescription: meta.SEODescription, Tags: nonnil(meta.Tags)}, Body: body, Type: string(m.Type), Featured: m.Type == s.Featured, DisplayOrder: m.DisplayOrder, FeaturedOrder: m.FeaturedOrder}
 }
 
 func (r Reader) Articles(ctx context.Context, f query.Filter, featured bool) (query.Page[articleview.Article], error) {

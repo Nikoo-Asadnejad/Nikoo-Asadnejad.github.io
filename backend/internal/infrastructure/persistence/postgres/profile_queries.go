@@ -11,12 +11,22 @@ import (
 func (r Reader) GetProfile(ctx context.Context) (profileview.Profile, error) {
 	var m ProfileRow
 	e := r.DB.WithContext(ctx).First(&m).Error
-	return profileview.Profile{Name: m.Name, LocalizedName: m.LocalizedName, Title: m.Title, Summary: m.Summary, Image: image(m.Image.ValueData), Email: m.Email, Phone: m.Phone, Location: m.Location}, translate(e)
+	var contact ContactRow
+	if e == nil {
+		q := r.DB.WithContext(ctx).Table("contacts c").Select("c.*").Joins("JOIN resume_contacts ref ON ref.target_id = c.id").Order("ref.position, c.id").Limit(1).Scan(&contact)
+		if q.Error != nil {
+			return profileview.Profile{}, translate(q.Error)
+		}
+	}
+	return profileview.Profile{Name: m.Name, LocalizedName: m.LocalizedName, Title: m.Title, Summary: m.Summary, Image: image(m.Image.ValueData), Email: contact.Email, Phone: contact.Phone, Location: m.Location}, translate(e)
 }
 
 func (r Reader) GetProfileImage(ctx context.Context) (readmodel.Image, error) {
 	var m ProfileRow
 	e := r.DB.WithContext(ctx).Select("id,image").First(&m).Error
+	if e == nil && m.Image.ValueData.URL == "" {
+		return readmodel.Image{}, s.ErrNotFound
+	}
 	return image(m.Image.ValueData), translate(e)
 }
 

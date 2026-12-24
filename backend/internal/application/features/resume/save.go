@@ -17,6 +17,12 @@ func (c SaveHandler) Handle(ctx context.Context, x *domain.Resume, v int64) erro
 		if e := command.EnsureProjects(ctx, w, x.ProjectIDs); e != nil {
 			return e
 		}
+		if e := command.EnsureLinks(ctx, w, x.LinkIDs); e != nil {
+			return e
+		}
+		if e := command.EnsureContacts(ctx, w, x.ContactIDs); e != nil {
+			return e
+		}
 		return command.Persist(ctx, w.Resumes(), x, v)
 	})
 }

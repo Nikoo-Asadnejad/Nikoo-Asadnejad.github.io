@@ -6,8 +6,6 @@
     "LocalizedName": "نیکو اسدنژاد",
     "Title": "Senior Software Engineer",
     "Summary": "I am a Senior Software Engineer, backend developer, and software consultant designing reliable, high-performance software with C#, .NET, distributed systems, and modern architecture practices. I am also familiar with Agentic AI, RAG, LangChain, and LangGraph.",
-    "Email": "nikoo.asadnejad.work@gmail.com",
-    "Phone": "+989101330730",
     "Location": "Tehran, Iran",
     "Image": {
       "URL": "/assets/nikoo-asadnejad-profile.webp",
@@ -31,6 +29,11 @@
       "15f6d64d-d4b7-591a-b825-d5b961e83139",
       "a7c8381b-6050-571e-b1f7-f4ce2644075e",
       "2501323a-9cfb-52fa-b922-b0327749c364"
+    ],
+    "LinkIDs": [
+      "8b6cebb7-c34f-5661-9474-d63693dd3d11",
+      "934565cc-e54d-52d9-907d-b24c9b4a468a",
+      "e966bdb9-509c-5d90-9489-cdad229c1db0"
     ]
   },
   "Projects": [
@@ -1931,29 +1934,6 @@
         "DisplayOrder": 6
       }
     ],
-    "Links": [
-      {
-        "ID": "8b6cebb7-c34f-5661-9474-d63693dd3d11",
-        "Title": "GitHub",
-        "URL": "https://github.com/Nikoo-Asadnejad",
-        "IconKey": "github",
-        "DisplayOrder": 0
-      },
-      {
-        "ID": "934565cc-e54d-52d9-907d-b24c9b4a468a",
-        "Title": "LinkedIn",
-        "URL": "https://www.linkedin.com/in/nikoo-asadnejad-84611b180/",
-        "IconKey": "linkedin",
-        "DisplayOrder": 1
-      },
-      {
-        "ID": "e966bdb9-509c-5d90-9489-cdad229c1db0",
-        "Title": "Medium",
-        "URL": "https://medium.com/@nikoo.asadnejad.work",
-        "IconKey": "medium",
-        "DisplayOrder": 2
-      }
-    ],
     "Languages": [
       {
         "ID": "644dd192-dfa8-5b64-ae13-74e71d5727f0",
@@ -2105,6 +2085,14 @@
         ],
         "DisplayOrder": 7
       }
+    ],
+    "LinkIDs": [
+      "8b6cebb7-c34f-5661-9474-d63693dd3d11",
+      "934565cc-e54d-52d9-907d-b24c9b4a468a",
+      "e966bdb9-509c-5d90-9489-cdad229c1db0"
+    ],
+    "ContactIDs": [
+      "6a64e78f-572c-5070-b100-9e1e0e156430"
     ]
   },
   "CheatSheets": [
@@ -2175,6 +2163,42 @@
       ],
       "DisplayOrder": 3,
       "Status": "Published"
+    }
+  ],
+  "Links": [
+    {
+      "ID": "8b6cebb7-c34f-5661-9474-d63693dd3d11",
+      "Title": "GitHub",
+      "URL": "https://github.com/Nikoo-Asadnejad",
+      "IconKey": "github",
+      "Version": 1
+    },
+    {
+      "ID": "934565cc-e54d-52d9-907d-b24c9b4a468a",
+      "Title": "LinkedIn",
+      "URL": "https://www.linkedin.com/in/nikoo-asadnejad-84611b180/",
+      "IconKey": "linkedin",
+      "Version": 1
+    },
+    {
+      "ID": "e966bdb9-509c-5d90-9489-cdad229c1db0",
+      "Title": "Medium",
+      "URL": "https://medium.com/@nikoo.asadnejad.work",
+      "IconKey": "medium",
+      "Version": 1
+    }
+  ],
+  "Contacts": [
+    {
+      "ID": "6a64e78f-572c-5070-b100-9e1e0e156430",
+      "Version": 1,
+      "Email": "nikoo.asadnejad.work@gmail.com",
+      "Phone": "+989101330730",
+      "LinkIDs": [
+        "8b6cebb7-c34f-5661-9474-d63693dd3d11",
+        "934565cc-e54d-52d9-907d-b24c9b4a468a",
+        "e966bdb9-509c-5d90-9489-cdad229c1db0"
+      ]
     }
   ]
 }
