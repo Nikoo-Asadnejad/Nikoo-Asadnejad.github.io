@@ -493,3 +493,12 @@ a.detail-card:hover { border-color: var(--cyan); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+.article-reading header { margin-block: 2rem; }
+.article-reading h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); }
+.article-reading h2 { font-size: 1.8rem; margin-top: 2.5rem; }
+.article-reading h3 { margin-top: 2rem; }
+.article-reading p, .article-reading li { line-height: 1.9; }
+.article-reading pre, .article-reading table { display: block; overflow: auto; padding: 1rem; border: 1px solid var(--border); background: var(--background-soft); border-radius: 12px; }
+.article-reading td, .article-reading th { padding: .5rem; border-bottom: 1px solid var(--border); }
+.article-reading p a, .article-reading li a { color: var(--cyan); text-decoration: underline; }

@@ -1,25 +1,25 @@
-import type { Metadata } from "next";
 import { ArticleSearch } from "@/components/ArticleSearch";
-import { articles } from "@/content/articles";
-import { pageMetadata } from "@/lib/seo";
+import { getArticleCards } from "@/lib/publishedArticles";
 
-export const metadata: Metadata = pageMetadata(
-  "Articles",
-  "Articles by software engineer and backend developer Nikoo Asadnejad about software architecture, .NET, distributed systems, cloud-native engineering, and AI.",
-  "/articles/",
-);
-
-export default function ArticlesPage() {
+export default async function ArticlesIndex() {
+  const articles = await getArticleCards();
   return (
     <>
       <section className="page-hero section">
         <div className="container narrow">
           <p className="eyebrow">Writing</p>
           <h1>Engineering ideas, explained clearly.</h1>
-          <p>Notes and practical guides on software architecture, .NET, distributed systems, cloud-native engineering, security, and modern AI.</p>
+          <p>
+            Notes and practical guides on software architecture, .NET,
+            distributed systems, cloud-native engineering, security, and modern
+            AI.
+          </p>
         </div>
       </section>
-      <section className="section page-content" aria-labelledby="all-articles-title">
+      <section
+        className="section page-content"
+        aria-labelledby="all-articles-title"
+      >
         <div className="container">
           <div className="section-heading articles-heading">
             <div>

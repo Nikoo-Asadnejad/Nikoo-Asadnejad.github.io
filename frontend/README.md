@@ -46,3 +46,9 @@ docker run --rm -p 8080:80 nikoo-portfolio
 ```
 
 Open `http://localhost:8080`.
+
+## Articles from the Go content API
+
+Set `CONTENT_API_ORIGIN` to the Go service origin when running the production build. The exporter reads every published article page, renders locally hosted Markdown at `/articles/{slug}/`, and includes those pages in the article listing and sitemap. Medium-only records keep their external links. With this variable empty, the existing static Medium listing is used.
+
+The exporter fails on content API errors so a rebuild cannot silently drop published articles. Author identity comes from the public Profile API. Local articles include canonical URLs, article social metadata, `BlogPosting` JSON-LD, language, section anchors and the full readable body in exported HTML. Deploy the rebuilt `out/` directory with genuine 404 responses for absent article URLs. Configure the backend rebuild webhook to invoke this build with the same content API and public site origins.
