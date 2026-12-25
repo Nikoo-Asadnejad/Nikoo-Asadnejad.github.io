@@ -6,3 +6,4 @@ frontend/npm-debug.log*
 frontend/*.tsbuildinfo
 frontend/.env.local
 frontend/.content/
+.env

@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 const config: NextConfig = {
+  output: process.env.DOCKER_STANDALONE === "true" ? "standalone" : undefined,
   async rewrites() {
     return [
       {

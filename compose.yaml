@@ -1,0 +1,136 @@
+name: nikoo-portfolio
+
+x-database: &database
+  DATABASE_URL: postgres://portfolio:${POSTGRES_PASSWORD:-portfolio_local}@postgres:5432/portfolio?sslmode=disable
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: portfolio
+      POSTGRES_USER: portfolio
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-portfolio_local}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portfolio -d portfolio"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru", "--save", ""]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  initialize:
+    build:
+      context: ./backend
+      target: initialize
+    environment:
+      <<: *database
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-nikoo}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    volumes:
+      - auth_data:/run/auth
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    build:
+      context: ./backend
+      target: runtime
+    command: ["sh", "/app/docker/run-local-api.sh"]
+    environment:
+      <<: *database
+      REDIS_URL: redis://redis:6379/0
+      HTTP_PORT: "8080"
+      ALLOWED_ORIGINS: ${ADMIN_URL:-http://localhost:3001},http://127.0.0.1:${ADMIN_PORT:-3001},${WEBSITE_URL:-http://localhost:3000},http://127.0.0.1:${WEBSITE_PORT:-3000}
+      JWT_PRIVATE_KEY_FILE: /run/auth/private.pem
+      JWT_PUBLIC_KEY_FILE: /run/auth/public.pem
+      JWT_ISSUER: nikoo-portfolio
+      JWT_AUDIENCE: nikoo-portfolio-admin
+      JWT_KEY_ID: local-compose-1
+      COOKIE_SECURE: "false"
+      ASSET_DIRECTORY: /var/lib/portfolio-assets
+      ASSET_PUBLIC_BASE_URL: ${WEBSITE_URL:-http://localhost:3000}/uploads
+    volumes:
+      - auth_data:/run/auth:ro
+      - assets_data:/var/lib/portfolio-assets
+    ports:
+      - "127.0.0.1:${API_PORT:-8080}:8080"
+    depends_on:
+      initialize:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/health/ready"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  website-build:
+    build:
+      context: ./frontend
+      target: source
+    command: ["sh", "scripts/export-compose.sh"]
+    environment:
+      CONTENT_API_ORIGIN: http://api:8080
+      NEXT_PUBLIC_SITE_URL: ${WEBSITE_URL:-http://localhost:3000}
+      NEXT_TELEMETRY_DISABLED: "1"
+    volumes:
+      - website_output:/site
+    depends_on:
+      api:
+        condition: service_healthy
+
+  website:
+    image: nginx:1.29-alpine
+    volumes:
+      - ./frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - website_output:/usr/share/nginx/html:ro
+      - assets_data:/var/lib/portfolio-assets:ro
+    ports:
+      - "127.0.0.1:${WEBSITE_PORT:-3000}:80"
+    depends_on:
+      website-build:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  admin:
+    build:
+      context: ./admin
+      args:
+        API_ORIGIN: http://api:8080
+        NEXT_PUBLIC_SITE_URL: ${WEBSITE_URL:-http://localhost:3000}
+    ports:
+      - "127.0.0.1:${ADMIN_PORT:-3001}:3001"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/admin/login').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  auth_data:
+  assets_data:
+  website_output:
