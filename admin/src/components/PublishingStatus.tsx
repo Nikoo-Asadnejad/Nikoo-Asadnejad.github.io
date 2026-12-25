@@ -42,7 +42,7 @@ export default function PublishingStatus({ revision }: { revision: string }) {
   };
   return (
     <section
-      className="panel panel-body row between"
+      className="panel panel-body row between publication-status"
       aria-label="Publication status"
     >
       <div>

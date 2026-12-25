@@ -10,6 +10,7 @@ import {
   Value,
   write,
 } from "../lib/fields";
+import ContentTable from "./ContentTable";
 import SkillPicker from "./SkillPicker";
 import Editor from "./Editor";
 import type { Me, References } from "../lib/contracts";
@@ -47,6 +48,8 @@ function Workspace() {
   const resource = path[1] || "articles",
     section = resource === "resume" ? path[2] || "summary" : "";
   const recordId = resource !== "resume" ? path[2] : undefined;
+  const fullPageCollection = resource === "articles" || resource === "projects";
+  const collectionEditor = fullPageCollection && Boolean(recordId);
   const kind =
     resource === "resume"
       ? section === "summary"
@@ -167,6 +170,19 @@ function Workspace() {
         };
       }
     }
+    if (fullPageCollection && recordId) {
+      const draft =
+        recordId === "new"
+          ? defaults(kind)
+          : await request<RecordData>(endpoint + "/" + recordId);
+      return {
+        draft,
+        version: draft.version,
+        references: undefined,
+        items: undefined,
+        total: undefined,
+      };
+    }
     const list = await request<Result>(
       endpoint +
         "?page=" +
@@ -194,6 +210,7 @@ function Workspace() {
     page,
     search,
     recordId,
+    fullPageCollection,
     child,
   ]);
   const applyView = useCallback(
@@ -328,7 +345,7 @@ function Workspace() {
       if (!singleton && !child && !draft.id)
         router.replace("/admin/" + resource + "/" + result.id);
       setMessage("Saved in Go.");
-      if (!singleton) {
+      if (!singleton && !fullPageCollection) {
         const list = await request<Result>(
           endpoint +
             "?page=" +
@@ -543,6 +560,15 @@ function Workspace() {
           <span>{me.user.displayName}</span>
         </div>
         <div className="content">
+          {collectionEditor && (
+            <button
+              className="button secondary collection-back"
+              type="button"
+              onClick={() => navigate("/admin/" + resource)}
+            >
+              ← All {labels[resource].toLowerCase()}
+            </button>
+          )}
           <header className="page-head">
             <h1>{labels[resource] || "Admin"}</h1>
           </header>
@@ -709,10 +735,16 @@ function Workspace() {
                   )}
                 </div>
               ) : (
-                <div className={singleton ? "stack" : "grid"}>
-                  {!singleton && (
+                <div
+                  className={singleton || fullPageCollection ? "stack" : "grid"}
+                >
+                  {!singleton && !collectionEditor && (
                     <section className="panel">
-                      <div className="filter">
+                      <div
+                        className={
+                          fullPageCollection ? "collection-controls" : "filter"
+                        }
+                      >
                         <form
                           className="row"
                           onSubmit={(e) => {
@@ -730,6 +762,9 @@ function Workspace() {
                         >
                           <input
                             aria-label="Search records"
+                            placeholder={
+                              "Search " + labels[resource].toLowerCase()
+                            }
                             name="search"
                             defaultValue={search}
                           />
@@ -738,7 +773,10 @@ function Workspace() {
                         <button
                           type="button"
                           className="button primary"
-                          disabled={busy}
+                          disabled={
+                            busy ||
+                            !can(resource + (child ? ".update" : ".create"))
+                          }
                           onClick={() => {
                             if (!dirty || confirm("Discard changes?")) {
                               if (child) {
@@ -769,30 +807,44 @@ function Workspace() {
                           </select>
                         </label>
                       )}
-                      <div className="list">
-                        {visibleItems.map((item) => (
-                          <button
-                            type="button"
-                            className="record"
-                            key={String(item.id)}
-                            aria-pressed={draft.id === item.id}
-                            disabled={busy}
-                            onClick={() => {
-                              if (child) void select(item);
-                              else
-                                navigate("/admin/" + resource + "/" + item.id);
-                            }}
-                          >
-                            <strong>{name(item)}</strong>
-                            <small>
-                              {String(item.status || item.level || "")}
-                            </small>
-                          </button>
-                        ))}
-                        {!visibleItems.length && (
-                          <p>No matching records on this page.</p>
-                        )}
-                      </div>
+                      {fullPageCollection ? (
+                        <ContentTable
+                          key={resource + page + search + statusFilter}
+                          records={visibleItems}
+                          resource={resource}
+                          disabled={busy}
+                          onEdit={(id) =>
+                            navigate("/admin/" + resource + "/" + id)
+                          }
+                        />
+                      ) : (
+                        <div className="list">
+                          {visibleItems.map((item) => (
+                            <button
+                              type="button"
+                              className="record"
+                              key={String(item.id)}
+                              aria-pressed={draft.id === item.id}
+                              disabled={busy}
+                              onClick={() => {
+                                if (child) void select(item);
+                                else
+                                  navigate(
+                                    "/admin/" + resource + "/" + item.id,
+                                  );
+                              }}
+                            >
+                              <strong>{name(item)}</strong>
+                              <small>
+                                {String(item.status || item.level || "")}
+                              </small>
+                            </button>
+                          ))}
+                          {!visibleItems.length && (
+                            <p>No matching records on this page.</p>
+                          )}
+                        </div>
+                      )}
                       {!child && (
                         <div className="panel-foot row">
                           <button
@@ -814,188 +866,197 @@ function Workspace() {
                       )}
                     </section>
                   )}
-                  <form className="panel" onSubmit={save}>
-                    <div className="panel-head row between">
-                      <h2>
-                        {draft.id ? "Edit" : "Add"} {labels[kind] || kind}
-                      </h2>
-                      <span>{String(draft.status || "")}</span>
-                    </div>
-                    <fieldset
-                      disabled={busy || !writable}
-                      className="panel-body fields"
-                    >
-                      {controls()}
-                      {resource === "projects" && (
-                        <>
-                          <div className="wide">
-                            <h3>Technologies</h3>
-                            <SkillPicker
-                              ids={(draft.skillIds as string[]) || []}
-                              onChange={(ids) => {
-                                edit("skillIds", ids);
-                                edit(
-                                  "featuredSkillIds",
-                                  (
-                                    (draft.featuredSkillIds as string[]) || []
-                                  ).filter((id) => ids.includes(id)),
-                                );
-                              }}
-                            />
-                          </div>
-                          <div className="wide">
-                            <h3>Featured technologies</h3>
-                            {((draft.skillIds as string[]) || []).map((id) => (
-                              <label className="check" key={id}>
-                                <input
-                                  type="checkbox"
-                                  checked={(
-                                    (draft.featuredSkillIds as string[]) || []
-                                  ).includes(id)}
-                                  onChange={(e) =>
-                                    edit(
-                                      "featuredSkillIds",
-                                      e.target.checked
-                                        ? [
-                                            ...((draft.featuredSkillIds as string[]) ||
-                                              []),
-                                            id,
-                                          ]
-                                        : (
-                                            (draft.featuredSkillIds as string[]) ||
-                                            []
-                                          ).filter((value) => value !== id),
-                                    )
-                                  }
-                                />
-                                <SkillName id={id} />
-                              </label>
-                            ))}
-                          </div>
-                        </>
-                      )}
-                      {resource === "profile" && (
-                        <>
-                          <div className="wide">
-                            <h3>Homepage skills</h3>
-                            <SkillPicker
-                              ids={(draft.highlightSkillIds as string[]) || []}
-                              onChange={(ids) => edit("highlightSkillIds", ids)}
-                            />
-                          </div>
-                          <PortraitUpload
-                            url={String(read(draft, "image.url") || "")}
-                            alt={String(read(draft, "image.altText") || "")}
-                            disabled={!can("assets.create")}
-                            onPending={setPortraitPending}
-                            onUploaded={(url) => edit("image.url", url)}
-                          />
-                        </>
-                      )}
-                      {resource === "articles" &&
-                        (String(draft.mediumUrl || "") &&
-                        !String(draft.body || "").trim() ? (
-                          <p className="wide hint">
-                            External article. The portfolio listing links to
-                            Medium.
-                          </p>
-                        ) : (
-                          <div className="wide search-preview">
-                            <strong>
-                              {String(
-                                read(draft, "metadata.seoTitle") ||
-                                  draft.title ||
-                                  "Article title",
-                              )}
-                            </strong>
-                            <p>
-                              {publicSite}/articles/
-                              {String(draft.slug || "{slug}")}/
-                            </p>
-                            <p>
-                              {String(
-                                read(draft, "metadata.seoDescription") ||
-                                  draft.description ||
-                                  "",
-                              )}
-                            </p>
-                          </div>
-                        ))}
-                    </fieldset>
-                    <div className="panel-foot actions">
-                      <button
-                        className="button primary"
-                        disabled={busy || !writable || portraitPending}
+                  {(!fullPageCollection || collectionEditor) && (
+                    <form className="panel" onSubmit={save}>
+                      <div className="panel-head row between">
+                        <h2>
+                          {draft.id ? "Edit" : "Add"} {labels[kind] || kind}
+                        </h2>
+                        <span>{String(draft.status || "")}</span>
+                      </div>
+                      <fieldset
+                        disabled={busy || !writable}
+                        className="panel-body fields"
                       >
-                        Save {draft.status === "Draft" ? "draft" : "changes"}
-                      </button>
-                      {["articles", "projects"].includes(resource) &&
-                        draft.id &&
-                        ["publish", "unpublish", "archive"]
-                          .filter((action) =>
-                            action === "unpublish"
-                              ? draft.status === "Published"
-                              : action === "publish"
-                                ? draft.status !== "Published"
-                                : draft.status !== "Archived",
-                          )
-                          .map((action) => (
-                            <button
-                              type="button"
-                              className="button secondary"
-                              key={action}
-                              disabled={
-                                busy || dirty || !can(resource + ".publish")
-                              }
-                              onClick={() =>
-                                void run(async () => {
-                                  const result = await request<RecordData>(
-                                    endpoint + "/" + draft.id + "/" + action,
-                                    "POST",
-                                    undefined,
-                                    draft.version,
+                        {controls()}
+                        {resource === "projects" && (
+                          <>
+                            <div className="wide">
+                              <h3>Technologies</h3>
+                              <SkillPicker
+                                ids={(draft.skillIds as string[]) || []}
+                                onChange={(ids) => {
+                                  edit("skillIds", ids);
+                                  edit(
+                                    "featuredSkillIds",
+                                    (
+                                      (draft.featuredSkillIds as string[]) || []
+                                    ).filter((id) => ids.includes(id)),
                                   );
-                                  setDraft(result);
-                                  setItems((old) =>
-                                    old.map((item) =>
-                                      item.id === result.id ? result : item,
-                                    ),
-                                  );
-                                  setMessage(
-                                    "Content " +
-                                      action +
-                                      " succeeded. Public visibility follows the website rebuild.",
-                                  );
-                                })
-                              }
-                            >
-                              {action}
-                            </button>
+                                }}
+                              />
+                            </div>
+                            <div className="wide">
+                              <h3>Featured technologies</h3>
+                              {((draft.skillIds as string[]) || []).map(
+                                (id) => (
+                                  <label className="check" key={id}>
+                                    <input
+                                      type="checkbox"
+                                      checked={(
+                                        (draft.featuredSkillIds as string[]) ||
+                                        []
+                                      ).includes(id)}
+                                      onChange={(e) =>
+                                        edit(
+                                          "featuredSkillIds",
+                                          e.target.checked
+                                            ? [
+                                                ...((draft.featuredSkillIds as string[]) ||
+                                                  []),
+                                                id,
+                                              ]
+                                            : (
+                                                (draft.featuredSkillIds as string[]) ||
+                                                []
+                                              ).filter((value) => value !== id),
+                                        )
+                                      }
+                                    />
+                                    <SkillName id={id} />
+                                  </label>
+                                ),
+                              )}
+                            </div>
+                          </>
+                        )}
+                        {resource === "profile" && (
+                          <>
+                            <div className="wide">
+                              <h3>Homepage skills</h3>
+                              <SkillPicker
+                                ids={
+                                  (draft.highlightSkillIds as string[]) || []
+                                }
+                                onChange={(ids) =>
+                                  edit("highlightSkillIds", ids)
+                                }
+                              />
+                            </div>
+                            <PortraitUpload
+                              url={String(read(draft, "image.url") || "")}
+                              alt={String(read(draft, "image.altText") || "")}
+                              disabled={!can("assets.create")}
+                              onPending={setPortraitPending}
+                              onUploaded={(url) => edit("image.url", url)}
+                            />
+                          </>
+                        )}
+                        {resource === "articles" &&
+                          (String(draft.mediumUrl || "") &&
+                          !String(draft.body || "").trim() ? (
+                            <p className="wide hint">
+                              External article. The portfolio listing links to
+                              Medium.
+                            </p>
+                          ) : (
+                            <div className="wide search-preview">
+                              <strong>
+                                {String(
+                                  read(draft, "metadata.seoTitle") ||
+                                    draft.title ||
+                                    "Article title",
+                                )}
+                              </strong>
+                              <p>
+                                {publicSite}/articles/
+                                {String(draft.slug || "{slug}")}/
+                              </p>
+                              <p>
+                                {String(
+                                  read(draft, "metadata.seoDescription") ||
+                                    draft.description ||
+                                    "",
+                                )}
+                              </p>
+                            </div>
                           ))}
-                      {child && draft.id && (
+                      </fieldset>
+                      <div className="panel-foot actions">
                         <button
-                          className="button secondary danger"
-                          type="button"
-                          disabled={busy || !can("resume.update")}
-                          onClick={() => {
-                            if (confirm("Remove this entry?"))
-                              void run(async () => {
-                                await request(
-                                  endpoint + "/" + draft.id,
-                                  "DELETE",
-                                  undefined,
-                                  version,
-                                );
-                                await load();
-                                setMessage("Entry removed.");
-                              });
-                          }}
+                          className="button primary"
+                          disabled={busy || !writable || portraitPending}
                         >
-                          Remove
+                          Save {draft.status === "Draft" ? "draft" : "changes"}
                         </button>
-                      )}
-                    </div>
-                  </form>
+                        {["articles", "projects"].includes(resource) &&
+                          draft.id &&
+                          ["publish", "unpublish", "archive"]
+                            .filter((action) =>
+                              action === "unpublish"
+                                ? draft.status === "Published"
+                                : action === "publish"
+                                  ? draft.status !== "Published"
+                                  : draft.status !== "Archived",
+                            )
+                            .map((action) => (
+                              <button
+                                type="button"
+                                className="button secondary"
+                                key={action}
+                                disabled={
+                                  busy || dirty || !can(resource + ".publish")
+                                }
+                                onClick={() =>
+                                  void run(async () => {
+                                    const result = await request<RecordData>(
+                                      endpoint + "/" + draft.id + "/" + action,
+                                      "POST",
+                                      undefined,
+                                      draft.version,
+                                    );
+                                    setDraft(result);
+                                    setItems((old) =>
+                                      old.map((item) =>
+                                        item.id === result.id ? result : item,
+                                      ),
+                                    );
+                                    setMessage(
+                                      "Content " +
+                                        action +
+                                        " succeeded. Public visibility follows the website rebuild.",
+                                    );
+                                  })
+                                }
+                              >
+                                {action}
+                              </button>
+                            ))}
+                        {child && draft.id && (
+                          <button
+                            className="button secondary danger"
+                            type="button"
+                            disabled={busy || !can("resume.update")}
+                            onClick={() => {
+                              if (confirm("Remove this entry?"))
+                                void run(async () => {
+                                  await request(
+                                    endpoint + "/" + draft.id,
+                                    "DELETE",
+                                    undefined,
+                                    version,
+                                  );
+                                  await load();
+                                  setMessage("Entry removed.");
+                                });
+                            }}
+                          >
+                            Remove
+                          </button>
+                        )}
+                      </div>
+                    </form>
+                  )}
                 </div>
               )}
               {can("profile.read") && <PublishingStatus revision={message} />}
