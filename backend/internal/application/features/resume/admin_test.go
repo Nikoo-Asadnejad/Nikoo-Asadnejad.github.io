@@ -16,6 +16,7 @@ import (
 	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/domain/resume"
 	s "github.com/Nikoo-Asadnejad/portfolio/backend/internal/domain/shared"
 	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/domain/skill"
+	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/testutil"
 	"testing"
 )
 
@@ -90,14 +91,14 @@ func (m *memory) Within(ctx context.Context, fn func(ports.Work) error) error {
 	return nil
 }
 func setup() (*memory, context.Context, command.Transaction) {
-	m := &memory{root: &resume.Resume{Root: s.NewRoot(s.NewID()), Summary: []string{"Summary"}}, known: map[s.ID]bool{}}
-	ctx := security.WithActor(context.Background(), security.Actor{ID: s.NewID(), Permissions: []string{"resume.read", "resume.update"}})
+	m := &memory{root: &resume.Resume{Root: s.NewRoot(testutil.NewID()), Summary: []string{"Summary"}}, known: map[s.ID]bool{}}
+	ctx := security.WithActor(context.Background(), security.Actor{ID: testutil.NewID(), Permissions: []string{"resume.read", "resume.update"}})
 	return m, ctx, command.Transaction{UOW: m}
 }
 
 func TestContactAndSkillReferenceMutationIsAtomic(t *testing.T) {
 	m, ctx, tx := setup()
-	id := s.NewID()
+	id := testutil.NewID()
 	m.known[id] = true
 	h := usecase.PatchContactsHandler{Transaction: tx}
 	v, e := h.Handle(ctx, usecase.PatchContactsCommand{Add: []s.ID{id}}, 1)
@@ -107,7 +108,7 @@ func TestContactAndSkillReferenceMutationIsAtomic(t *testing.T) {
 	if _, e = h.Handle(ctx, usecase.PatchContactsCommand{Remove: []s.ID{id}}, 1); !errors.Is(e, s.ErrConflict) {
 		t.Fatal("stale selection applied", e)
 	}
-	missing := s.NewID()
+	missing := testutil.NewID()
 	if _, e = h.Handle(ctx, usecase.PatchContactsCommand{Add: []s.ID{missing}}, 2); !errors.Is(e, s.ErrNotFound) {
 		t.Fatal("missing contact accepted", e)
 	}
@@ -119,7 +120,7 @@ func TestContactAndSkillReferenceMutationIsAtomic(t *testing.T) {
 		t.Fatal("rollback lost contact")
 	}
 	m.failOutbox = false
-	group := s.NewID()
+	group := testutil.NewID()
 	m.root.SkillGroups = []resume.SkillGroup{{ID: group, Name: "Backend"}}
 	if _, e = (usecase.PatchSkillsHandler{Transaction: tx}).Handle(ctx, usecase.PatchSkillsCommand{GroupID: group, Add: []s.ID{id}}, 2); e != nil {
 		t.Fatal(e)
@@ -134,7 +135,7 @@ func TestAuthorizationPrecedesResumeRead(t *testing.T) {
 	if !errors.Is(e, s.ErrUnauthorized) {
 		t.Fatal(e)
 	}
-	ctx := security.WithActor(context.Background(), security.Actor{ID: s.NewID(), Permissions: []string{"resume.read"}})
+	ctx := security.WithActor(context.Background(), security.Actor{ID: testutil.NewID(), Permissions: []string{"resume.read"}})
 	_, e = (usecase.PatchContactsHandler{Transaction: tx}).Handle(ctx, usecase.PatchContactsCommand{}, 1)
 	if !errors.Is(e, s.ErrForbidden) {
 		t.Fatal(e)
@@ -355,3 +356,5 @@ func (m *memory) GetCourseAdmin(ctx context.Context, id s.ID) (course.Result, er
 
 func (m *memory) RecordAudit(context.Context) error    { return nil }
 func (m *memory) EnqueueRebuild(context.Context) error { return nil }
+
+func (m *memory) NextID(context.Context) (s.ID, error) { return testutil.NewID(), nil }

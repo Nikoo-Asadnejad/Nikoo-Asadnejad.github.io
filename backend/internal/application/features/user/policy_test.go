@@ -8,6 +8,7 @@ import (
 	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/application/security"
 	s "github.com/Nikoo-Asadnejad/portfolio/backend/internal/domain/shared"
 	domain "github.com/Nikoo-Asadnejad/portfolio/backend/internal/domain/user"
+	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/testutil"
 	"strings"
 	"sync"
 	"testing"
@@ -60,7 +61,7 @@ func (m *memoryPolicy) ActiveOwnerCount(context.Context) (int64, error) {
 	for _, u := range m.users {
 		if u.Active && !u.Deleted && !u.MustChangePassword {
 			for _, id := range u.RoleIDs {
-				if id == s.StableID("role:Owner") {
+				if id == s.OwnerRoleID {
 					n++
 				}
 			}
@@ -83,7 +84,7 @@ func (m *memoryPolicy) Within(ctx context.Context, fn func(ports.Work) error) er
 	return nil
 }
 func owner() *domain.User {
-	return &domain.User{Root: s.NewRoot(s.NewID()), Username: "owner", NormalizedUsername: "owner", PasswordHash: "never-return-this-hash", Active: true, AuthVersion: 1, RoleIDs: []s.ID{s.StableID("role:Owner")}}
+	return &domain.User{Root: s.NewRoot(testutil.NewID()), Username: "owner", NormalizedUsername: "owner", PasswordHash: "never-return-this-hash", Active: true, AuthVersion: 1, RoleIDs: []s.ID{s.OwnerRoleID}}
 }
 func actor(u *domain.User) context.Context {
 	return security.WithActor(context.Background(), security.Actor{ID: u.ID, AuthVersion: u.AuthVersion, IsOwner: true, Permissions: []string{"users.update", "users.delete", "users.read"}})
@@ -133,14 +134,14 @@ func TestLastOwnerDeleteRollsBackAndDTOExcludesCredentials(t *testing.T) {
 	}
 }
 func TestPermissionGrantCannotExceedActor(t *testing.T) {
-	ctx := security.WithActor(context.Background(), security.Actor{ID: s.NewID(), Permissions: []string{"roles.update", "projects.read"}})
+	ctx := security.WithActor(context.Background(), security.Actor{ID: testutil.NewID(), Permissions: []string{"roles.update", "projects.read"}})
 	if e := security.Grant(ctx, []string{"users.create"}); !errors.Is(e, s.ErrForbidden) {
 		t.Fatal(e)
 	}
 	if e := security.Grant(ctx, []string{"projects.read"}); e != nil {
 		t.Fatal(e)
 	}
-	ctx = security.WithActor(context.Background(), security.Actor{ID: s.NewID(), MustChangePassword: true, Permissions: []string{"projects.read"}})
+	ctx = security.WithActor(context.Background(), security.Actor{ID: testutil.NewID(), MustChangePassword: true, Permissions: []string{"projects.read"}})
 	if e := security.Require(ctx, "projects.read"); !errors.Is(e, s.ErrForbidden) {
 		t.Fatal("restricted principal authorized", e)
 	}

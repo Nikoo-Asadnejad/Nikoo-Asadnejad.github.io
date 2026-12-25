@@ -34,7 +34,7 @@ func (j *JSON[T]) Scan(src any) error {
 func (JSON[T]) GormDataType() string { return "jsonb" }
 
 type Base struct {
-	ID                   s.ID `gorm:"type:uuid;primaryKey"`
+	ID                   s.ID `gorm:"type:integer;primaryKey;autoIncrement:false"`
 	Version              int64
 	CreatedAt, UpdatedAt time.Time
 }
@@ -156,7 +156,7 @@ func (r repository[D, M]) Delete(ctx context.Context, id s.ID, v int64) error {
 func (r repository[D, M]) markAuditTarget(id s.ID) {
 	if r.db.Statement != nil && r.db.Statement.Context != nil {
 		if scope, ok := r.db.Statement.Context.Value(auditScopeKey{}).(*auditScope); ok {
-			scope.TargetID = string(id)
+			scope.TargetID = id
 		}
 	}
 }

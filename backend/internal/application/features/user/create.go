@@ -25,13 +25,6 @@ func (h CreateHandler) Handle(ctx context.Context, in CreateCommand) (Item, erro
 	if in.Status == "" {
 		in.Status = "Active"
 	}
-	u := &domain.User{Root: s.NewRoot(s.NewID()), PasswordHash: hash, AuthVersion: 1, RoleIDs: in.RoleIDs, MustChangePassword: true}
-	if e = in.Fields.apply(u); e != nil {
-		return out, e
-	}
-	if e = validate(u); e != nil {
-		return out, e
-	}
 	e = h.UOW.Within(ctx, func(w ports.Work) error {
 		if e := w.LockIdentity(ctx); e != nil {
 			return e
@@ -48,6 +41,17 @@ func (h CreateHandler) Handle(ctx context.Context, in CreateCommand) (Item, erro
 			if e := roles(ctx, w, in.RoleIDs); e != nil {
 				return e
 			}
+		}
+		id, e := w.NextID(ctx)
+		if e != nil {
+			return e
+		}
+		u := &domain.User{Root: s.NewRoot(id), PasswordHash: hash, AuthVersion: 1, RoleIDs: in.RoleIDs, MustChangePassword: true}
+		if e = in.Fields.apply(u); e != nil {
+			return e
+		}
+		if e = validate(u); e != nil {
+			return e
 		}
 		if e := w.Users().Add(ctx, u); e != nil {
 			return e

@@ -4,7 +4,7 @@ import (
 	"crypto/rand"
 	"crypto/rsa"
 	app "github.com/Nikoo-Asadnejad/portfolio/backend/internal/application/features/auth"
-	s "github.com/Nikoo-Asadnejad/portfolio/backend/internal/domain/shared"
+	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/testutil"
 	"github.com/golang-jwt/jwt/v5"
 	"testing"
 	"time"
@@ -16,7 +16,7 @@ func TestJWTValidationAndRoundTrip(t *testing.T) {
 		t.Fatal(e)
 	}
 	j := JWT{Private: key, Public: &key.PublicKey, Issuer: "portfolio-test", Audience: "admin-test", KeyID: "test"}
-	in := app.Claims{UserID: s.NewID(), SessionID: s.NewID(), AuthVersion: 1, ExpiresAt: time.Now().Add(time.Minute)}
+	in := app.Claims{UserID: testutil.NewID(), SessionID: testutil.NewID(), AuthVersion: 1, ExpiresAt: time.Now().Add(time.Minute)}
 	raw, e := j.Issue(in)
 	if e != nil {
 		t.Fatal(e)
@@ -40,7 +40,7 @@ func TestJWTValidationAndRoundTrip(t *testing.T) {
 	if _, e = j.Verify(raw); e == nil {
 		t.Fatal("expired token accepted")
 	}
-	wrongType := jwt.NewWithClaims(jwt.SigningMethodRS256, jwt.RegisteredClaims{Issuer: j.Issuer, Subject: string(in.UserID), Audience: jwt.ClaimStrings{j.Audience}, ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Minute))})
+	wrongType := jwt.NewWithClaims(jwt.SigningMethodRS256, jwt.RegisteredClaims{Issuer: j.Issuer, Subject: in.UserID.String(), Audience: jwt.ClaimStrings{j.Audience}, ExpiresAt: jwt.NewNumericDate(time.Now().Add(time.Minute))})
 	wrongType.Header["kid"] = j.KeyID
 	raw, _ = wrongType.SignedString(key)
 	if _, e = j.Verify(raw); e == nil {

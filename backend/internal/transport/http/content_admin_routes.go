@@ -136,7 +136,7 @@ func (e LifecycleEndpoints[R]) register(mux *http.ServeMux, path string) {
 			if !ok {
 				return
 			}
-			out, err := fn(r.Context(), s.ID(r.PathValue("id")), v)
+			out, err := fn(r.Context(), s.ParseID(r.PathValue("id")), v)
 			if err != nil {
 				report(w, r, err)
 				return

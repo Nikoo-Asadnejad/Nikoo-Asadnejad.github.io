@@ -30,7 +30,7 @@ func Read[T any](ctx context.Context, policy Policy, key string, bypass bool, lo
 		cacheFailures.Add(1)
 		return load(ctx)
 	}
-	k := fmt.Sprintf("portfolio:v1:%s:%x", generation, sha256.Sum256([]byte(key)))
+	k := fmt.Sprintf("portfolio:v2:%s:%x", generation, sha256.Sum256([]byte(key)))
 	if raw, e := policy.Store.Get(ctx, k); e == nil {
 		var v T
 		if json.Unmarshal(raw, &v) == nil {

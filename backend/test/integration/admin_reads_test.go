@@ -3,6 +3,7 @@ package integration
 import (
 	"context"
 	"errors"
+	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/testutil"
 	"os"
 	"testing"
 	"time"
@@ -43,9 +44,9 @@ func TestAdminContentListsSearchAndPreserveAllProjectSkills(t *testing.T) {
 	}
 	defer tx.Rollback()
 	base := func() postgres.Base {
-		return postgres.Base{ID: s.NewID(), Version: 1, CreatedAt: time.Now(), UpdatedAt: time.Now()}
+		return postgres.Base{ID: testutil.NewID(), Version: 1, CreatedAt: time.Now(), UpdatedAt: time.Now()}
 	}
-	marker := "admin-reader-" + string(s.NewID())
+	marker := "admin-reader-" + s.NewToken()
 	skillIDs := []s.ID{}
 	for i := 0; i < 3; i++ {
 		row := postgres.SkillRow{Base: base(), Name: marker + string(rune('a'+i)), NormalizedName: marker + string(rune('a'+i)), IconKey: ""}

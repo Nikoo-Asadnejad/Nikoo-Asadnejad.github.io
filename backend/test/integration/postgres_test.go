@@ -23,6 +23,7 @@ import (
 	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/infrastructure/config"
 	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/infrastructure/markdown"
 	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/infrastructure/persistence/postgres"
+	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/testutil"
 	"github.com/golang-migrate/migrate/v4"
 	_ "github.com/golang-migrate/migrate/v4/database/postgres"
 	_ "github.com/golang-migrate/migrate/v4/source/file"
@@ -140,7 +141,7 @@ func TestPhase2Integration(t *testing.T) {
 		t.Fatal(e)
 	}
 	// New root and foreign-key validation, rollback, optimistic versions, public visibility.
-	x := project.Project{Root: s.NewRoot(s.NewID()), Ordering: s.Ordering{DisplayOrder: 0}, Slug: "integration-" + string(s.NewID()), Title: "Integration sample", RepositoryURL: "https://example.com", Description: "Test fixture", SkillIDs: []s.ID{fixture.Skills[0].ID}, Type: s.Featured, Status: s.Draft}
+	x := project.Project{Root: s.NewRoot(testutil.NewID()), Ordering: s.Ordering{DisplayOrder: 0}, Slug: "integration-" + s.NewToken(), Title: "Integration sample", RepositoryURL: "https://example.com", Description: "Test fixture", SkillIDs: []s.ID{fixture.Skills[0].ID}, Type: s.Featured, Status: s.Draft}
 	if e = projectHandler.Handle(ctx, &x, 0); e != nil {
 		t.Fatal(e)
 	}
@@ -204,7 +205,7 @@ func TestPhase2Integration(t *testing.T) {
 	if e != nil || after == before {
 		t.Fatal("generation did not change", e)
 	}
-	i := inquiry.SubmitCommand{Name: "Integration", Email: "test@example.com", Subject: "Test", Message: "This is a test contact message.", IdempotencyKey: string(s.NewID())}
+	i := inquiry.SubmitCommand{Name: "Integration", Email: "test@example.com", Subject: "Test", Message: "This is a test contact message.", IdempotencyKey: s.NewToken()}
 	id, e := inquiryHandler.Handle(ctx, i)
 	if e != nil {
 		t.Fatal(e)
@@ -228,13 +229,13 @@ func TestPhase2Integration(t *testing.T) {
 
 func verifyContactsAndResumeAdmin(t *testing.T, store postgres.Store, fixture seed.Content) {
 	t.Helper()
-	ctx := security.WithActor(context.Background(), security.Actor{ID: s.NewID(), Permissions: []string{"resume.read", "resume.update"}})
+	ctx := security.WithActor(context.Background(), security.Actor{ID: testutil.NewID(), Permissions: []string{"resume.read", "resume.update"}})
 	tx := command.Transaction{UOW: store}
 	references, e := (resumeapp.GetReferencesHandler{UOW: store}).Handle(ctx)
 	if e != nil {
 		t.Fatal(e)
 	}
-	cid, lid := s.NewID(), s.NewID()
+	cid, lid := testutil.NewID(), testutil.NewID()
 	e = store.Within(ctx, func(w ports.Work) error {
 		if e := w.Links().Add(ctx, &link.Link{Root: s.NewRoot(lid), Title: "Test", URL: "https://example.com"}); e != nil {
 			return e
@@ -329,13 +330,13 @@ func TestAdminSessionRevocation(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	id := s.NewID()
-	u := postgres.UserRow{Base: postgres.Base{ID: id, Version: 1, CreatedAt: time.Now(), UpdatedAt: time.Now()}, Username: "test-" + string(id), NormalizedUsername: "test-" + string(id), PasswordHash: hash, Active: true, AuthVersion: 1}
+	id := testutil.NewID()
+	u := postgres.UserRow{Base: postgres.Base{ID: id, Version: 1, CreatedAt: time.Now(), UpdatedAt: time.Now()}, Username: "test-" + id.String(), NormalizedUsername: "test-" + id.String(), PasswordHash: hash, Active: true, AuthVersion: 1}
 	if e = db.Create(&u).Error; e != nil {
 		t.Fatal(e)
 	}
 	defer db.Delete(&u)
-	session := authapp.Session{ID: s.NewID(), UserID: id, AuthVersion: 1, ExpiresAt: time.Now().Add(time.Minute)}
+	session := authapp.Session{ID: testutil.NewID(), UserID: id, AuthVersion: 1, ExpiresAt: time.Now().Add(time.Minute)}
 	if e = store.CreateSession(ctx, session); e != nil {
 		t.Fatal(e)
 	}
@@ -376,8 +377,8 @@ func TestRefreshRotationRejectsReplay(t *testing.T) {
 		t.Fatal(e)
 	}
 	defer sql.Close()
-	id := s.NewID()
-	u := postgres.UserRow{Base: postgres.Base{ID: id, Version: 1, CreatedAt: time.Now(), UpdatedAt: time.Now()}, Username: "rotation-" + string(id), NormalizedUsername: "rotation-" + string(id), PasswordHash: "test-only-verifier", Active: true, AuthVersion: 1}
+	id := testutil.NewID()
+	u := postgres.UserRow{Base: postgres.Base{ID: id, Version: 1, CreatedAt: time.Now(), UpdatedAt: time.Now()}, Username: "rotation-" + id.String(), NormalizedUsername: "rotation-" + id.String(), PasswordHash: "test-only-verifier", Active: true, AuthVersion: 1}
 	if e = db.Create(&u).Error; e != nil {
 		t.Fatal(e)
 	}
@@ -386,7 +387,7 @@ func TestRefreshRotationRejectsReplay(t *testing.T) {
 	if e != nil {
 		t.Fatal(e)
 	}
-	session := authapp.Session{ID: s.NewID(), UserID: id, AuthVersion: 1, ExpiresAt: time.Now().Add(time.Hour), RefreshHash: hash}
+	session := authapp.Session{ID: testutil.NewID(), UserID: id, AuthVersion: 1, ExpiresAt: time.Now().Add(time.Hour), RefreshHash: hash}
 	store := postgres.AuthStore{DB: db}
 	if e = store.CreateSession(ctx, session); e != nil {
 		t.Fatal(e)

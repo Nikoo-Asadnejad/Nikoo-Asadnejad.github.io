@@ -36,7 +36,7 @@ func (w Work) RecordIdempotency(ctx context.Context, key string, x ports.Idempot
 }
 
 type Job struct {
-	ID          s.ID `gorm:"type:uuid;primaryKey"`
+	ID          s.ID `gorm:"type:integer;primaryKey;autoIncrement:false"`
 	InquiryID   s.ID
 	Attempts    int
 	AvailableAt time.Time
@@ -48,17 +48,17 @@ type Job struct {
 }
 
 func (w Work) EnqueueNotification(ctx context.Context, id s.ID) error {
-	return translate(w.DB.WithContext(ctx).Table("notification_jobs").Create(&Job{ID: s.NewID(), InquiryID: id, AvailableAt: time.Now().UTC()}).Error)
+	return translate(w.DB.WithContext(ctx).Exec("INSERT INTO notification_jobs(inquiry_id,attempts,available_at,last_error) VALUES (?,0,now(),?)", id, "").Error)
 }
 func (w Work) EnqueueInvalidation(ctx context.Context) error {
-	return translate(w.DB.WithContext(ctx).Table("cache_invalidation_jobs").Omit("InquiryID").Create(&Job{ID: s.NewID(), AvailableAt: time.Now().UTC()}).Error)
+	return translate(w.DB.WithContext(ctx).Exec("INSERT INTO cache_invalidation_jobs(attempts,available_at,last_error) VALUES (0,now(),?)", "").Error)
 }
-func (s Store) Claim(ctx context.Context, table string) (*Job, error) {
+func (st Store) Claim(ctx context.Context, table string) (*Job, error) {
 	if table != "notification_jobs" && table != "cache_invalidation_jobs" {
 		return nil, errors.New("invalid job queue")
 	}
 	var j Job
-	e := s.DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+	e := st.DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		q := tx.Raw("SELECT * FROM " + table + " WHERE done_at IS NULL AND failed_at IS NULL AND available_at <= now() AND (lease_until IS NULL OR lease_until < now()) ORDER BY available_at,id FOR UPDATE SKIP LOCKED LIMIT 1").Scan(&j)
 		if q.Error != nil {
 			return q.Error
@@ -66,19 +66,18 @@ func (s Store) Claim(ctx context.Context, table string) (*Job, error) {
 		if q.RowsAffected == 0 {
 			return nil
 		}
-		token := string(sID())
+		token := s.NewToken()
 		j.LeaseToken = &token
 		return tx.Table(table).Where("id = ?", j.ID).Updates(map[string]any{"lease_until": time.Now().UTC().Add(time.Minute), "lease_token": token}).Error
 	})
 	if e != nil {
 		return nil, e
 	}
-	if j.ID == "" {
+	if j.ID == 0 {
 		return nil, nil
 	}
 	return &j, nil
 }
-func sID() s.ID { return s.NewID() }
 func (st Store) Finish(ctx context.Context, table string, j *Job, successful bool) error {
 	if table != "notification_jobs" && table != "cache_invalidation_jobs" {
 		return errors.New("invalid job queue")

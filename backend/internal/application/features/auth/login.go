@@ -58,7 +58,11 @@ func (h LoginHandler) Handle(ctx context.Context, in LoginCommand) (LoginResult,
 	if ttl <= 0 {
 		ttl = 15 * time.Minute
 	}
-	claims := Claims{UserID: u.ID, SessionID: s.NewID(), AuthVersion: u.AuthVersion, ExpiresAt: time.Now().UTC().Add(ttl)}
+	id, e := h.Store.NextID(ctx)
+	if e != nil {
+		return out, e
+	}
+	claims := Claims{UserID: u.ID, SessionID: id, AuthVersion: u.AuthVersion, ExpiresAt: time.Now().UTC().Add(ttl)}
 	token, e := h.Tokens.Issue(claims)
 	if e != nil {
 		return out, e

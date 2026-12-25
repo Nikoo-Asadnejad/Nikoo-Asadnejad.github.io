@@ -23,8 +23,8 @@ type Inquiry struct {
 	Status                        Status
 }
 
-func Create(name, email, subject, message string) (*Inquiry, error) {
-	i := &Inquiry{Root: s.NewRoot(s.NewID()), Name: strings.TrimSpace(name), Email: strings.TrimSpace(email), Subject: strings.TrimSpace(subject), Message: strings.TrimSpace(message), Status: New}
+func Create(id s.ID, name, email, subject, message string) (*Inquiry, error) {
+	i := &Inquiry{Root: s.NewRoot(id), Name: strings.TrimSpace(name), Email: strings.TrimSpace(email), Subject: strings.TrimSpace(subject), Message: strings.TrimSpace(message), Status: New}
 	return i, i.Validate()
 }
 func (i Inquiry) Validate() error {

@@ -24,5 +24,5 @@ func (r Reader) RecordRejection(ctx context.Context, status int) {
 	}
 	bounded, cancel := context.WithTimeout(ctx, time.Second)
 	defer cancel()
-	_ = r.DB.WithContext(bounded).Exec("INSERT INTO admin_audit_events(id,actor_id,action,target_id,outcome,request_id,created_at) VALUES (?,?,?,?,?,?,now())", s.NewID(), actor, o.Action, target, "denied", o.RequestID).Error
+	_ = r.DB.WithContext(bounded).Exec("INSERT INTO admin_audit_events(actor_id,action,target_id,outcome,request_id,created_at) VALUES (?,?,?,?,?,now())", actor, o.Action, target, "denied", o.RequestID).Error
 }

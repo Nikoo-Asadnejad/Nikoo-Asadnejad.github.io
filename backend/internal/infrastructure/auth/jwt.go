@@ -48,7 +48,7 @@ func Load(privatePath, publicPath, issuer, audience, kid string) (*JWT, error) {
 }
 func (j *JWT) Issue(c app.Claims) (string, error) {
 	now := time.Now().UTC()
-	v := claims{RegisteredClaims: jwt.RegisteredClaims{Issuer: j.Issuer, Audience: jwt.ClaimStrings{j.Audience}, Subject: string(c.UserID), ID: string(s.NewID()), IssuedAt: jwt.NewNumericDate(now), NotBefore: jwt.NewNumericDate(now), ExpiresAt: jwt.NewNumericDate(c.ExpiresAt)}, SessionID: c.SessionID, AuthVersion: c.AuthVersion}
+	v := claims{RegisteredClaims: jwt.RegisteredClaims{Issuer: j.Issuer, Audience: jwt.ClaimStrings{j.Audience}, Subject: c.UserID.String(), ID: s.NewToken(), IssuedAt: jwt.NewNumericDate(now), NotBefore: jwt.NewNumericDate(now), ExpiresAt: jwt.NewNumericDate(c.ExpiresAt)}, SessionID: c.SessionID, AuthVersion: c.AuthVersion}
 	t := jwt.NewWithClaims(jwt.SigningMethodRS256, v)
 	t.Header["typ"] = "at+jwt"
 	t.Header["kid"] = j.KeyID
@@ -62,8 +62,8 @@ func (j *JWT) Verify(raw string) (app.Claims, error) {
 		}
 		return j.Public, nil
 	}, jwt.WithValidMethods([]string{"RS256"}), jwt.WithIssuer(j.Issuer), jwt.WithAudience(j.Audience), jwt.WithExpirationRequired(), jwt.WithIssuedAt(), jwt.WithLeeway(30*time.Second))
-	if e != nil || !t.Valid || c.IssuedAt == nil || c.NotBefore == nil || !s.ID(c.Subject).Valid() || !s.ID(c.ID).Valid() || !c.SessionID.Valid() || c.AuthVersion < 1 {
+	if e != nil || !t.Valid || c.IssuedAt == nil || c.NotBefore == nil || !s.ParseID(c.Subject).Valid() || c.ID == "" || !c.SessionID.Valid() || c.AuthVersion < 1 {
 		return app.Claims{}, s.ErrUnauthorized
 	}
-	return app.Claims{UserID: s.ID(c.Subject), SessionID: c.SessionID, AuthVersion: c.AuthVersion, ExpiresAt: c.ExpiresAt.Time}, nil
+	return app.Claims{UserID: s.ParseID(c.Subject), SessionID: c.SessionID, AuthVersion: c.AuthVersion, ExpiresAt: c.ExpiresAt.Time}, nil
 }

@@ -67,7 +67,7 @@ func New(c Config) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		start := time.Now()
 		requests.Add(1)
-		id := string(s.NewID())
+		id := s.NewToken()
 		w.Header().Set("X-Request-ID", id)
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		ctx, cancel := context.WithTimeout(context.WithValue(r.Context(), requestKey{}, id), c.Timeout)
@@ -118,8 +118,8 @@ func New(c Config) http.Handler {
 		if strings.HasPrefix(r.URL.Path, prefix+"/admin/") {
 			var target s.ID
 			for _, part := range strings.Split(r.URL.Path, "/") {
-				if s.ID(part).Valid() {
-					target = s.ID(part)
+				if s.ParseID(part).Valid() {
+					target = s.ParseID(part)
 				}
 			}
 			r = r.WithContext(security.WithOperation(r.Context(), security.Operation{RequestID: id, Action: r.Method + " " + pattern, TargetID: target}))

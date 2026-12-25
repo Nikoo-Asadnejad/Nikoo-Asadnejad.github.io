@@ -21,13 +21,13 @@ func (w Work) RecordAudit(ctx context.Context) error {
 	var target *s.ID
 	if !operation.TargetID.Valid() && w.DB.Statement != nil {
 		if scope, ok := w.DB.Statement.Context.Value(auditScopeKey{}).(*auditScope); ok {
-			operation.TargetID = s.ID(scope.TargetID)
+			operation.TargetID = scope.TargetID
 		}
 	}
 	if operation.TargetID.Valid() {
 		target = &operation.TargetID
 	}
-	return translate(w.DB.WithContext(ctx).Exec("INSERT INTO admin_audit_events(id,actor_id,action,target_id,outcome,request_id,created_at) VALUES (?,?,?,?,?,?,?)", s.NewID(), actor.ID, operation.Action, target, "success", operation.RequestID, time.Now().UTC()).Error)
+	return translate(w.DB.WithContext(ctx).Exec("INSERT INTO admin_audit_events(actor_id,action,target_id,outcome,request_id,created_at) VALUES (?,?,?,?,?,?)", actor.ID, operation.Action, target, "success", operation.RequestID, time.Now().UTC()).Error)
 }
 func (r Reader) RecordAsset(ctx context.Context, out assets.Receipt, key string) error {
 	return translate(r.DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
@@ -41,7 +41,7 @@ func (r Reader) RecordAsset(ctx context.Context, out assets.Receipt, key string)
 }
 
 type assetRow struct {
-	ID                           s.ID `gorm:"type:uuid;primaryKey"`
+	ID                           s.ID `gorm:"type:integer;primaryKey;autoIncrement:false"`
 	StorageKey, URL, ContentType string
 	Size                         int64
 	CreatedAt                    time.Time

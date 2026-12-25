@@ -6,7 +6,7 @@ import (
 )
 
 type ExperienceRow struct {
-	ID                 s.ID `gorm:"type:uuid;primaryKey"`
+	ID                 s.ID `gorm:"type:integer;primaryKey;autoIncrement:false"`
 	ResumeID           s.ID
 	StartDate          s.Date
 	EndDate            *s.Date
@@ -30,7 +30,7 @@ func fromExperience(m ExperienceRow) resume.Experience {
 }
 
 type EducationRow struct {
-	ID              s.ID `gorm:"type:uuid;primaryKey"`
+	ID              s.ID `gorm:"type:integer;primaryKey;autoIncrement:false"`
 	ResumeID        s.ID
 	StartDate       s.Date
 	EndDate         *s.Date
@@ -51,7 +51,7 @@ func fromEducation(m EducationRow) resume.Education {
 }
 
 type CourseRow struct {
-	ID                     s.ID `gorm:"type:uuid;primaryKey"`
+	ID                     s.ID `gorm:"type:integer;primaryKey;autoIncrement:false"`
 	ResumeID               s.ID
 	Title                  string
 	ProviderName           string
@@ -76,7 +76,7 @@ func fromCourse(m CourseRow) resume.Course {
 }
 
 type LanguageRow struct {
-	ID           s.ID `gorm:"type:uuid;primaryKey"`
+	ID           s.ID `gorm:"type:integer;primaryKey;autoIncrement:false"`
 	ResumeID     s.ID
 	Name         string
 	Proficiency  string
@@ -94,7 +94,7 @@ func fromLanguage(m LanguageRow) resume.Language {
 }
 
 type SkillGroupRow struct {
-	ID           s.ID `gorm:"type:uuid;primaryKey"`
+	ID           s.ID `gorm:"type:integer;primaryKey;autoIncrement:false"`
 	ResumeID     s.ID
 	Name         string
 	DisplayOrder int

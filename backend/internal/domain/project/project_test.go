@@ -2,12 +2,13 @@ package project
 
 import (
 	s "github.com/Nikoo-Asadnejad/portfolio/backend/internal/domain/shared"
+	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/testutil"
 	"testing"
 )
 
 func TestOrderingAndSkills(t *testing.T) {
-	a, b := s.NewID(), s.NewID()
-	p := Project{Root: s.NewRoot(s.NewID()), Slug: "sample", Title: "Sample", Description: "Description", RepositoryURL: "https://example.com", Type: s.Normal, Status: s.Draft}
+	a, b := testutil.NewID(), testutil.NewID()
+	p := Project{Root: s.NewRoot(testutil.NewID()), Slug: "sample", Title: "Sample", Description: "Description", RepositoryURL: "https://example.com", Type: s.Normal, Status: s.Draft}
 	if e := p.SetSkills([]s.ID{a}, []s.ID{b}); e == nil {
 		t.Fatal("accepted foreign featured skill")
 	}

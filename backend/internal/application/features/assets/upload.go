@@ -18,6 +18,7 @@ type Receipt struct {
 	Size        int    `json:"size"`
 }
 type Store interface {
+	NextID(context.Context) (s.ID, error)
 	Put(context.Context, s.ID, string, string, []byte) (Receipt, error)
 }
 type UploadHandler struct{ Store Store }
@@ -51,5 +52,9 @@ func (h UploadHandler) Handle(ctx context.Context, data []byte) (Receipt, error)
 			return out, s.Invalid("invalid or oversized image dimensions")
 		}
 	}
-	return h.Store.Put(ctx, s.NewID(), ext, typ, data)
+	id, e := h.Store.NextID(ctx)
+	if e != nil {
+		return out, e
+	}
+	return h.Store.Put(ctx, id, ext, typ, data)
 }

@@ -22,7 +22,11 @@ func (h CreateHandler) Handle(ctx context.Context, input Fields) (Item, error) {
 		} else if !errors.Is(e, s.ErrNotFound) {
 			return e
 		}
-		x := input.entity(s.NewRoot(s.NewID()))
+		id, e := w.NextID(ctx)
+		if e != nil {
+			return e
+		}
+		x := input.entity(s.NewRoot(id))
 		if e := command.EnsureSkills(ctx, w, x.HighlightSkillIDs); e != nil {
 			return e
 		}

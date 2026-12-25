@@ -21,7 +21,7 @@ func (r Reader) Skills(ctx context.Context) ([]resumeview.SkillGroup, error) {
 	}
 	out := []resumeview.SkillGroup{}
 	for _, m := range rows {
-		out = append(out, resumeview.SkillGroup{ID: string(m.ID), Title: m.Name, Skills: names(a[m.ID]), SkillDetails: nonnil(a[m.ID]), DisplayOrder: m.DisplayOrder})
+		out = append(out, resumeview.SkillGroup{ID: m.ID.String(), Title: m.Name, Skills: names(a[m.ID]), SkillDetails: nonnil(a[m.ID]), DisplayOrder: m.DisplayOrder})
 	}
 	return out, nil
 }

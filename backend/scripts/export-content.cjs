@@ -12,7 +12,21 @@ function load(relative) {
 }
 const p=load('src/content/portfolio.ts'), a=load('src/content/articles.ts');
 const cwd=process.cwd();process.chdir(frontend);const sheets=load('src/content/cheatSheets.ts').getCheatSheets();process.chdir(cwd);
-function id(key){const b=crypto.createHash('sha1').update('nikoo-portfolio:'+key).digest().subarray(0,16);b[6]=b[6]&15|80;b[8]=b[8]&63|128;const h=b.toString('hex');return [h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-');}
+// Keep seed identities stable across exports, separate from runtime sequence IDs.
+const idMapPath=path.resolve(__dirname,'../seed/legacy-integer-ids.json');
+const idMap=JSON.parse(fs.readFileSync(idMapPath,'utf8'));
+let reservedID=Math.max(99,...Object.values(idMap))+1;
+function id(key){
+  const b=crypto.createHash('sha1').update('nikoo-portfolio:'+key).digest().subarray(0,16);
+  b[6]=b[6]&15|80;b[8]=b[8]&63|128;
+  const h=b.toString('hex');const legacy=[h.slice(0,8),h.slice(8,12),h.slice(12,16),h.slice(16,20),h.slice(20)].join('-');
+  if(!Object.hasOwn(idMap,legacy)){
+    if(reservedID>=1000)throw Error('Reserved seed identity range exhausted; allocate through a reviewed migration');
+    idMap[legacy]=reservedID++;
+  }
+  return String(idMap[legacy]);
+}
+
 const root=(key)=>({ID:id(key),Version:1});
 const catalog=new Map();
 function skill(value,icon=''){const foundational=/\s*\(foundational\)$/i.test(value);const name=value.replace(/\s*\(foundational\)$/i,'');const key=name.trim().toLowerCase().replace(/\s+/g,' ');if(!catalog.has(key))catalog.set(key,{...root('skill:'+key),Name:name,IconKey:'',Level:null});const item=catalog.get(key);if(icon)item.IconKey=icon;if(foundational)item.Level='Foundational';return item.ID;}
@@ -28,4 +42,5 @@ const resume={...root('resume'),Summary:p.profile.summary,CVDocumentURL:p.profil
 const cheatSheets=sheets.map((x,i)=>({...root('cheat-sheet:'+x.slug),Slug:x.slug,Title:x.title,ShortTitle:x.shortTitle,Description:x.description,RepositoryURL:x.repositoryUrl,SourceCommit:x.sourceCommit,BodyMarkdown:fs.readFileSync(path.join(frontend,'src/content/cheat-sheets',x.slug+'.md'),'utf8'),Accent:x.accent,SkillIDs:refs([x.shortTitle]),DisplayOrder:i,Status:'Published'}));
 const links=resume.Links.map(({DisplayOrder,...x})=>({...x,Version:1}));delete resume.Links;resume.LinkIDs=links.map(x=>x.ID);profile.LinkIDs=[...resume.LinkIDs];const contacts=[{...root('contact'),Email:profile.Email,Phone:profile.Phone,LinkIDs:[...resume.LinkIDs]}];delete profile.Email;delete profile.Phone;resume.ContactIDs=contacts.map(x=>x.ID);
 const content={Links:links,Contacts:contacts,Profile:profile,Projects:projects,Articles:articles,Skills:[...catalog.values()],Resume:resume,CheatSheets:cheatSheets};
+fs.writeFileSync(idMapPath,JSON.stringify(idMap,null,2)+'\n');
 fs.writeFileSync(path.resolve(__dirname,'../seed/content.json'),JSON.stringify(content,null,2)+'\n');

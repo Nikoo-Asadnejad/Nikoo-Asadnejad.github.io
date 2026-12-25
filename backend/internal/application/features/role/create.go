@@ -27,7 +27,11 @@ func (h CreateHandler) Handle(ctx context.Context, in CreateCommand) (Item, erro
 		if err = security.Require(ctx, "roles.create"); err != nil {
 			return err
 		}
-		x := &domain.Role{Root: s.NewRoot(s.NewID()), Name: in.Name, Description: in.Description, PermissionCodes: in.PermissionCodes}
+		id, e := w.NextID(ctx)
+		if e != nil {
+			return e
+		}
+		x := &domain.Role{Root: s.NewRoot(id), Name: in.Name, Description: in.Description, PermissionCodes: in.PermissionCodes}
 		if e := security.Grant(ctx, in.PermissionCodes); e != nil {
 			return e
 		}

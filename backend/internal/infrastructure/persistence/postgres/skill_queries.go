@@ -12,7 +12,7 @@ func skillDTO(m SkillRow) skillview.Skill {
 		x := string(*m.Level)
 		l = &x
 	}
-	return skillview.Skill{ID: string(m.ID), Name: m.Name, Level: l, IconKey: m.IconKey}
+	return skillview.Skill{ID: m.ID.String(), Name: m.Name, Level: l, IconKey: m.IconKey}
 }
 
 func memberDTO(db *gorm.DB, table string, owners []s.ID) (map[s.ID][]skillview.Skill, map[s.ID][]string, error) {

@@ -5,6 +5,7 @@ import (
 	"errors"
 	s "github.com/Nikoo-Asadnejad/portfolio/backend/internal/domain/shared"
 	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/domain/user"
+	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/testutil"
 	"testing"
 )
 
@@ -31,7 +32,7 @@ type fakeToken struct{ Tokens }
 func (fakeToken) Issue(Claims) (string, error) { return "token", nil }
 func TestLoginPreservesPasswordAndHidesUnknownUser(t *testing.T) {
 	pw := &fakePassword{}
-	store := &fakeStore{u: &user.User{Root: s.NewRoot(s.NewID()), Active: true, PasswordHash: "real", AuthVersion: 1}}
+	store := &fakeStore{u: &user.User{Root: s.NewRoot(testutil.NewID()), Active: true, PasswordHash: "real", AuthVersion: 1}}
 	h := LoginHandler{Store: store, Tokens: fakeToken{}, Passwords: pw, DummyHash: "dummy"}
 	out, e := h.Handle(context.Background(), LoginCommand{Username: "Nikoo", Password: " correct "})
 	if e != nil || out.AccessToken == "" || store.created != 1 {
@@ -48,9 +49,11 @@ func TestLoginPreservesPasswordAndHidesUnknownUser(t *testing.T) {
 	}
 }
 func TestNoTokenWhenSessionCreationFails(t *testing.T) {
-	store := &fakeStore{u: &user.User{Root: s.NewRoot(s.NewID()), Active: true, PasswordHash: "real", AuthVersion: 1}, createErr: s.ErrUnavailable}
+	store := &fakeStore{u: &user.User{Root: s.NewRoot(testutil.NewID()), Active: true, PasswordHash: "real", AuthVersion: 1}, createErr: s.ErrUnavailable}
 	out, e := (LoginHandler{Store: store, Tokens: fakeToken{}, Passwords: &fakePassword{}}).Handle(context.Background(), LoginCommand{Username: "nikoo", Password: " correct "})
 	if !errors.Is(e, s.ErrUnavailable) || out.AccessToken != "" {
 		t.Fatal("issued token without durable session", e)
 	}
 }
+
+func (f *fakeStore) NextID(context.Context) (s.ID, error) { return testutil.NewID(), nil }

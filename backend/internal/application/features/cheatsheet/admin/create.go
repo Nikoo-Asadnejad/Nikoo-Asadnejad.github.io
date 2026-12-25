@@ -17,7 +17,11 @@ func (h CreateHandler) Handle(ctx context.Context, input Fields) (Item, error) {
 	}
 	publicChanged := false
 	e := h.Transaction.ChangeIf(ctx, func(w ports.Work) error {
-		x := input.entity(s.NewRoot(s.NewID()))
+		id, e := w.NextID(ctx)
+		if e != nil {
+			return e
+		}
+		x := input.entity(s.NewRoot(id))
 		if x.Status == "" {
 			x.Status = s.Draft
 		}

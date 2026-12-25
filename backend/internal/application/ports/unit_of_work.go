@@ -22,6 +22,7 @@ type Idempotency struct {
 	InquiryID   s.ID
 }
 type Work interface {
+	NextID(context.Context) (s.ID, error)
 	RefreshActor(context.Context) (security.Actor, error)
 	RecordAudit(context.Context) error
 	EnqueueRebuild(context.Context) error

@@ -6,6 +6,7 @@ import (
 	"errors"
 	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/application/security"
 	s "github.com/Nikoo-Asadnejad/portfolio/backend/internal/domain/shared"
+	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/testutil"
 	"image"
 	"image/png"
 	"testing"
@@ -15,7 +16,7 @@ type memoryStore struct{ calls int }
 
 func (m *memoryStore) Put(_ context.Context, id s.ID, extension, typ string, data []byte) (Receipt, error) {
 	m.calls++
-	return Receipt{ID: id, URL: "https://cdn.example/" + string(id) + extension, ContentType: typ, Size: len(data)}, nil
+	return Receipt{ID: id, URL: "https://cdn.example/" + id.String() + extension, ContentType: typ, Size: len(data)}, nil
 }
 func TestUploadPermissionsAndActualType(t *testing.T) {
 	store := &memoryStore{}
@@ -23,7 +24,7 @@ func TestUploadPermissionsAndActualType(t *testing.T) {
 	if _, e := handler.Handle(context.Background(), []byte("data")); !errors.Is(e, s.ErrUnauthorized) {
 		t.Fatal(e)
 	}
-	ctx := security.WithActor(context.Background(), security.Actor{ID: s.NewID(), Permissions: []string{"assets.create"}})
+	ctx := security.WithActor(context.Background(), security.Actor{ID: testutil.NewID(), Permissions: []string{"assets.create"}})
 	if _, e := handler.Handle(ctx, []byte("<svg></svg>")); !errors.Is(e, s.ErrInvalid) {
 		t.Fatal(e)
 	}
@@ -37,3 +38,5 @@ func TestUploadPermissionsAndActualType(t *testing.T) {
 		t.Fatal("oversized asset accepted", e)
 	}
 }
+
+func (m *memoryStore) NextID(context.Context) (s.ID, error) { return testutil.NewID(), nil }

@@ -65,7 +65,7 @@ func (w Work) LockIdentity(ctx context.Context) error {
 }
 func (w Work) ActiveOwnerCount(ctx context.Context) (int64, error) {
 	var n int64
-	e := w.DB.WithContext(ctx).Table("users u").Joins("JOIN user_roles ur ON ur.user_id=u.id").Where("u.active AND NOT u.deleted AND NOT u.must_change_password AND ur.role_id = ?", s.StableID("role:Owner")).Count(&n).Error
+	e := w.DB.WithContext(ctx).Table("users u").Joins("JOIN user_roles ur ON ur.user_id=u.id").Where("u.active AND NOT u.deleted AND NOT u.must_change_password AND ur.role_id = ?", s.OwnerRoleID).Count(&n).Error
 	return n, translate(e)
 }
 

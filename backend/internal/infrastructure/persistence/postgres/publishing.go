@@ -20,7 +20,7 @@ type PublishingJob struct {
 
 func (PublishingJob) TableName() string { return "publishing_jobs" }
 func (w Work) EnqueueRebuild(ctx context.Context) error {
-	return translate(w.DB.WithContext(ctx).Exec("INSERT INTO publishing_jobs(id,generation,requested_at,available_at,attempts,status,last_error) VALUES (?,?,now(),now(),0,'Pending','') ON CONFLICT(id) DO UPDATE SET generation=excluded.generation,requested_at=now(),available_at=now(),attempts=0,status='Pending',last_error=''", s.StableID("publish:website"), s.NewID()).Error)
+	return translate(w.DB.WithContext(ctx).Exec("INSERT INTO publishing_jobs(id,generation,requested_at,available_at,attempts,status,last_error) VALUES (?,nextval('portfolio_id_seq'),now(),now(),0,'Pending','') ON CONFLICT(id) DO UPDATE SET generation=excluded.generation,requested_at=now(),available_at=now(),attempts=0,status='Pending',last_error=''", s.WebsitePublishingID).Error)
 }
 func (r Reader) PublishingJobs(ctx context.Context) ([]PublishingJob, error) {
 	out := []PublishingJob{}

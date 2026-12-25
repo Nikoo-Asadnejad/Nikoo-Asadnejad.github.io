@@ -5,14 +5,19 @@ import (
 	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/application/command"
 	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/application/ports"
 	domain "github.com/Nikoo-Asadnejad/portfolio/backend/internal/domain/resume"
-	s "github.com/Nikoo-Asadnejad/portfolio/backend/internal/domain/shared"
 )
 
 type CreateHandler struct{ Transaction command.Transaction }
 
 func (h CreateHandler) Handle(ctx context.Context, input Fields, expected int64) (Result, error) {
-	id := s.NewID()
-	x := input.entity(id)
-	v, e := command.MutateResume(ctx, h.Transaction, expected, func(_ ports.Work, r *domain.Resume) error { return r.AddLanguage(x) })
+	var x domain.Language
+	v, e := command.MutateResume(ctx, h.Transaction, expected, func(w ports.Work, r *domain.Resume) error {
+		id, e := w.NextID(ctx)
+		if e != nil {
+			return e
+		}
+		x = input.entity(id)
+		return r.AddLanguage(x)
+	})
 	return Result{ResumeVersion: v, Item: dto(x)}, e
 }

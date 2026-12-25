@@ -21,7 +21,7 @@ func (r Reader) ProfileLinks(ctx context.Context) ([]view.Link, error) {
 	}
 	out := []view.Link{}
 	for _, x := range rows {
-		out = append(out, view.Link{ID: string(x.ID), Title: x.Title, URL: x.URL, LogoURL: x.LogoURL, IconKey: x.IconKey, DisplayOrder: x.DisplayOrder})
+		out = append(out, view.Link{ID: x.ID.String(), Title: x.Title, URL: x.URL, LogoURL: x.LogoURL, IconKey: x.IconKey, DisplayOrder: x.DisplayOrder})
 	}
 	return out, nil
 }
@@ -53,14 +53,14 @@ func (r Reader) ResumeContacts(ctx context.Context) ([]view.Contact, error) {
 	}
 	byOwner := map[s.ID][]view.Link{}
 	for _, l := range links {
-		byOwner[l.OwnerID] = append(byOwner[l.OwnerID], view.Link{ID: string(l.ID), Title: l.Title, URL: l.URL, LogoURL: l.LogoURL, IconKey: l.IconKey, DisplayOrder: l.Position})
+		byOwner[l.OwnerID] = append(byOwner[l.OwnerID], view.Link{ID: l.ID.String(), Title: l.Title, URL: l.URL, LogoURL: l.LogoURL, IconKey: l.IconKey, DisplayOrder: l.Position})
 	}
 	for _, x := range rows {
 		ls := byOwner[x.ID]
 		if ls == nil {
 			ls = []view.Link{}
 		}
-		out = append(out, view.Contact{ID: string(x.ID), Email: x.Email, Phone: x.Phone, Links: ls})
+		out = append(out, view.Contact{ID: x.ID.String(), Email: x.Email, Phone: x.Phone, Links: ls})
 	}
 	return out, nil
 }

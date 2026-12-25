@@ -2,11 +2,12 @@ package contact
 
 import (
 	s "github.com/Nikoo-Asadnejad/portfolio/backend/internal/domain/shared"
+	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/testutil"
 	"testing"
 )
 
 func TestContactValidation(t *testing.T) {
-	x := Contact{Root: s.NewRoot(s.NewID()), Email: "nikoo@example.com", Phone: "+49123456789", LinkIDs: []s.ID{s.NewID()}}
+	x := Contact{Root: s.NewRoot(testutil.NewID()), Email: "nikoo@example.com", Phone: "+49123456789", LinkIDs: []s.ID{testutil.NewID()}}
 	if e := x.Validate(); e != nil {
 		t.Fatal(e)
 	}

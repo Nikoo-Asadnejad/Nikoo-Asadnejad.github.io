@@ -41,7 +41,7 @@ func roles(ctx context.Context, w ports.Work, ids []s.ID) error {
 		if e != nil {
 			return e
 		}
-		if id == s.StableID("role:Owner") && !actor.IsOwner {
+		if id == s.OwnerRoleID && !actor.IsOwner {
 			return s.ErrForbidden
 		}
 		for _, p := range r.PermissionCodes {

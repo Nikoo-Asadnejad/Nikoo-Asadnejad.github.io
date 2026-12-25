@@ -2,13 +2,14 @@ package resume
 
 import (
 	s "github.com/Nikoo-Asadnejad/portfolio/backend/internal/domain/shared"
+	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/testutil"
 	"testing"
 )
 
 func TestInvalidChildIsNotApplied(t *testing.T) {
-	r := Resume{Root: s.NewRoot(s.NewID()), Summary: []string{"Summary"}}
+	r := Resume{Root: s.NewRoot(testutil.NewID()), Summary: []string{"Summary"}}
 	end := s.Date("2020-01")
-	x := Experience{ID: s.NewID(), StartDate: "2022-01", EndDate: &end, CompanyName: "Company", JobTitle: "Engineer"}
+	x := Experience{ID: testutil.NewID(), StartDate: "2022-01", EndDate: &end, CompanyName: "Company", JobTitle: "Engineer"}
 	if e := r.AddExperience(x); e == nil {
 		t.Fatal("accepted invalid date")
 	}

@@ -5,6 +5,7 @@ import (
 	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/application/features/resume"
 	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/application/security"
 	s "github.com/Nikoo-Asadnejad/portfolio/backend/internal/domain/shared"
+	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/testutil"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -17,7 +18,7 @@ func TestAdminReferencesRequireBearerAndVersion(t *testing.T) {
 		if raw != "valid" {
 			return security.Actor{}, s.ErrUnauthorized
 		}
-		return security.Actor{ID: s.NewID(), Permissions: []string{"resume.update"}}, nil
+		return security.Actor{ID: testutil.NewID(), Permissions: []string{"resume.update"}}, nil
 	}}, Admin: AdminEndpoints{PatchContacts: func(ctx context.Context, in resume.PatchContactsCommand, version int64) (int64, error) {
 		if e := security.Require(ctx, "resume.update"); e != nil {
 			return 0, e

@@ -27,6 +27,7 @@ type Session struct {
 	ExpiresAt   time.Time
 }
 type Store interface {
+	NextID(context.Context) (s.ID, error)
 	FindUser(context.Context, string) (*user.User, error)
 	CreateSession(context.Context, Session) error
 	SessionActor(context.Context, Claims) (security.Actor, error)

@@ -2,41 +2,72 @@ package shared
 
 import (
 	"crypto/rand"
-	"crypto/sha1"
 	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"net/url"
 	"regexp"
+	"strconv"
 	"strings"
 	"time"
 	"unicode/utf8"
 )
 
-type ID string
+// ID is a PostgreSQL INTEGER identity. JSON uses decimal strings to preserve
+// the existing HTTP contract; database parameters and scans use int32.
+type ID int32
 
-func uuid(b []byte) ID {
-	return ID(fmt.Sprintf("%s-%s-%s-%s-%s", hex.EncodeToString(b[:4]), hex.EncodeToString(b[4:6]), hex.EncodeToString(b[6:8]), hex.EncodeToString(b[8:10]), hex.EncodeToString(b[10:16])))
+const (
+	OwnerRoleID         ID = 1
+	EditorRoleID        ID = 2
+	ViewerRoleID        ID = 3
+	WebsitePublishingID ID = 4
+)
+
+func (id ID) Valid() bool { return id > 0 }
+func (id ID) String() string {
+	if !id.Valid() {
+		return ""
+	}
+	return strconv.FormatInt(int64(id), 10)
 }
-func NewID() ID {
+
+func ParseID(value string) ID {
+	n, err := strconv.ParseInt(value, 10, 32)
+	if err != nil || n <= 0 || strconv.FormatInt(n, 10) != value {
+		return 0
+	}
+	return ID(n)
+}
+
+func (id ID) MarshalJSON() ([]byte, error) { return json.Marshal(id.String()) }
+func (id *ID) UnmarshalJSON(data []byte) error {
+	var value string
+	if err := json.Unmarshal(data, &value); err != nil {
+		// Accept numeric JSON IDs as well as the existing decimal-string contract.
+		value = string(data)
+	}
+	if value == "" || value == "0" || value == "null" {
+		*id = 0
+		return nil
+	}
+	parsed := ParseID(value)
+	if !parsed.Valid() {
+		return Invalid("invalid integer ID")
+	}
+	*id = parsed
+	return nil
+}
+
+// NewToken is for opaque correlation, JWT and cache/lease tokens, not record IDs.
+func NewToken() string {
 	var b [16]byte
 	if _, err := rand.Read(b[:]); err != nil {
 		panic(err)
 	}
-	b[6] = b[6]&15 | 64
-	b[8] = b[8]&63 | 128
-	return uuid(b[:])
+	return hex.EncodeToString(b[:])
 }
-func StableID(key string) ID {
-	b := sha1.Sum([]byte("nikoo-portfolio:" + key))
-	b[6] = b[6]&15 | 80
-	b[8] = b[8]&63 | 128
-	return uuid(b[:])
-}
-
-var idPattern = regexp.MustCompile(`^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$`)
-
-func (id ID) Valid() bool { return idPattern.MatchString(string(id)) }
 
 type Root struct {
 	ID                   ID

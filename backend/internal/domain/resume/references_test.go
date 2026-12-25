@@ -3,13 +3,14 @@ package resume
 import (
 	"errors"
 	s "github.com/Nikoo-Asadnejad/portfolio/backend/internal/domain/shared"
+	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/testutil"
 	"testing"
 )
 
 func TestReferencesDoNotOwnRoots(t *testing.T) {
-	a, b, c := s.NewID(), s.NewID(), s.NewID()
-	g := s.NewID()
-	r := Resume{Root: s.NewRoot(s.NewID()), Summary: []string{"Summary"}, ContactIDs: []s.ID{a}, SkillGroups: []SkillGroup{{ID: g, Name: "Backend", SkillIDs: []s.ID{a}}}}
+	a, b, c := testutil.NewID(), testutil.NewID(), testutil.NewID()
+	g := testutil.NewID()
+	r := Resume{Root: s.NewRoot(testutil.NewID()), Summary: []string{"Summary"}, ContactIDs: []s.ID{a}, SkillGroups: []SkillGroup{{ID: g, Name: "Backend", SkillIDs: []s.ID{a}}}}
 	if e := r.PatchContacts([]s.ID{b}, []s.ID{a}); e != nil {
 		t.Fatal(e)
 	}
@@ -33,7 +34,7 @@ func TestReferencesDoNotOwnRoots(t *testing.T) {
 	}
 }
 func TestReferencePatchPreservesOrderAndRejectsDuplicateInput(t *testing.T) {
-	a, b, c := s.NewID(), s.NewID(), s.NewID()
+	a, b, c := testutil.NewID(), testutil.NewID(), testutil.NewID()
 	got, e := s.PatchReferences([]s.ID{a, b}, []s.ID{b, c}, []s.ID{a})
 	if e != nil || len(got) != 2 || got[0] != b || got[1] != c {
 		t.Fatalf("%v %v", got, e)

@@ -1577,7 +1577,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         ]
@@ -1649,7 +1649,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -1741,7 +1741,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -1867,7 +1867,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -2097,7 +2097,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         ]
@@ -2169,7 +2169,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -2261,7 +2261,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -2375,7 +2375,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -2605,7 +2605,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         ]
@@ -2677,7 +2677,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -2769,7 +2769,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -2867,7 +2867,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -3097,7 +3097,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         ]
@@ -3169,7 +3169,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -3261,7 +3261,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -3394,7 +3394,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -3649,7 +3649,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         ]
@@ -3721,7 +3721,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -3813,7 +3813,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -3845,7 +3845,7 @@
                     "type": "array",
                     "items": {
                       "type": "string",
-                      "format": "uuid"
+                      "pattern": "^[1-9][0-9]{0,9}$"
                     }
                   }
                 },
@@ -3907,7 +3907,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -4162,7 +4162,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         ]
@@ -4234,7 +4234,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -4326,7 +4326,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -4419,7 +4419,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -5559,7 +5559,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         ]
@@ -5631,7 +5631,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -5669,14 +5669,14 @@
                     "type": "array",
                     "items": {
                       "type": "string",
-                      "format": "uuid"
+                      "pattern": "^[1-9][0-9]{0,9}$"
                     }
                   },
                   "featuredSkillIds": {
                     "type": "array",
                     "items": {
                       "type": "string",
-                      "format": "uuid"
+                      "pattern": "^[1-9][0-9]{0,9}$"
                     }
                   },
                   "type": {
@@ -5757,7 +5757,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -5839,7 +5839,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -5933,7 +5933,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -6017,7 +6017,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -6101,7 +6101,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -6417,7 +6417,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         ]
@@ -6489,7 +6489,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -6616,7 +6616,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -6698,7 +6698,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -6792,7 +6792,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -6876,7 +6876,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -6960,7 +6960,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -7276,7 +7276,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         ]
@@ -7348,7 +7348,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -7398,7 +7398,7 @@
                     "type": "array",
                     "items": {
                       "type": "string",
-                      "format": "uuid"
+                      "pattern": "^[1-9][0-9]{0,9}$"
                     }
                   },
                   "displayOrder": {
@@ -7466,7 +7466,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -7548,7 +7548,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -7642,7 +7642,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -7726,7 +7726,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -7810,7 +7810,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -8134,7 +8134,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         ]
@@ -8206,7 +8206,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -8303,7 +8303,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -8385,7 +8385,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -8646,14 +8646,14 @@
                     "type": "array",
                     "items": {
                       "type": "string",
-                      "format": "uuid"
+                      "pattern": "^[1-9][0-9]{0,9}$"
                     }
                   },
                   "linkIds": {
                     "type": "array",
                     "items": {
                       "type": "string",
-                      "format": "uuid"
+                      "pattern": "^[1-9][0-9]{0,9}$"
                     }
                   }
                 },
@@ -9252,7 +9252,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         ]
@@ -9324,7 +9324,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -9420,7 +9420,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -9502,7 +9502,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -9767,7 +9767,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         ]
@@ -9839,7 +9839,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -9932,7 +9932,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -10014,7 +10014,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -10279,7 +10279,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         ]
@@ -10351,7 +10351,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -10438,7 +10438,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -10520,7 +10520,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -10632,7 +10632,7 @@
                 "type": "array",
                 "items": {
                   "type": "string",
-                  "format": "uuid"
+                  "pattern": "^[1-9][0-9]{0,9}$"
                 }
               }
             }
@@ -10726,7 +10726,7 @@
                 "type": "array",
                 "items": {
                   "type": "string",
-                  "format": "uuid"
+                  "pattern": "^[1-9][0-9]{0,9}$"
                 }
               }
             }
@@ -10820,7 +10820,7 @@
                 "type": "array",
                 "items": {
                   "type": "string",
-                  "format": "uuid"
+                  "pattern": "^[1-9][0-9]{0,9}$"
                 }
               }
             }
@@ -10914,7 +10914,7 @@
                 "type": "array",
                 "items": {
                   "type": "string",
-                  "format": "uuid"
+                  "pattern": "^[1-9][0-9]{0,9}$"
                 }
               }
             }
@@ -11136,7 +11136,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         ]
@@ -11208,7 +11208,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -11300,7 +11300,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -11331,7 +11331,7 @@
                     "type": "array",
                     "items": {
                       "type": "string",
-                      "format": "uuid"
+                      "pattern": "^[1-9][0-9]{0,9}$"
                     }
                   }
                 },
@@ -11402,7 +11402,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -11504,7 +11504,7 @@
                 "type": "array",
                 "items": {
                   "type": "string",
-                  "format": "uuid"
+                  "pattern": "^[1-9][0-9]{0,9}$"
                 }
               }
             }
@@ -12263,7 +12263,7 @@
                   "type": "array",
                   "items": {
                     "type": "string",
-                    "format": "uuid"
+                    "pattern": "^[1-9][0-9]{0,9}$"
                   }
                 }
               }
@@ -12399,7 +12399,7 @@
                 "type": "array",
                 "items": {
                   "type": "string",
-                  "format": "uuid"
+                  "pattern": "^[1-9][0-9]{0,9}$"
                 }
               }
             }
@@ -12475,7 +12475,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -12569,7 +12569,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -12663,7 +12663,7 @@
             "required": true,
             "schema": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           {
@@ -14011,7 +14011,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           }
         }
       },
@@ -14064,7 +14064,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         }
@@ -14268,7 +14268,7 @@
           },
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "version": {
             "type": "integer",
@@ -14344,12 +14344,12 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "version": {
             "type": "integer",
@@ -14375,7 +14375,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         },
@@ -14455,7 +14455,7 @@
           },
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           }
         },
         "required": [
@@ -14590,7 +14590,7 @@
           },
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           }
         },
         "required": [
@@ -14696,7 +14696,7 @@
           },
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           }
         },
         "required": [
@@ -14819,7 +14819,7 @@
           },
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           }
         },
         "required": [
@@ -14934,7 +14934,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             },
             "maxItems": 100
           },
@@ -14942,7 +14942,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             },
             "maxItems": 100
           }
@@ -14955,13 +14955,13 @@
         "properties": {
           "groupId": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "add": {
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             },
             "maxItems": 100
           },
@@ -14969,7 +14969,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             },
             "maxItems": 100
           }
@@ -14984,7 +14984,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "name": {
             "type": "string"
@@ -14996,7 +14996,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         },
@@ -15019,14 +15019,14 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           "linkIds": {
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           "skillGroups": {
@@ -15055,7 +15055,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         },
@@ -15083,7 +15083,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "email": {
             "type": "string"
@@ -15150,7 +15150,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "version": {
             "type": "integer"
@@ -15171,14 +15171,14 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           "featuredSkillIds": {
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           "type": {
@@ -15236,14 +15236,14 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           "featuredSkillIds": {
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           "type": {
@@ -15273,7 +15273,7 @@
         "properties": {
           "ID": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "ExpectedVersion": {
             "type": "integer"
@@ -15377,7 +15377,7 @@
           },
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "version": {
             "type": "integer"
@@ -15505,7 +15505,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "version": {
             "type": "integer"
@@ -15538,7 +15538,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           "displayOrder": {
@@ -15596,7 +15596,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           "displayOrder": {
@@ -15613,7 +15613,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "version": {
             "type": "integer"
@@ -15709,7 +15709,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "version": {
             "type": "integer"
@@ -15736,14 +15736,14 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           "linkIds": {
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         },
@@ -15786,14 +15786,14 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           "linkIds": {
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         }
@@ -15804,7 +15804,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "version": {
             "type": "integer"
@@ -15854,7 +15854,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "version": {
             "type": "integer"
@@ -15912,7 +15912,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "version": {
             "type": "integer"
@@ -15927,7 +15927,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         },
@@ -15945,7 +15945,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "version": {
             "type": "integer"
@@ -15978,7 +15978,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "version": {
             "type": "integer"
@@ -15999,7 +15999,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           "mustChangePassword": {
@@ -16058,7 +16058,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         }
@@ -16069,7 +16069,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "version": {
             "type": "integer"
@@ -16178,7 +16178,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "startDate": {
             "type": "string"
@@ -16303,7 +16303,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "startDate": {
             "type": "string"
@@ -16397,7 +16397,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "name": {
             "type": "string"
@@ -16507,7 +16507,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "title": {
             "type": "string"
@@ -16617,7 +16617,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         }
@@ -16628,7 +16628,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "name": {
             "type": "string"
@@ -16640,7 +16640,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         },
@@ -16728,7 +16728,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         },
@@ -16745,7 +16745,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         }
@@ -16756,7 +16756,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "name": {
             "type": "string"
@@ -16768,7 +16768,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         },
@@ -16888,14 +16888,14 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           "remove": {
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         },
@@ -16910,20 +16910,20 @@
         "properties": {
           "groupId": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "add": {
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           "remove": {
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         },
@@ -16941,14 +16941,14 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           "remove": {
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         },
@@ -16963,7 +16963,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "name": {
             "type": "string"
@@ -16975,7 +16975,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         },
@@ -16997,14 +16997,14 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           "linkIds": {
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           "skillGroups": {
@@ -17032,7 +17032,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         },
@@ -17049,14 +17049,14 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           },
           "remove": {
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         },
@@ -17073,7 +17073,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "format": "uuid"
+              "pattern": "^[1-9][0-9]{0,9}$"
             }
           }
         }
@@ -17148,7 +17148,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "username": {
             "type": "string"
@@ -17203,7 +17203,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "url": {
             "type": "string"
@@ -17228,11 +17228,11 @@
         "properties": {
           "id": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "generation": {
             "type": "string",
-            "format": "uuid"
+            "pattern": "^[1-9][0-9]{0,9}$"
           },
           "requestedAt": {
             "type": "string",

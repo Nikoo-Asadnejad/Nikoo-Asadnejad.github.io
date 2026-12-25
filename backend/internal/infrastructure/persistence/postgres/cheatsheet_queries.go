@@ -20,7 +20,7 @@ func (r Reader) cheatDTO(db *gorm.DB, rows []CheatSheetRow, detail bool) ([]chea
 	out := []cheatview.CheatSheet{}
 	for _, m := range rows {
 		sections, count := r.Parser.Parse(m.BodyMarkdown)
-		v := cheatview.CheatSheet{ID: string(m.ID), Slug: m.Slug, Title: m.Title, ShortTitle: m.ShortTitle, Description: m.Description, RepositoryURL: m.RepositoryURL, SourceCommit: m.SourceCommit, Accent: m.Accent, DisplayOrder: m.DisplayOrder, Skills: nonnil(a[m.ID]), SectionCount: len(sections), CommandCount: count}
+		v := cheatview.CheatSheet{ID: m.ID.String(), Slug: m.Slug, Title: m.Title, ShortTitle: m.ShortTitle, Description: m.Description, RepositoryURL: m.RepositoryURL, SourceCommit: m.SourceCommit, Accent: m.Accent, DisplayOrder: m.DisplayOrder, Skills: nonnil(a[m.ID]), SectionCount: len(sections), CommandCount: count}
 		if detail {
 			v.Sections = nonnil(sections)
 		}

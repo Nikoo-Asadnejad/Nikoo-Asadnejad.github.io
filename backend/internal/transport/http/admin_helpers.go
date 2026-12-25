@@ -79,7 +79,7 @@ func (e ChildEndpoints[F, R, L]) register(mux *http.ServeMux, path string) {
 		write(w, 200, out)
 	})
 	mux.HandleFunc("GET "+path+"/{id}", func(w http.ResponseWriter, r *http.Request) {
-		out, err := e.Get(r.Context(), s.ID(r.PathValue("id")))
+		out, err := e.Get(r.Context(), s.ParseID(r.PathValue("id")))
 		if err != nil {
 			report(w, r, err)
 			return
@@ -102,7 +102,7 @@ func (e ChildEndpoints[F, R, L]) register(mux *http.ServeMux, path string) {
 			return
 		}
 		versionHeader(w, e.Version(out))
-		w.Header().Set("Location", path+"/"+string(e.ID(out)))
+		w.Header().Set("Location", path+"/"+e.ID(out).String())
 		write(w, 201, out)
 	})
 	mux.HandleFunc("PUT "+path+"/{id}", func(w http.ResponseWriter, r *http.Request) {
@@ -114,7 +114,7 @@ func (e ChildEndpoints[F, R, L]) register(mux *http.ServeMux, path string) {
 		if !ok {
 			return
 		}
-		out, err := e.Update(r.Context(), s.ID(r.PathValue("id")), in, v)
+		out, err := e.Update(r.Context(), s.ParseID(r.PathValue("id")), in, v)
 		if err != nil {
 			report(w, r, err)
 			return
@@ -131,7 +131,7 @@ func (e ChildEndpoints[F, R, L]) register(mux *http.ServeMux, path string) {
 		if !ok {
 			return
 		}
-		out, err := e.Patch(r.Context(), s.ID(r.PathValue("id")), in, v)
+		out, err := e.Patch(r.Context(), s.ParseID(r.PathValue("id")), in, v)
 		if err != nil {
 			report(w, r, err)
 			return
@@ -144,7 +144,7 @@ func (e ChildEndpoints[F, R, L]) register(mux *http.ServeMux, path string) {
 		if !ok {
 			return
 		}
-		next, err := e.Delete(r.Context(), s.ID(r.PathValue("id")), v)
+		next, err := e.Delete(r.Context(), s.ParseID(r.PathValue("id")), v)
 		if err != nil {
 			report(w, r, err)
 			return
@@ -180,7 +180,7 @@ func (e RootEndpoints[F, R]) register(mux *http.ServeMux, path string) {
 		write(w, 200, out)
 	})
 	mux.HandleFunc("GET "+path+"/{id}", func(w http.ResponseWriter, r *http.Request) {
-		out, err := e.Get(r.Context(), s.ID(r.PathValue("id")))
+		out, err := e.Get(r.Context(), s.ParseID(r.PathValue("id")))
 		if err != nil {
 			report(w, r, err)
 			return
@@ -199,7 +199,7 @@ func (e RootEndpoints[F, R]) register(mux *http.ServeMux, path string) {
 			return
 		}
 		versionHeader(w, e.Version(out))
-		w.Header().Set("Location", path+"/"+string(e.ID(out)))
+		w.Header().Set("Location", path+"/"+e.ID(out).String())
 		write(w, 201, out)
 	})
 	mux.HandleFunc("PUT "+path+"/{id}", func(w http.ResponseWriter, r *http.Request) {
@@ -211,7 +211,7 @@ func (e RootEndpoints[F, R]) register(mux *http.ServeMux, path string) {
 		if !ok {
 			return
 		}
-		out, err := e.Update(r.Context(), s.ID(r.PathValue("id")), in, v)
+		out, err := e.Update(r.Context(), s.ParseID(r.PathValue("id")), in, v)
 		if err != nil {
 			report(w, r, err)
 			return
@@ -228,7 +228,7 @@ func (e RootEndpoints[F, R]) register(mux *http.ServeMux, path string) {
 		if !ok {
 			return
 		}
-		out, err := e.Patch(r.Context(), s.ID(r.PathValue("id")), in, v)
+		out, err := e.Patch(r.Context(), s.ParseID(r.PathValue("id")), in, v)
 		if err != nil {
 			report(w, r, err)
 			return
@@ -241,7 +241,7 @@ func (e RootEndpoints[F, R]) register(mux *http.ServeMux, path string) {
 		if !ok {
 			return
 		}
-		if err := e.Delete(r.Context(), s.ID(r.PathValue("id")), v); err != nil {
+		if err := e.Delete(r.Context(), s.ParseID(r.PathValue("id")), v); err != nil {
 			report(w, r, err)
 			return
 		}

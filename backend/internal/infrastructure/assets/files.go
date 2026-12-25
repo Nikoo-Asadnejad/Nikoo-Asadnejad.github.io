@@ -10,11 +10,19 @@ import (
 )
 
 type Metadata interface {
+	NextID(context.Context) (s.ID, error)
 	RecordAsset(context.Context, app.Receipt, string) error
 }
 type Files struct {
 	Directory, PublicBase string
 	Metadata              Metadata
+}
+
+func (f Files) NextID(ctx context.Context) (s.ID, error) {
+	if f.Metadata == nil {
+		return 0, s.ErrUnavailable
+	}
+	return f.Metadata.NextID(ctx)
 }
 
 func (f Files) Put(ctx context.Context, id s.ID, extension, typ string, data []byte) (app.Receipt, error) {
@@ -24,7 +32,7 @@ func (f Files) Put(ctx context.Context, id s.ID, extension, typ string, data []b
 	if e := os.MkdirAll(f.Directory, 0755); e != nil {
 		return app.Receipt{}, s.ErrUnavailable
 	}
-	key := string(id) + extension
+	key := id.String() + extension
 	path := filepath.Join(f.Directory, key)
 	file, e := os.OpenFile(path, os.O_WRONLY|os.O_CREATE|os.O_EXCL, 0644)
 	if e != nil {

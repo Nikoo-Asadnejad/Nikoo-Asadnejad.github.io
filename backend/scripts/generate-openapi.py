@@ -10,7 +10,7 @@ def typ(t,key):
  if t in ['string','s.Date','domain.Status','s.Status','s.ContentType','domain.Level','Level']:return {'type':'string'}
  if t in ['int','int64','uint64']:return {'type':'integer'}
  if t=='bool':return {'type':'boolean'}
- if t in ['s.ID']:return {'type':'string','format':'uuid'}
+ if t in ['s.ID']:return {'type':'string','pattern':'^[1-9][0-9]{0,9}$'}
  if t=='time.Time':return {'type':'string','format':'date-time'}
  if '.' in t:
   alias,ts=t.split('.',1);imports=index[key]['imports'];path=imports.get(alias,'').replace('github.com/Nikoo-Asadnejad/portfolio/backend/','');target=path+'.'+ts
@@ -54,7 +54,7 @@ def op(method,path,label,body=None,result=None,status=200,version=False,auth=Tru
  if description:operation['description']=description
  if auth:operation['security']=[{'AdminBearer':[]}]
  args=[]
- if '{id}' in path:args.append({'in':'path','name':'id','required':True,'schema':{'type':'string','format':'uuid'}})
+ if '{id}' in path:args.append({'in':'path','name':'id','required':True,'schema':{'type':'string','pattern':'^[1-9][0-9]{0,9}$'}})
  if version:args.append({'in':'header','name':'If-Match','required':True,'schema':{'type':'string','pattern':'^"[1-9][0-9]*"$'},'description':'Owning Resume version for child writes; root version for independent root writes'})
  if args:operation['parameters']=args
  if body:operation['requestBody']={'required':True,'content':{'application/json':{'schema':body}}}
@@ -85,7 +85,7 @@ for section,feature in [('experiences','experience'),('education','education'),(
  patch={'type':'object','properties':schemas[fields['$ref'].split('/')[-1]]['properties'],'additionalProperties':False,'minProperties':1}
  op('patch',detail,'patchResume'+section.title().replace('/',''),patch,result,version=True,etag=True)
  op('delete',detail,'deleteResume'+section.title().replace('/',''),status=204,version=True,etag=True)
- op('put',base+'/order','reorderResume'+section.title().replace('/',''),{'type':'array','items':{'type':'string','format':'uuid'}},{'type':'object','properties':{'version':{'type':'integer'}}},version=True,etag=True)
+ op('put',base+'/order','reorderResume'+section.title().replace('/',''),{'type':'array','items':{'type':'string','pattern':'^[1-9][0-9]{0,9}$'}},{'type':'object','properties':{'version':{'type':'integer'}}},version=True,etag=True)
 for section in ['summary','projects','skills','cv']:
  base='/api/v1/admin/resume/'+section;feature='resume/sections/'+section
  op('get',base,'getResumeSection'+section.title(),result=dto(feature,'Result'),etag=True)
@@ -93,8 +93,8 @@ for section in ['summary','projects','skills','cv']:
 op('delete','/api/v1/admin/resume/cv','clearResumeCv',status=204,version=True,etag=True)
 for section in ['image','highlight-skills']:
  base='/api/v1/admin/profile/'+section
- op('get',base,'getProfile'+section.title().replace('-',''),result=dto('profile','ImageFields') if section=='image' else {'type':'array','items':{'type':'string','format':'uuid'}},etag=True)
- op('put',base,'setProfile'+section.title().replace('-',''),dto('profile','ImageFields') if section=='image' else {'type':'array','items':{'type':'string','format':'uuid'}},{'type':'object','properties':{'version':{'type':'integer'}}},version=True,etag=True)
+ op('get',base,'getProfile'+section.title().replace('-',''),result=dto('profile','ImageFields') if section=='image' else {'type':'array','items':{'type':'string','pattern':'^[1-9][0-9]{0,9}$'}},etag=True)
+ op('put',base,'setProfile'+section.title().replace('-',''),dto('profile','ImageFields') if section=='image' else {'type':'array','items':{'type':'string','pattern':'^[1-9][0-9]{0,9}$'}},{'type':'object','properties':{'version':{'type':'integer'}}},version=True,etag=True)
 op('delete','/api/v1/admin/profile/image','clearProfileImage',status=204,version=True,etag=True)
 for section in ['contacts','skills','links']:
  base='/api/v1/admin/resume/'+section
@@ -132,6 +132,8 @@ for path,operations in x['paths'].items():
 assert len(ids)==len(set(ids)),'duplicate operation IDs'
 def check(o):
  if isinstance(o,dict):
+  if o.get('format')=='uuid':
+   o.pop('format');o['pattern']='^[1-9][0-9]{0,9}$'
   if '$ref' in o:
    node=x
    for part in o['$ref'][2:].split('/'):node=node[part]

@@ -19,7 +19,7 @@ func projectDTO(db *gorm.DB, rows []ProjectRow) ([]projectview.Project, error) {
 	}
 	out := []projectview.Project{}
 	for _, m := range rows {
-		out = append(out, projectview.Project{ID: string(m.ID), Slug: m.Slug, Title: m.Title, Description: m.Description, RepositoryURL: m.RepositoryURL, Skills: nonnil(a[m.ID]), Technologies: names(a[m.ID]), FeaturedTechnologies: nonnil(b[m.ID]), Type: string(m.Type), Featured: m.Type == s.Featured, DisplayOrder: m.DisplayOrder, FeaturedOrder: m.FeaturedOrder})
+		out = append(out, projectview.Project{ID: m.ID.String(), Slug: m.Slug, Title: m.Title, Description: m.Description, RepositoryURL: m.RepositoryURL, Skills: nonnil(a[m.ID]), Technologies: names(a[m.ID]), FeaturedTechnologies: nonnil(b[m.ID]), Type: string(m.Type), Featured: m.Type == s.Featured, DisplayOrder: m.DisplayOrder, FeaturedOrder: m.FeaturedOrder})
 	}
 	return out, nil
 }

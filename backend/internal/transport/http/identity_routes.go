@@ -33,7 +33,7 @@ func (e IdentityEndpoints) register(mux *http.ServeMux, prefix string) {
 			if !ok {
 				return
 			}
-			out, err := e.AssignRoles(r.Context(), s.ID(r.PathValue("id")), in, v)
+			out, err := e.AssignRoles(r.Context(), s.ParseID(r.PathValue("id")), in, v)
 			if err != nil {
 				report(w, r, err)
 				return
@@ -52,7 +52,7 @@ func (e IdentityEndpoints) register(mux *http.ServeMux, prefix string) {
 			if !ok {
 				return
 			}
-			out, err := e.SetPermissions(r.Context(), s.ID(r.PathValue("id")), in, v)
+			out, err := e.SetPermissions(r.Context(), s.ParseID(r.PathValue("id")), in, v)
 			if err != nil {
 				report(w, r, err)
 				return

@@ -3,11 +3,12 @@ package postgres
 import (
 	"context"
 	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/application/ports"
+	s "github.com/Nikoo-Asadnejad/portfolio/backend/internal/domain/shared"
 	"gorm.io/gorm"
 )
 
 type auditScopeKey struct{}
-type auditScope struct{ TargetID string }
+type auditScope struct{ TargetID s.ID }
 type Work struct{ DB *gorm.DB }
 
 type Store struct{ DB *gorm.DB }

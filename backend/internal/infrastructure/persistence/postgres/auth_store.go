@@ -79,7 +79,7 @@ func (a AuthStore) SessionActor(ctx context.Context, c app.Claims) (security.Act
 		return security.Actor{}, translate(e)
 	}
 	var owner int64
-	if e := db.Table("user_roles").Where("user_id = ? AND role_id = ?", c.UserID, s.StableID("role:Owner")).Count(&owner).Error; e != nil {
+	if e := db.Table("user_roles").Where("user_id = ? AND role_id = ?", c.UserID, s.OwnerRoleID).Count(&owner).Error; e != nil {
 		return security.Actor{}, translate(e)
 	}
 	return security.Actor{AuthVersion: c.AuthVersion, IsOwner: owner > 0, MustChangePassword: flags.MustChangePassword, ID: c.UserID, SessionID: c.SessionID, Permissions: codes}, nil
@@ -88,10 +88,6 @@ func (a AuthStore) RevokeSession(ctx context.Context, id s.ID) error {
 	return translate(a.DB.WithContext(ctx).Model(&AuthSessionRow{}).Where("id = ?", id).Update("revoked_at", time.Now().UTC()).Error)
 }
 func (a AuthStore) Bootstrap(ctx context.Context, username, hash string) error {
-	u := user.User{Root: s.NewRoot(s.NewID()), Username: username, NormalizedUsername: user.Normalize(username), PasswordHash: hash, Active: true, AuthVersion: 1}
-	if e := u.Validate(); e != nil {
-		return e
-	}
 	return a.DB.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		if e := tx.Exec("SELECT pg_advisory_xact_lock(604229104)").Error; e != nil {
 			return e
@@ -102,6 +98,14 @@ func (a AuthStore) Bootstrap(ctx context.Context, username, hash string) error {
 		}
 		if count != 0 {
 			return s.ErrConflict
+		}
+		id, e := nextID(ctx, tx)
+		if e != nil {
+			return e
+		}
+		u := user.User{Root: s.NewRoot(id), Username: username, NormalizedUsername: user.Normalize(username), PasswordHash: hash, Active: true, AuthVersion: 1}
+		if e := u.Validate(); e != nil {
+			return e
 		}
 		row := UserRow{Base: base(u.Root), Username: u.Username, NormalizedUsername: u.NormalizedUsername, PasswordHash: hash, Active: true, AuthVersion: 1}
 		if e := tx.Create(&row).Error; e != nil {

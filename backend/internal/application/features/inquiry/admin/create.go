@@ -17,7 +17,11 @@ func (h CreateHandler) Handle(ctx context.Context, input Fields) (Item, error) {
 		return out, e
 	}
 	e := h.Transaction.UOW.Within(ctx, func(w ports.Work) error {
-		x := input.entity(s.NewRoot(s.NewID()))
+		id, e := w.NextID(ctx)
+		if e != nil {
+			return e
+		}
+		x := input.entity(s.NewRoot(id))
 		if x.Status == "" {
 			x.Status = domain.New
 		}

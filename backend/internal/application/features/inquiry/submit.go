@@ -16,19 +16,24 @@ type SubmitCommand struct{ Name, Email, Subject, Message, IdempotencyKey string 
 type SubmitHandler struct{ UOW ports.UnitOfWork }
 
 func (c SubmitHandler) Handle(ctx context.Context, input SubmitCommand) (s.ID, error) {
-	i, err := inquiry.Create(input.Name, input.Email, input.Subject, input.Message)
-	if err != nil {
-		return "", err
-	}
 	key := strings.TrimSpace(input.IdempotencyKey)
 	if len(key) > 128 {
-		return "", s.Invalid("idempotency key too long")
+		return 0, s.Invalid("idempotency key too long")
 	}
-	b, _ := json.Marshal([]string{i.Name, i.Email, i.Subject, i.Message})
-	h := sha256.Sum256(b)
-	fp := hex.EncodeToString(h[:])
-	id := i.ID
-	err = c.UOW.Within(ctx, func(w ports.Work) error {
+	var id s.ID
+	err := c.UOW.Within(ctx, func(w ports.Work) error {
+		allocated, e := w.NextID(ctx)
+		if e != nil {
+			return e
+		}
+		i, e := inquiry.Create(allocated, input.Name, input.Email, input.Subject, input.Message)
+		if e != nil {
+			return e
+		}
+		b, _ := json.Marshal([]string{i.Name, i.Email, i.Subject, i.Message})
+		h := sha256.Sum256(b)
+		fp := hex.EncodeToString(h[:])
+		id = i.ID
 		if key != "" {
 			old, e := w.FindIdempotency(ctx, key)
 			if e != nil && !errors.Is(e, s.ErrNotFound) {
@@ -53,7 +58,7 @@ func (c SubmitHandler) Handle(ctx context.Context, input SubmitCommand) (s.ID, e
 		return w.EnqueueNotification(ctx, i.ID)
 	})
 	if err != nil {
-		return "", err
+		return 0, err
 	}
 	return id, nil
 }

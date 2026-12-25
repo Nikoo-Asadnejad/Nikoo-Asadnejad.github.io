@@ -90,6 +90,6 @@ func registerInquiry(mux *http.ServeMux, prefix string, submit func(context.Cont
 			report(w, r, e)
 			return
 		}
-		write(w, 201, map[string]string{"id": string(id)})
+		write(w, 201, map[string]string{"id": id.String()})
 	})
 }
