@@ -15,7 +15,6 @@ if [ ! -s /run/auth/csrf-secret ]; then
 fi
 
 migrate
-seed
 users=$(psql "$DATABASE_URL" -Atqc 'SELECT count(*) FROM users')
 if [ "$users" = "0" ]; then
   if [ -n "${ADMIN_PASSWORD:-}" ]; then

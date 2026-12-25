@@ -458,7 +458,7 @@ Implement `SubmitInquiry` as the first public command. An optional idempotency k
 
 A bounded worker claims durable jobs with leases/atomic claims, sends email outside the database transaction, records delivery outcome, and uses capped retries/backoff. Failed jobs remain for inspection; use provider idempotency when available. External email is at-least-once when the provider cannot deduplicate. A notification failure must never lose a saved inquiry. No live mail delivery is needed for local tests.
 
-Implement content commands for seed/import and authenticated admin use cases; inquiries remain the only public mutation routes. Seed writes follow the same domain rules, use stable identities and run transactionally; they must not automatically overwrite subsequent owner edits.
+Implement content commands for seed/import and authenticated admin use cases; inquiries remain the only public mutation routes. Seed writes follow the same domain rules, use stable identities and run transactionally; they must not automatically overwrite subsequent owner edits. Initial content is installed by versioned migration 000008 from the CV preview and existing portfolio fixture: only empty aggregate tables are seeded, owned children are created with their new roots, and foreign-key references are inserted only when their stable targets exist. The explicit import command remains manual; startup never re-imports deleted content.
 
 ## 8. Phase 3 admin APIs, JWT authentication and authorization
 

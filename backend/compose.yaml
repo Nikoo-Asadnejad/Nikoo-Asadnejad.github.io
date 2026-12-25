@@ -51,12 +51,6 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
-  seed:
-    <<: *api
-    command: ["seed"]
-    depends_on:
-      migrate:
-        condition: service_completed_successfully
   bootstrap-admin:
     <<: *api
     profiles: [admin]
@@ -74,7 +68,7 @@ services:
       - ./secrets:/run/secrets:ro
       - assets_data:/var/lib/portfolio-assets
     depends_on:
-      seed:
+      migrate:
         condition: service_completed_successfully
       redis:
         condition: service_started

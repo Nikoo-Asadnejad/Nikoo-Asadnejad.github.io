@@ -24,7 +24,7 @@ From this directory, run:
 docker compose up --build -d
 ```
 
-Open the website at `http://localhost:3000` and the admin panel at `http://localhost:3001/admin/login`. The API is available at `http://localhost:8080`. PostgreSQL data, uploaded assets, signing keys and the initial owner credentials use Compose-managed volumes. Redis provides the API cache. Startup initializes the schema, imports the existing portfolio content and provisions an owner only when the user store is empty.
+Open the website at `http://localhost:3000` and the admin panel at `http://localhost:3001/admin/login`. The API is available at `http://localhost:8080`. PostgreSQL data, uploaded assets, signing keys and the initial owner credentials use Compose-managed volumes. Redis provides the API cache. Startup initializes the schema, seeds empty portfolio content tables through the versioned migration and provisions an owner only when the user store is empty.
 
 The initial username is `nikoo`. Retrieve the generated initial password with:
 

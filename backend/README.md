@@ -8,15 +8,15 @@ From this directory, with Docker running and Docker Compose v2 installed:
 
 ```sh
 docker compose up --build -d
-docker compose logs migrate seed api
+docker compose logs migrate api
 curl http://localhost:8080/health/ready
 curl 'http://localhost:8080/api/v1/projects?limit=10'
 curl http://localhost:8080/api/v1/cheat-sheets/linux
 ```
 
-Compose runs migrations and the repeatable seed before the API. Only the API is exposed on loopback. `docker compose down` stops it without deleting the database volume. The first build needs internet access to download the pinned Go dependencies and container images. The resolved dependency graph is committed in `go.sum`. The Docker build resolves the dependency graph in its build stage.
+Compose runs migrations (including the initial content seed) before the API. Only the API is exposed on loopback. `docker compose down` stops it without deleting the database volume. The first build needs internet access to download the pinned Go dependencies and container images. The resolved dependency graph is committed in `go.sum`. The Docker build resolves the dependency graph in its build stage.
 
-For Go development with independently running PostgreSQL and Redis: copy `.env.example` to `.env`, export its values in your shell, run `go mod tidy`, then `go run ./cmd/migrate`, `go run ./cmd/seed`, and `go run ./cmd/api`. Do not run `AutoMigrate`. PostgreSQL is required for readiness; Redis outages are degraded but public reads fall back to PostgreSQL.
+For Go development with independently running PostgreSQL and Redis: copy `.env.example` to `.env`, export its values in your shell, run `go mod tidy`, then `go run ./cmd/migrate` and `go run ./cmd/api`. Do not run `AutoMigrate`. PostgreSQL is required for readiness; Redis outages are degraded but public reads fall back to PostgreSQL.
 
 ## HTTP contract
 
@@ -33,7 +33,7 @@ This stores a message and notification job. SMTP is deliberately disabled in def
 
 ## Content and data
 
-`seed/content.json` is a deterministic fixture generated from the existing public website using `scripts/export-content.cjs` (requires the frontend's existing TypeScript install). Regenerate explicitly using `node scripts/export-content.cjs`; the script only reads frontend data. The seed uses stable IDs and never overwrites existing records. No article bodies or dates were invented. The site-relative media URLs refer to assets hosted by the public website. Cheat-sheet Markdown is stored as the source of truth in PostgreSQL; derived section and count DTOs are produced by a parser supporting the existing document structure. Raw content is not rendered as executable HTML by the backend.
+`seed/content.json` is the existing public website fixture, reconciled with `frontend/public/assets/nikoo-asadnejad-cv-preview.html` for the résumé and selected project data. The optional exporter `node scripts/export-content.cjs` reads the frontend TypeScript/Markdown sources instead of the CV; review differences before replacing this fixture. Do not regenerate an already released SQL migration. Migration `000008_seed_portfolio_content` contains a frozen snapshot of the CV preview and portfolio fixture. It seeds only empty aggregate tables, inserts owned records only for newly seeded roots, and links only existing matching seed IDs. Existing aggregate data is never overwritten or merged automatically. Downgrade preserves the content. The explicit `go run ./cmd/seed` command remains available for manual imports; it is not run at startup. The fixture uses stable IDs and never overwrites existing records. No article bodies or dates were invented. The site-relative media URLs refer to assets hosted by the public website. Cheat-sheet Markdown is stored as the source of truth in PostgreSQL; derived section and count DTOs are produced by a parser supporting the existing document structure. Raw content is not rendered as executable HTML by the backend.
 
 Domain roots: Profile, Project, Article, Skill, Resume, CheatSheet, Inquiry, Contact, Link, User and Role. Contact and Link are independent roots. Resume owns experiences, education, courses, languages and skill-group metadata; it references Project, Skill, Contact and Link IDs. Profile also references Link IDs. Email/phone live only in Contact; public Profile compatibility fields resolve the first Resume Contact. Cross-root references use IDs and database foreign keys. GORM models and transactions live under `internal/infrastructure/persistence/postgres`. The application is organized by feature in `internal/application/features/<feature>/`; each use case has its own file, typed handler, and narrow read port (DTOs are kept with the feature/use case). Shared cache behavior lives in `internal/application/caching`, shared command transaction behavior in `internal/application/command`, and typed pagination/public freshness in `internal/application/query`. The composition root injects use case functions into feature-specific HTTP route adapters. No HTTP handler calls Redis or a read repository; readiness is also an application use case. Read projections and aggregate repositories are split by feature in PostgreSQL infrastructure. Redis caches public DTOs only; the transactionally enqueued invalidation job changes the global generation after commit. Stale cache reads can exist briefly while invalidation is pending.
 
