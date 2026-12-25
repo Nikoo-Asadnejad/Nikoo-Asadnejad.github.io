@@ -4,14 +4,15 @@ import (
 	"context"
 	view "github.com/Nikoo-Asadnejad/portfolio/backend/internal/application/features/article/admin"
 	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/application/query"
-	s "github.com/Nikoo-Asadnejad/portfolio/backend/internal/domain/shared"
+	"strings"
 )
 
 func (r Reader) AdminArticles(ctx context.Context, f query.Filter) (query.Page[view.Item], error) {
 	out := query.Page[view.Item]{Items: []view.Item{}, Page: f.Page, Limit: f.Limit}
 	db := r.DB.WithContext(ctx).Model(&ArticleRow{})
 	if f.Search != "" {
-		return out, s.Invalid("unsupported search")
+		pattern := "%" + strings.NewReplacer("!", "!!", "%", "!%", "_", "!_").Replace(f.Search) + "%"
+		db = db.Where("title ILIKE ? ESCAPE '!' OR description ILIKE ? ESCAPE '!'", pattern, pattern)
 	}
 	if e := db.Count(&out.Total).Error; e != nil {
 		return out, translate(e)

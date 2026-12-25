@@ -5,14 +5,15 @@ import (
 	view "github.com/Nikoo-Asadnejad/portfolio/backend/internal/application/features/project/admin"
 	"github.com/Nikoo-Asadnejad/portfolio/backend/internal/application/query"
 	s "github.com/Nikoo-Asadnejad/portfolio/backend/internal/domain/shared"
-	"gorm.io/gorm"
+	"strings"
 )
 
 func (r Reader) AdminProjects(ctx context.Context, f query.Filter) (query.Page[view.Item], error) {
 	out := query.Page[view.Item]{Items: []view.Item{}, Page: f.Page, Limit: f.Limit}
 	db := r.DB.WithContext(ctx).Model(&ProjectRow{})
 	if f.Search != "" {
-		return out, s.Invalid("unsupported search")
+		pattern := "%" + strings.NewReplacer("!", "!!", "%", "!%", "_", "!_").Replace(f.Search) + "%"
+		db = db.Where("title ILIKE ? ESCAPE '!' OR description ILIKE ? ESCAPE '!'", pattern, pattern)
 	}
 	if e := db.Count(&out.Total).Error; e != nil {
 		return out, translate(e)
@@ -28,7 +29,7 @@ func (r Reader) AdminProjects(ctx context.Context, f query.Filter) (query.Page[v
 	members := map[s.ID][]Membership{}
 	if len(ownerIDs) > 0 {
 		var raw []Membership
-		if e := db.Session(&gorm.Session{NewDB: true}).WithContext(ctx).Table("project_skills").Where("owner_id IN ?", ownerIDs).Order("position,skill_id").Find(&raw).Error; e != nil {
+		if e := r.DB.WithContext(ctx).Table("project_skills").Where("owner_id IN ?", ownerIDs).Order("position,skill_id").Find(&raw).Error; e != nil {
 			return out, translate(e)
 		}
 		for _, v := range raw {

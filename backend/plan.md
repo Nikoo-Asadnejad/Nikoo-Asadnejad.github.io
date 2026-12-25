@@ -470,6 +470,8 @@ The Go API now exposes admin CRUD for all eleven aggregate roots, Resume-owned c
 
 The committed OpenAPI is the concrete contract. Selected conventions for client integration:
 
+- Article and Project admin lists accept `search` for case-insensitive literal matching against title and description before pagination. Project list reads return all attached and featured Skill IDs for each result.
+
 - Ordinary list/detail and child collection/detail reads return typed admin DTOs with private version ETags. Root PATCH accepts only fields declared in that feature's Fields DTO. Body IDs/versions/credentials cannot bypass dedicated commands.
 - `PUT /resume/{summary,projects,skills,cv}` uses `{ "value": ... }`; CV additionally accepts `previewUrl`. Skills uses an array of `{id,name,displayOrder,skillIds}`. GET uses the matching versioned value shape. Empty replacement arrays must be supplied explicitly; omission is not an implicit clear.
 - Child and group reorder PUT bodies are complete arrays of child UUIDs, using the Resume If-Match version. Content reorder bodies are arrays of `{id,expectedVersion,displayOrder,featuredOrder}`.
