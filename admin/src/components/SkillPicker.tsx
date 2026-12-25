@@ -1,10 +1,7 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { request } from "../lib/api";
-type Skill = {
-  id: string;
-  name: string;
-};
+import type { Skill } from "../lib/contracts";
 export default function SkillPicker({
   ids,
   onChange,
@@ -14,20 +11,18 @@ export default function SkillPicker({
   onChange: (ids: string[]) => void;
   disabled?: boolean;
 }) {
+  const listId = useId();
   const [query, setQuery] = useState("");
   const [matches, setMatches] = useState<Skill[]>([]);
   const [names, setNames] = useState<Record<string, string>>({});
   const [active, setActive] = useState(-1);
   const [open, setOpen] = useState(false);
   const [error, setError] = useState("");
-  const generation = useRef(0);
   useEffect(() => {
+    const missingIds = ids.filter((id) => !names[id]);
+    if (!missingIds.length) return;
     let alive = true;
-    Promise.all(
-      ids
-        .filter((id) => !names[id])
-        .map((id) => request<Skill>("/skills/" + id)),
-    )
+    Promise.all(missingIds.map((id) => request<Skill>("/skills/" + id)))
       .then((items) => {
         if (alive)
           setNames((old) => ({
@@ -41,7 +36,8 @@ export default function SkillPicker({
     };
   }, [ids, names]);
   useEffect(() => {
-    const current = ++generation.current;
+    let alive = true;
+    const controller = new AbortController();
     const timer = setTimeout(() => {
       if (!query.trim()) {
         setMatches([]);
@@ -49,9 +45,15 @@ export default function SkillPicker({
       }
       request<{
         items: Skill[];
-      }>("/skills?search=" + encodeURIComponent(query) + "&limit=8")
+      }>(
+        "/skills?q=" + encodeURIComponent(query) + "&limit=8",
+        "GET",
+        undefined,
+        undefined,
+        { signal: controller.signal },
+      )
         .then((page) => {
-          if (generation.current !== current) return;
+          if (!alive) return;
           setMatches(
             (page.items || []).filter((skill) => !ids.includes(skill.id)),
           );
@@ -59,12 +61,13 @@ export default function SkillPicker({
           setError("");
         })
         .catch((error) => {
-          if (generation.current === current) setError(error.message);
+          if (alive && error.name !== "AbortError") setError(error.message);
         });
     }, 200);
     return () => {
+      controller.abort();
       clearTimeout(timer);
-      generation.current++;
+      alive = false;
     };
   }, [query, ids]);
   function add(skill: Skill) {
@@ -96,11 +99,15 @@ export default function SkillPicker({
           disabled={disabled}
           role="combobox"
           aria-expanded={open && !!query}
-          aria-controls="skill-options"
+          aria-controls={listId}
           aria-autocomplete="list"
-          aria-activedescendant={active >= 0 ? "skill-" + active : undefined}
+          aria-activedescendant={
+            open && active >= 0 ? listId + "-" + active : undefined
+          }
           value={query}
           onChange={(event) => {
+            setMatches([]);
+            setActive(-1);
             setQuery(event.target.value);
             setOpen(true);
           }}
@@ -108,6 +115,7 @@ export default function SkillPicker({
           onKeyDown={(event) => {
             if (event.key === "Escape") setOpen(false);
             if (event.key === "ArrowDown") {
+              setOpen(true);
               event.preventDefault();
               setActive(Math.min(active + 1, matches.length - 1));
             }
@@ -117,19 +125,19 @@ export default function SkillPicker({
             }
             if (event.key === "Enter") {
               event.preventDefault();
-              if (matches[active]) add(matches[active]);
+              if (open && matches[active]) add(matches[active]);
             }
           }}
         />
       </label>
       {open && query && (
-        <div id="skill-options" role="listbox">
+        <div id={listId} role="listbox">
           {matches.map((skill, index) => (
             <button
               className="record"
               type="button"
               role="option"
-              id={"skill-" + index}
+              id={listId + "-" + index}
               aria-selected={index === active}
               key={skill.id}
               onMouseDown={(event) => event.preventDefault()}

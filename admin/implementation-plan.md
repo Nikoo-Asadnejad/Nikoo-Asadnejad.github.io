@@ -4,7 +4,7 @@
 
 Build a separate Next.js App Router, React and TypeScript application in `admin/`. Keep its build and packaging independent of the public homepage's static export. The panel calls the existing Go service from `backend/go.mod` over versioned REST JSON. Go 1.24 `net/http` owns authentication, authorization, validation and commands. PostgreSQL and GORM handle durable storage, and Redis serves the public read cache.
 
-The admin application is implemented in `src/` and uses the current Go admin routes. Local TypeScript, production build and HTTP route checks pass. Live authenticated saves require the Go service, database, Redis and an owner account. Public article export and discovery work below remains a separate public-frontend integration step. See [README.md](README.md) for running the panel.
+The admin application in `src/` consumes the current Go admin routes. Session, content edits, publication commands, Resume child edits, skill selections, portrait uploads and contact saves have been exercised against an isolated PostgreSQL-backed Go API. The public frontend exports first-party articles, their discovery metadata and sitemap entries from a fresh API snapshot during its normal build. Production asset hosting, build webhook setup and Search Console verification remain operational setup. See [README.md](README.md) for running the panel.
 
 References · [Backend Go module](../backend/go.mod) · [Backend plan, Phase 3](../backend/plan.md#8-phase-3-admin-apis-jwt-authentication-and-authorization) · [Portfolio plan](../spec/portfolio-website-plan.md#phase-3---authenticated-administration) · [Current OpenAPI](../backend/api/openapi.yaml)
 
@@ -37,11 +37,11 @@ All paths in this table are relative to `/api/v1/admin`. Start with versioned pe
 | Resume languages | `GET/POST /resume/languages`, `GET/PATCH/DELETE /resume/languages/{childId}` | Confirm a language removal and refresh the section using the new Resume version. |
 | Resume skill attachments | `GET /skills`, `GET /resume/references`, `PATCH /resume/skills` | Send `groupId` and the Skill IDs to add or remove. Detach changes a Resume selection. The same Skill remains available in the catalog and elsewhere on the site. |
 
-### APIs and contract fields missing from the backend plan
+### Search and article discovery contracts
 
-The [backend plan §8](../backend/plan.md#8-phase-3-admin-apis-jwt-authentication-and-authorization) lists the routes the panel needs. The Skills collection route still needs an explicit search contract, and the article routes need two additional fields.
+The [backend plan §8](../backend/plan.md#8-phase-3-admin-apis-jwt-authentication-and-authorization) and committed OpenAPI now define these contracts. TypeScript contracts are generated with `npm run generate:api`.
 
-| Missing contract | Existing endpoints to extend | Needed for |
+| Contract | Endpoints | Used for |
 | --- | --- | --- |
 | Skill name search | `GET /api/v1/admin/skills?q=py&limit=8` | Power autocomplete in Projects and Profile and search in the Skills catalog. Use the existing `skills.read` permission and paginated Skill DTO with ID and name. |
 | `contentLanguage` | Admin `POST /api/v1/admin/articles`, `GET/PATCH /api/v1/admin/articles/{id}`; public `GET /api/v1/articles/{slug}` | Persist the editor's language selection and expose it for article HTML and structured data. |
@@ -57,7 +57,7 @@ Use admin `GET /api/v1/admin/resume/references` to resolve the first selected Co
 
 ## Public article discovery
 
-The current public frontend has an article listing, and its sitemap includes the listing URL. Publishing a first-party article requires new public detail routes and sitemap entries. Deliver these with the article publishing workflow.
+The public article index, detail pages and sitemap use one snapshot produced by `frontend/scripts/snapshot-articles.mjs` at the start of the normal build. Set `CONTENT_API_ORIGIN` for API-backed content. With that variable empty, the current static Medium listing is preserved.
 
 1. **Define the publishable record.** Save a stable unique slug, title, excerpt, Markdown body and publication date for first-party pages. Allow optional SEO title, SEO description, topics and cover URL with descriptive alt text. Fall back to the title and excerpt for search metadata. Extend the Go contract with a validated content-language tag, defaulting existing content to English, and a public content-modification date when applicable. Derive the author name and stable profile URL from the portfolio identity. A Medium-only entry links directly to the external article. When syndicating a full copy, choose which URL should be canonical before creating the duplicate.
 2. **Generate crawlable public HTML.** Build `/articles/{slug}/` pages for published first-party articles from the Go public API during static export. Share the published slug inventory with the listing and sitemap. Render the complete article in the initial response with one page title, a byline and date, semantic headings, stable section anchors, descriptive links to sources and related pages, and text-based lists, tables and code. Use the article language in metadata and on the article container, and apply matching text direction when appropriate. Keep the slug stable after publication or configure a permanent redirect from the previous URL. Published detail pages return 200. Draft and archived article URLs have no public page and return a genuine 404. Use real links from the article index and relevant portfolio pages. [SEO for web developers](https://developers.google.com/search/docs/fundamentals/get-started-developers)
@@ -90,3 +90,13 @@ The current public frontend has an article listing, and its sitemap includes the
 - Edit the profile summary, preview and save a portrait, and verify contact edits reach the public Profile projection with the approved contact model.
 - Edit the resume summary. Add and edit experience, education, language and course/certificate entries. Remove a language and attach/detach a catalog skill. Verify unrelated Resume sections survive each save and a second editor gets the expected stale-version response.
 - Verify navigation, keyboard completion, error announcements and dialog focus on desktop and narrow layouts. Confirm published edits appear on the public site following a successful rebuild.
+
+## Verification completed
+
+- Admin lint, TypeScript and production compilation.
+- Real Go/PostgreSQL checks for login, refresh/logout, forced password change, Viewer permissions, content CRUD/publication, stale versions, Resume children, references and raw portrait upload.
+- Browser checks for sign-in, project edit/save, both autocomplete pickers, Profile skill save and preserving a year-only education date.
+- A PostgreSQL regression test covers project skill membership on paginated results and literal article/project search.
+- Public static export from the real API, including full article HTML, canonical metadata, structured data and sitemap membership.
+
+Redis and external webhook/asset hosting were unavailable in the isolated verification environment. Their production integration requires the configured services.

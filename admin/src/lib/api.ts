@@ -1,93 +1,124 @@
 let token = "";
-let csrf = "";
 let refreshPromise: Promise<void> | undefined;
+const cookieActions = new Set(["/auth/login", "/auth/refresh", "/auth/logout"]);
 export class ApiError extends Error {
   constructor(
     public status: number,
     message: string,
+    public requestId?: string,
   ) {
     super(message);
   }
 }
-async function proof() {
-  if (!csrf) {
-    const response = await fetch("/api/v1/admin/auth/csrf", {
-      cache: "no-store",
+async function authLock<T>(work: () => Promise<T>): Promise<T> {
+  if (navigator.locks)
+    return await navigator.locks.request("portfolio-auth", work);
+  return work();
+}
+async function cookieRequest(path: string, body?: unknown) {
+  return authLock(async () => {
+    // Bootstrap inside the cross-tab lock so the proof matches the current cookie.
+    const proof = await fetch("/api/v1/admin/auth/csrf", {
       credentials: "include",
+      cache: "no-store",
     });
-    if (!response.ok)
-      throw new ApiError(response.status, "Unable to initialize sign-in.");
-    csrf = (await response.json()).csrfToken;
+    if (!proof.ok)
+      throw new ApiError(proof.status, "Unable to initialize sign-in.");
+    const { csrfToken } = await proof.json();
+    return fetch("/api/v1/admin" + path, {
+      method: "POST",
+      credentials: "include",
+      cache: "no-store",
+      headers: {
+        "X-CSRF-Token": csrfToken,
+        ...(body === undefined ? {} : { "Content-Type": "application/json" }),
+      },
+      body: body === undefined ? undefined : JSON.stringify(body),
+    });
+  });
+}
+async function result<T>(response: Response): Promise<T> {
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({}));
+    const messages: Record<number, string> = {
+      409: "This record changed. Your input has been kept. Reload the latest version before saving again.",
+      428: "The record version is missing. Reload the latest version before saving.",
+      429: "Too many requests. Please wait before trying again.",
+      503: "The service is temporarily unavailable. Your input has been kept.",
+    };
+    throw new ApiError(
+      response.status,
+      messages[response.status] ||
+        error.message ||
+        `Request failed (${response.status}).`,
+      error.requestId,
+    );
   }
+  return response.status === 204 ? (undefined as T) : response.json();
 }
 export async function refresh() {
   if (!refreshPromise)
     refreshPromise = (async () => {
-      const rotate = async () => {
-        await proof();
-        const response = await fetch("/api/v1/admin/auth/refresh", {
-          method: "POST",
-          credentials: "include",
-          headers: { "X-CSRF-Token": csrf },
-          cache: "no-store",
-        });
-        if (!response.ok) {
-          token = "";
-          throw new ApiError(response.status, "Please sign in again.");
-        }
-        token = (await response.json()).accessToken;
-      };
-      if (navigator.locks)
-        await navigator.locks.request("portfolio-refresh", rotate);
-      else await rotate();
+      try {
+        token = (
+          await result<{ accessToken: string }>(
+            await cookieRequest("/auth/refresh"),
+          )
+        ).accessToken;
+      } catch (error) {
+        token = "";
+        throw error;
+      }
     })().finally(() => {
       refreshPromise = undefined;
     });
   return refreshPromise;
+}
+export async function restoreSession() {
+  if (!token) await refresh();
 }
 export async function request<T>(
   path: string,
   method = "GET",
   body?: unknown,
   version?: number,
-  retry = true,
+  options: { signal?: AbortSignal } = {},
 ): Promise<T> {
-  const auth = path.startsWith("/auth/");
-  if (auth && method === "POST") await proof();
-  const headers: Record<string, string> = {};
-  if (token) headers.Authorization = `Bearer ${token}`;
-  if (version) headers["If-Match"] = `"${version}"`;
-  if (auth && method === "POST") headers["X-CSRF-Token"] = csrf;
-  if (body !== undefined)
-    headers["Content-Type"] =
-      body instanceof File ? body.type : "application/json";
-  const response = await fetch("/api/v1/admin" + path, {
-    method,
-    headers,
-    credentials: "include",
-    cache: "no-store",
-    body:
-      body === undefined
-        ? undefined
-        : body instanceof File
-          ? body
-          : JSON.stringify(body),
-  });
-  if (response.status === 401 && !auth && retry) {
-    await refresh();
-    return request(path, method, body, version, false);
-  }
-  if (!response.ok) {
-    const error = await response.json().catch(() => ({}));
-    throw new ApiError(
-      response.status,
-      response.status === 409
-        ? "This record changed. Reload the latest version before saving again. Your input has been kept."
-        : error.message || `Request failed (${response.status}).`,
+  if (cookieActions.has(path)) {
+    const value = await result<T & { accessToken?: string }>(
+      await cookieRequest(path, body),
     );
+    if (path === "/auth/login") token = value.accessToken || "";
+    if (path === "/auth/logout") token = "";
+    return value;
   }
-  const result = response.status === 204 ? undefined : await response.json();
-  if (path === "/auth/login") token = result.accessToken;
-  if (path === "/auth/logout" || path === "/auth/password") token = "";
-  return result as T;
+  async function send() {
+    const headers: Record<string, string> = {};
+    if (token) headers.Authorization = `Bearer ${token}`;
+    if (version !== undefined) headers["If-Match"] = `"${version}"`;
+    if (body !== undefined)
+      headers["Content-Type"] =
+        body instanceof File ? body.type : "application/json";
+    return fetch("/api/v1/admin" + path, {
+      method,
+      headers,
+      credentials: "include",
+      cache: "no-store",
+      signal: options.signal,
+      body:
+        body === undefined
+          ? undefined
+          : body instanceof File
+            ? body
+            : JSON.stringify(body),
+    });
+  }
+  let response = await send();
+  if (response.status === 401) {
+    await refresh();
+    response = await send();
+  }
+  const value = await result<T>(response);
+  if (path === "/auth/password" || path === "/auth/logout-all") token = "";
+  return value;
 }

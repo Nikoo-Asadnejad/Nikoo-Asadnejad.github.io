@@ -1,7 +1,7 @@
 "use client";
-import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
+import { FormEvent, useCallback, useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { ApiError, refresh, request } from "../lib/api";
+import { ApiError, restoreSession, request } from "../lib/api";
 import {
   defaults,
   fields,
@@ -12,27 +12,16 @@ import {
 } from "../lib/fields";
 import SkillPicker from "./SkillPicker";
 import Editor from "./Editor";
+import type { Me, References } from "../lib/contracts";
+import PortraitUpload from "./PortraitUpload";
+import { publicSite } from "../lib/publicSite";
+import PublishingStatus from "./PublishingStatus";
+import ContactForm from "./ContactForm";
 import SkillName from "./SkillName";
-type Me = {
-  user: {
-    displayName: string;
-    mustChangePassword: boolean;
-  };
-  permissions: string[];
-};
 type Result = {
   items: RecordData[];
   total: number;
   resumeVersion?: number;
-};
-type References = {
-  resumeVersion: number;
-  contactIds: string[];
-  skillGroups: {
-    id: string;
-    name: string;
-    skillIds: string[];
-  }[];
 };
 const labels: Record<string, string> = {
   articles: "Articles",
@@ -69,9 +58,9 @@ function Workspace() {
   const singleton = resource === "profile" || kind === "resume";
   const endpoint = child ? "/resume/" + section : "/" + resource;
   const [me, setMe] = useState<Me>(),
-    [ready, setReady] = useState(false),
+    [ready, setReady] = useState(resource === "login"),
     [busy, setBusy] = useState(false),
-    [loading, setLoading] = useState(false);
+    [loading, setLoading] = useState(true);
   const [error, setError] = useState(""),
     [message, setMessage] = useState(""),
     [items, setItems] = useState<RecordData[]>([]),
@@ -82,14 +71,17 @@ function Workspace() {
     [page, setPage] = useState(1),
     [total, setTotal] = useState(0),
     [dirty, setDirty] = useState(false);
-  const [contact, setContact] = useState<RecordData>({
-    email: "",
-    phone: "",
-    linkIds: [],
-  });
+  const [contactDirty, setContactDirty] = useState(false);
+  const [portraitPending, setPortraitPending] = useState(false);
+  const hasUnsavedChanges = dirty || contactDirty || portraitPending;
+  const [statusFilter, setStatusFilter] = useState("");
+  const visibleItems = items.filter(
+    (item) => !statusFilter || item.status === statusFilter,
+  );
   const can = (permission: string) => !!me?.permissions.includes(permission);
   const writable = can(resource + (draft.id || child ? ".update" : ".create"));
   async function run(work: () => Promise<void>) {
+    if (busy) return;
     setBusy(true);
     setError("");
     setMessage("");
@@ -104,25 +96,25 @@ function Workspace() {
     }
   }
   function navigate(url: string) {
-    if (!dirty || confirm("Discard unsaved changes?")) {
+    if (!hasUnsavedChanges || confirm("Discard unsaved changes?")) {
       setDirty(false);
       router.push(url);
     }
   }
   useEffect(() => {
     const unload = (e: BeforeUnloadEvent) => {
-      if (dirty) e.preventDefault();
+      if (hasUnsavedChanges) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
     };
     window.addEventListener("beforeunload", unload);
     return () => window.removeEventListener("beforeunload", unload);
-  }, [dirty]);
+  }, [hasUnsavedChanges]);
   useEffect(() => {
-    if (resource === "login") {
-      setReady(true);
-      return;
-    }
+    if (resource === "login") return;
     let alive = true;
-    refresh()
+    restoreSession()
       .then(() => request<Me>("/auth/me"))
       .then((result) => {
         if (alive) {
@@ -130,98 +122,126 @@ function Workspace() {
           setReady(true);
         }
       })
-      .catch(() => {
-        if (alive) router.replace("/admin/login");
+      .catch((error) => {
+        if (!alive) return;
+        if (error instanceof ApiError && error.status === 401)
+          router.replace("/admin/login");
+        else {
+          setError(error.message);
+          setReady(true);
+        }
       });
     return () => {
       alive = false;
     };
   }, [resource, router]);
-  const loadGeneration = useRef(0);
-  useEffect(
-    () => () => {
-      loadGeneration.current++;
+  const fetchView = useCallback(async () => {
+    if (resource === "resume" && section === "skills") {
+      const references = await request<References>("/resume/references");
+      return {
+        references,
+        draft: undefined,
+        version: references.resumeVersion,
+        items: undefined,
+        total: undefined,
+      };
+    }
+    if (singleton) {
+      try {
+        const draft = await request<RecordData>(endpoint);
+        return {
+          draft,
+          version: draft.version,
+          references: undefined,
+          items: undefined,
+          total: undefined,
+        };
+      } catch (error) {
+        if (!(error instanceof ApiError) || error.status !== 404) throw error;
+        return {
+          draft: defaults(kind),
+          version: undefined,
+          references: undefined,
+          items: undefined,
+          total: undefined,
+        };
+      }
+    }
+    const list = await request<Result>(
+      endpoint +
+        "?page=" +
+        page +
+        "&limit=20&search=" +
+        encodeURIComponent(search),
+    );
+    const draft =
+      recordId && recordId !== "new"
+        ? await request<RecordData>(endpoint + "/" + recordId)
+        : defaults(kind);
+    return {
+      draft,
+      version: child ? list.resumeVersion : draft.version,
+      references: undefined,
+      items: list.items || [],
+      total: list.total || 0,
+    };
+  }, [
+    resource,
+    section,
+    singleton,
+    endpoint,
+    kind,
+    page,
+    search,
+    recordId,
+    child,
+  ]);
+  const applyView = useCallback(
+    (view: Awaited<ReturnType<typeof fetchView>>) => {
+      if (view.references) setRefs(view.references);
+      if (view.draft) setDraft(view.draft);
+      if (view.items) setItems(view.items);
+      if (view.total !== undefined) setTotal(view.total);
+      setVersion(view.version);
+      setDirty(false);
+      setError("");
+      setLoading(false);
     },
     [],
   );
   const load = useCallback(async () => {
-    const generation = ++loadGeneration.current;
-    setLoading(true);
-    setError("");
     try {
-      if (resource === "resume" && section === "skills") {
-        const result = await request<References>("/resume/references");
-        if (generation !== loadGeneration.current) return;
-        setRefs(result);
-        setVersion(result.resumeVersion);
-      } else if (singleton) {
-        try {
-          const result = await request<RecordData>(endpoint);
-          if (generation !== loadGeneration.current) return;
-          setDraft(result);
-          setVersion(result.version);
-        } catch (e) {
-          if (e instanceof ApiError && e.status === 404) {
-            setDraft(defaults(kind));
-            setVersion(undefined);
-          } else throw e;
-        }
-      } else {
-        const result = await request<Result>(
-          endpoint +
-            "?page=" +
-            page +
-            "&limit=20&search=" +
-            encodeURIComponent(search),
-        );
-        if (generation !== loadGeneration.current) return;
-        setItems(result.items || []);
-        setTotal(result.total || 0);
-        setVersion(result.resumeVersion);
-        if (recordId && recordId !== "new") {
-          const detail = await request<RecordData>(endpoint + "/" + recordId);
-          if (generation !== loadGeneration.current) return;
-          setDraft(detail);
-          setVersion(detail.version);
-        } else setDraft(defaults(kind));
-      }
-      setDirty(false);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Unable to load records.");
-    } finally {
+      applyView(await fetchView());
+    } catch (error) {
+      setError(
+        error instanceof Error ? error.message : "Unable to load records.",
+      );
       setLoading(false);
     }
-  }, [resource, section, singleton, endpoint, kind, page, search, recordId]);
-  useEffect(() => {
-    if (!ready || !me || me.user.mustChangePassword) return;
-    void load();
-  }, [ready, me, load]);
+  }, [fetchView, applyView]);
   useEffect(() => {
     if (
-      resource !== "profile" ||
+      !ready ||
       !me ||
-      !me.permissions.includes("contacts.read") ||
-      !me.permissions.includes("resume.read")
+      me.user.mustChangePassword ||
+      !me.permissions.includes(resource + ".read")
     )
       return;
     let alive = true;
-    request<References>("/resume/references")
-      .then(async (result) => {
-        const value = result.contactIds[0]
-          ? await request<RecordData>("/contacts/" + result.contactIds[0])
-          : { email: "", phone: "", linkIds: [] };
-        if (alive) {
-          setRefs(result);
-          setContact(value);
-        }
+    fetchView()
+      .then((view) => {
+        if (alive) applyView(view);
       })
-      .catch((e) => {
-        if (alive) setError(e.message);
+      .catch((error) => {
+        if (alive) {
+          setError(error.message);
+          setLoading(false);
+        }
       });
     return () => {
       alive = false;
     };
-  }, [resource, me]);
+  }, [ready, me, resource, fetchView, applyView]);
   function edit(key: string, value: Value) {
     setDraft((old) => write(old, key, value));
     setDirty(true);
@@ -242,8 +262,25 @@ function Workspace() {
   }
   async function save(e: FormEvent) {
     e.preventDefault();
+    const startDate = String(draft.startDate || "");
+    const endDate = String(draft.endDate || "");
+    const datePrecision = Math.min(startDate.length, endDate.length);
+    if (
+      startDate &&
+      endDate &&
+      endDate.slice(0, datePrecision) < startDate.slice(0, datePrecision)
+    ) {
+      setError("End date must be on or after the start date.");
+      return;
+    }
     await run(async () => {
       let payload: RecordData = {};
+      if (
+        draft.image &&
+        typeof draft.image === "object" &&
+        !Array.isArray(draft.image)
+      )
+        payload.image = { ...draft.image };
       for (const field of fields[kind] || [])
         payload = write(
           payload,
@@ -288,7 +325,9 @@ function Workspace() {
       setDraft(result.item || result);
       setVersion(result.resumeVersion || result.version);
       setDirty(false);
-      setMessage("Saved. Public changes appear after the website rebuild.");
+      if (!singleton && !child && !draft.id)
+        router.replace("/admin/" + resource + "/" + result.id);
+      setMessage("Saved in Go.");
       if (!singleton) {
         const list = await request<Result>(
           endpoint +
@@ -352,19 +391,45 @@ function Workspace() {
             </select>
           ) : ["textarea", "array", "paragraphs"].includes(field.type || "") ? (
             <textarea
-              required={field.required}
+              required={
+                field.required ||
+                (field.key === "image.altText" &&
+                  Boolean(read(draft, "image.url")))
+              }
               value={text}
               onChange={(e) => change(e.target.value)}
             />
           ) : (
             <input
-              required={field.required}
+              required={
+                field.required ||
+                (field.key === "image.altText" &&
+                  Boolean(read(draft, "image.url")))
+              }
+              disabled={field.key === "slug" && draft.status === "Published"}
               type={
                 field.type?.includes("Number")
                   ? "number"
-                  : field.type === "nullableDate"
-                    ? "date"
+                  : field.type === "nullableDate" || field.type === "date"
+                    ? "text"
                     : field.type
+              }
+              pattern={
+                field.type?.toLowerCase().includes("date")
+                  ? "[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?"
+                  : undefined
+              }
+              placeholder={
+                field.type?.toLowerCase().includes("date")
+                  ? "YYYY, YYYY-MM or YYYY-MM-DD"
+                  : undefined
+              }
+              min={
+                field.type?.toLowerCase().includes("number")
+                  ? field.key === "durationHours"
+                    ? 1
+                    : 0
+                  : undefined
               }
               value={text}
               onChange={(e) => change(e.target.value)}
@@ -414,7 +479,17 @@ function Workspace() {
         </form>
       </main>
     );
-  if (!me) return <main className="content">Loading permissions…</main>;
+  if (!me)
+    return (
+      <main className="content">
+        <p role="alert">{error || "Loading permissions…"}</p>
+        {error && (
+          <button className="button primary" onClick={() => location.reload()}>
+            Retry connection
+          </button>
+        )}
+      </main>
+    );
   return (
     <div className="layout">
       <aside className="sidebar">
@@ -447,6 +522,11 @@ function Workspace() {
             disabled={busy}
             onClick={() =>
               void run(async () => {
+                if (
+                  hasUnsavedChanges &&
+                  !confirm("Discard unsaved changes and sign out?")
+                )
+                  return;
                 await request("/auth/logout", "POST");
                 setMe(undefined);
                 router.replace("/admin/login");
@@ -551,7 +631,11 @@ function Workspace() {
                   ))}
                 </nav>
               )}
-              {loading ? (
+              {!can(resource + ".read") ? (
+                <p role="alert">
+                  You do not have permission to view this section.
+                </p>
+              ) : loading ? (
                 <p role="status">Loading records…</p>
               ) : resource === "resume" && section === "skills" ? (
                 <div className="stack">
@@ -657,22 +741,47 @@ function Workspace() {
                           disabled={busy}
                           onClick={() => {
                             if (!dirty || confirm("Discard changes?")) {
-                              setDraft(defaults(kind));
-                              setDirty(false);
+                              if (child) {
+                                setDraft(defaults(kind));
+                                setDirty(false);
+                              } else navigate("/admin/" + resource + "/new");
                             }
                           }}
                         >
                           + New
                         </button>
                       </div>
+                      {["articles", "projects"].includes(resource) && (
+                        <label className="filter">
+                          Status on this page
+                          <select
+                            value={statusFilter}
+                            onChange={(event) =>
+                              setStatusFilter(event.target.value)
+                            }
+                          >
+                            <option value="">All statuses</option>
+                            {["Draft", "Published", "Archived"].map(
+                              (status) => (
+                                <option key={status}>{status}</option>
+                              ),
+                            )}
+                          </select>
+                        </label>
+                      )}
                       <div className="list">
-                        {items.map((item) => (
+                        {visibleItems.map((item) => (
                           <button
                             type="button"
                             className="record"
                             key={String(item.id)}
                             aria-pressed={draft.id === item.id}
-                            onClick={() => void select(item)}
+                            disabled={busy}
+                            onClick={() => {
+                              if (child) void select(item);
+                              else
+                                navigate("/admin/" + resource + "/" + item.id);
+                            }}
                           >
                             <strong>{name(item)}</strong>
                             <small>
@@ -680,7 +789,9 @@ function Workspace() {
                             </small>
                           </button>
                         ))}
-                        {!items.length && <p>No records found.</p>}
+                        {!visibleItems.length && (
+                          <p>No matching records on this page.</p>
+                        )}
                       </div>
                       {!child && (
                         <div className="panel-foot row">
@@ -765,16 +876,6 @@ function Workspace() {
                       )}
                       {resource === "profile" && (
                         <>
-                          {read(draft, "image.url") && (
-                            <img
-                              className="portrait"
-                              src={String(read(draft, "image.url"))}
-                              alt={String(
-                                read(draft, "image.altText") ||
-                                  "Profile preview",
-                              )}
-                            />
-                          )}
                           <div className="wide">
                             <h3>Homepage skills</h3>
                             <SkillPicker
@@ -782,84 +883,95 @@ function Workspace() {
                               onChange={(ids) => edit("highlightSkillIds", ids)}
                             />
                           </div>
-                          <label className="wide">
-                            Upload portrait (PNG or JPEG, up to 5 MiB)
-                            <input
-                              type="file"
-                              accept="image/png,image/jpeg"
-                              disabled={!can("assets.create")}
-                              onChange={(e) => {
-                                const file = e.target.files?.[0];
-                                if (file)
-                                  void run(async () => {
-                                    if (file.size > 5 * 1024 * 1024)
-                                      throw new Error("Image exceeds 5 MiB.");
-                                    const result = await request<{
-                                      url: string;
-                                    }>("/assets", "POST", file);
-                                    edit("image.url", result.url);
-                                    setMessage(
-                                      "Uploaded. Save profile to attach the image.",
-                                    );
-                                  });
-                              }}
-                            />
-                          </label>
+                          <PortraitUpload
+                            url={String(read(draft, "image.url") || "")}
+                            alt={String(read(draft, "image.altText") || "")}
+                            disabled={!can("assets.create")}
+                            onPending={setPortraitPending}
+                            onUploaded={(url) => edit("image.url", url)}
+                          />
                         </>
                       )}
-                      {resource === "articles" && (
-                        <div className="wide search-preview">
-                          <strong>
-                            {String(
-                              read(draft, "metadata.seoTitle") ||
-                                draft.title ||
-                                "Article title",
-                            )}
-                          </strong>
-                          <p>/articles/{String(draft.slug || "{slug}")}/</p>
-                          <p>
-                            {String(
-                              read(draft, "metadata.seoDescription") ||
-                                draft.description ||
-                                "",
-                            )}
+                      {resource === "articles" &&
+                        (String(draft.mediumUrl || "") &&
+                        !String(draft.body || "").trim() ? (
+                          <p className="wide hint">
+                            External article. The portfolio listing links to
+                            Medium.
                           </p>
-                        </div>
-                      )}
+                        ) : (
+                          <div className="wide search-preview">
+                            <strong>
+                              {String(
+                                read(draft, "metadata.seoTitle") ||
+                                  draft.title ||
+                                  "Article title",
+                              )}
+                            </strong>
+                            <p>
+                              {publicSite}/articles/
+                              {String(draft.slug || "{slug}")}/
+                            </p>
+                            <p>
+                              {String(
+                                read(draft, "metadata.seoDescription") ||
+                                  draft.description ||
+                                  "",
+                              )}
+                            </p>
+                          </div>
+                        ))}
                     </fieldset>
                     <div className="panel-foot actions">
                       <button
                         className="button primary"
-                        disabled={busy || !writable}
+                        disabled={busy || !writable || portraitPending}
                       >
                         Save {draft.status === "Draft" ? "draft" : "changes"}
                       </button>
                       {["articles", "projects"].includes(resource) &&
                         draft.id &&
-                        ["publish", "unpublish", "archive"].map((action) => (
-                          <button
-                            type="button"
-                            className="button secondary"
-                            key={action}
-                            disabled={
-                              busy || dirty || !can(resource + ".publish")
-                            }
-                            onClick={() =>
-                              void run(async () => {
-                                const result = await request<RecordData>(
-                                  endpoint + "/" + draft.id + "/" + action,
-                                  "POST",
-                                  undefined,
-                                  draft.version,
-                                );
-                                setDraft(result);
-                                setMessage("Content " + action + " succeeded.");
-                              })
-                            }
-                          >
-                            {action}
-                          </button>
-                        ))}
+                        ["publish", "unpublish", "archive"]
+                          .filter((action) =>
+                            action === "unpublish"
+                              ? draft.status === "Published"
+                              : action === "publish"
+                                ? draft.status !== "Published"
+                                : draft.status !== "Archived",
+                          )
+                          .map((action) => (
+                            <button
+                              type="button"
+                              className="button secondary"
+                              key={action}
+                              disabled={
+                                busy || dirty || !can(resource + ".publish")
+                              }
+                              onClick={() =>
+                                void run(async () => {
+                                  const result = await request<RecordData>(
+                                    endpoint + "/" + draft.id + "/" + action,
+                                    "POST",
+                                    undefined,
+                                    draft.version,
+                                  );
+                                  setDraft(result);
+                                  setItems((old) =>
+                                    old.map((item) =>
+                                      item.id === result.id ? result : item,
+                                    ),
+                                  );
+                                  setMessage(
+                                    "Content " +
+                                      action +
+                                      " succeeded. Public visibility follows the website rebuild.",
+                                  );
+                                })
+                              }
+                            >
+                              {action}
+                            </button>
+                          ))}
                       {child && draft.id && (
                         <button
                           className="button secondary danger"
@@ -886,74 +998,12 @@ function Workspace() {
                   </form>
                 </div>
               )}
-              {resource === "profile" && refs && can("contacts.read") && (
-                <form
-                  className="panel panel-body stack"
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    void run(async () => {
-                      const saved = await request<RecordData>(
-                        contact.id ? "/contacts/" + contact.id : "/contacts",
-                        contact.id ? "PATCH" : "POST",
-                        {
-                          email: contact.email,
-                          phone: contact.phone,
-                          linkIds: contact.linkIds || [],
-                        },
-                        contact.version,
-                      );
-                      setContact(saved);
-                      if (!refs.contactIds.length) {
-                        const result = await request<{
-                          version: number;
-                        }>(
-                          "/resume/contacts",
-                          "PATCH",
-                          { add: [saved.id], remove: [] },
-                          refs.resumeVersion,
-                        );
-                        setRefs({
-                          ...refs,
-                          resumeVersion: result.version,
-                          contactIds: [String(saved.id)],
-                        });
-                      }
-                      setMessage("Public contact saved.");
-                    });
-                  }}
-                >
-                  <h2>Public contact</h2>
-                  <label>
-                    Email
-                    <input
-                      type="email"
-                      value={String(contact.email || "")}
-                      onChange={(e) =>
-                        setContact({ ...contact, email: e.target.value })
-                      }
-                    />
-                  </label>
-                  <label>
-                    Phone
-                    <input
-                      type="tel"
-                      value={String(contact.phone || "")}
-                      onChange={(e) =>
-                        setContact({ ...contact, phone: e.target.value })
-                      }
-                    />
-                  </label>
-                  <button
-                    className="button primary"
-                    disabled={
-                      busy ||
-                      !can("contacts." + (contact.id ? "update" : "create")) ||
-                      (!refs.contactIds.length && !can("resume.update"))
-                    }
-                  >
-                    Save contact
-                  </button>
-                </form>
+              {can("profile.read") && <PublishingStatus revision={message} />}
+              {resource === "profile" && (
+                <ContactForm
+                  permissions={me.permissions}
+                  onDirty={setContactDirty}
+                />
               )}
             </>
           )}

@@ -16,4 +16,12 @@ Articles, projects and skills support listing, search, pagination, creation and 
 
 Resume sections manage summary, experience, education, languages, courses and skill group attachments. Existing root writes send their version in `If-Match`, and Resume child writes use the owning Resume version. A conflict keeps form input available and offers a reload. Permission checks shape available actions, and Go authorizes each operation.
 
-The public website's article export, sitemap and rebuild pipeline are described in the implementation plan. They require separate verification with the public frontend and deployment. An admin save confirms persistence to Go.
+The public article export and sitemap integration are implemented in the public frontend. Set its `CONTENT_API_ORIGIN` during the normal build. Other public sections continue to use their existing static content sources. An admin save confirms persistence to Go. The deployment pipeline and asset host require operational configuration.
+
+## API contract and checks
+
+Run `npm run generate:api` after reviewing changes to `../backend/api/openapi.yaml`. Generated types are used for session, skill, Resume references, upload receipts and publishing jobs. Run `npm run lint`, `npm run typecheck` and `npm run build` before packaging.
+
+Set `NEXT_PUBLIC_SITE_URL` to the public portfolio origin so site-relative image references and article URL previews resolve correctly. The API's `ASSET_PUBLIC_BASE_URL` must be served by your asset host. The portrait chooser provides a local preview and an explicit upload/retry action before the Profile is saved.
+
+Publication status reads the Go publishing job API. `Triggered` confirms that the build webhook accepted a request. Verify completed deployment with the build provider.
