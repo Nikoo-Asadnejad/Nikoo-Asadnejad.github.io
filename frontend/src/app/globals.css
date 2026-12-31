@@ -437,7 +437,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     pointer-events: none;
   }
   [data-scroll-animated] .credential-timeline::after { bottom: .4rem; }
-  [data-scroll-animated] :is(.timeline-item, .credential-item) {
+  [data-scroll-animated] :is(.timeline-item, .credential-item, li) {
     transition: opacity .65s ease, transform .65s cubic-bezier(.2, .65, .3, 1);
   }
   [data-scroll-animated] [data-revealed="false"] { opacity: 0; transform: translateY(24px); }

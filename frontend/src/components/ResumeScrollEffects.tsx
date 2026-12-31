@@ -11,7 +11,7 @@ export function ResumeScrollEffects({ children }: { children: ReactNode }) {
 
     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
     const timelines = Array.from(section.querySelectorAll<HTMLElement>(".timeline, .credential-timeline"));
-    const entries = Array.from(section.querySelectorAll<HTMLElement>(".timeline-item, .credential-item"));
+    const entries = Array.from(section.querySelectorAll<HTMLElement>(".timeline-item, .credential-item, li"));
     let frame = 0;
 
     const revealObserver = new IntersectionObserver((observations) => {
