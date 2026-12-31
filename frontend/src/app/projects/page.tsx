@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { ProjectCard } from "@/components/ProjectCard";
 import { projects } from "@/content/portfolio";
 import { pageMetadata } from "@/lib/seo";
@@ -13,15 +14,15 @@ export default function ProjectsPage() {
   return (
     <>
       <section className="page-hero section">
-        <div className="container narrow">
+        <ScrollReveal className="container narrow" effect="rise">
           <p className="eyebrow">Portfolio</p>
           <h1>Selected engineering projects</h1>
           <p>Distributed systems, developer tooling, operational automation, and practical AI experiments built around real engineering needs.</p>
-        </div>
+        </ScrollReveal>
       </section>
       <section className="section page-content">
         <div className="container project-grid project-grid-full">
-          {projects.map((project) => <ProjectCard project={project} headingLevel="h2" key={project.slug} />)}
+          {projects.map((project, index) => <ProjectCard project={project} revealDelay={(index % 3) * 100} headingLevel="h2" key={project.slug} />)}
         </div>
       </section>
     </>

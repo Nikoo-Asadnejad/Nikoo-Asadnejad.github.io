@@ -17,6 +17,7 @@ import {
 } from "react-icons/si";
 import { VscCode, VscDatabase } from "react-icons/vsc";
 import { technologyHighlights } from "@/content/portfolio";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import styles from "./TechnologyRibbons.module.css";
 
 type TechnologyIcon = (typeof technologyHighlights)[number]["icon"];
@@ -51,7 +52,7 @@ export function TechnologyRibbons() {
   return (
     <div className={styles.lanes}>
       {lanes.map((lane, index) => (
-        <div className={styles.lane} key={index}>
+        <ScrollReveal className={styles.lane} effect="rise" delay={index * 100} key={index}>
           <div className={styles.track}>
             {[0, 1].map((copyIndex) => (
               <ul
@@ -72,7 +73,7 @@ export function TechnologyRibbons() {
               </ul>
             ))}
           </div>
-        </div>
+        </ScrollReveal>
       ))}
     </div>
   );

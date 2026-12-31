@@ -32,7 +32,7 @@ export function ArticleSearch({ articles }: { articles: Article[] }) {
       </div>
       {filteredArticles.length > 0 ? (
         <div className="article-grid">
-          {filteredArticles.map((article) => <ArticleCard article={article} key={article.url} />)}
+          {filteredArticles.map((article, index) => <ArticleCard article={article} revealDelay={(index % 3) * 100} key={article.url} />)}
         </div>
       ) : (
         <div className="article-empty-state">

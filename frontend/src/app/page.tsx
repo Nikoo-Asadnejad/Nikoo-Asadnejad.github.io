@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { FiArrowRight, FiDownload, FiGithub, FiLinkedin, FiMail } from "react-icons/fi";
@@ -17,26 +16,26 @@ export default function HomePage() {
       <section className="hero section">
         <div className="container hero-grid">
           <div className="hero-copy">
-            <p className="availability"><span aria-hidden="true" /> Open to meaningful engineering opportunities</p>
+            <ScrollReveal as="p" className="availability" effect="rise"><span aria-hidden="true" /> Open to meaningful engineering opportunities</ScrollReveal>
             <ScrollReveal className="hero-intro">
               <p className="eyebrow"><span aria-label="Hello, I'm">{"HELLO, I'M".split("").map((letter, index) => <span className="hero-greeting-letter" aria-hidden="true" style={{ "--letter-index": index } as React.CSSProperties} key={index}>{letter === " " ? "\u00a0" : letter}</span>)}</span></p>
               <h1 aria-label="Nikoo Asadnejad"><span className="hero-name-line">{"Nikoo".split("").map((letter, index) => <span className="hero-name-letter" aria-hidden="true" style={{ "--letter-index": index } as React.CSSProperties} key={`first-${index}`}>{letter}</span>)}</span><br /><span className="hero-name-line hero-name-outline">{"Asadnejad".split("").map((letter, index) => <span className="hero-name-letter" aria-hidden="true" style={{ "--letter-index": index + 4 } as React.CSSProperties} key={`last-${index}`}>{letter}</span>)}</span></h1>
             </ScrollReveal>
-            <h2>Senior Software Engineer &amp; Backend Developer</h2>
-            <p className="hero-summary">{profile.shortSummary}</p>
-            <div className="button-row">
+            <ScrollReveal as="h2" className="hero-role" effect="rise">Senior Software Engineer &amp; Backend Developer</ScrollReveal>
+            <ScrollReveal as="p" className="hero-summary" effect="rise" delay={100}>{profile.shortSummary}</ScrollReveal>
+            <ScrollReveal className="button-row" effect="rise" delay={200}>
               <Link className="button" href="/projects/">Explore my work <FiArrowRight aria-hidden="true" /></Link>
               <Link className="button button-secondary" href="/contact/">Contact me</Link>
               <a className="text-link" href={profile.cv} download><FiDownload aria-hidden="true" /> Download CV</a>
-            </div>
-            <div className="social-links" aria-label="Social links">
+            </ScrollReveal>
+            <ScrollReveal className="social-links" label="Social links" effect="rise" delay={300}>
               <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub"><FiGithub /></a>
               <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><FiLinkedin /></a>
               <a href={profile.medium} target="_blank" rel="noreferrer" aria-label="Medium"><SiMedium /></a>
               <a href={`mailto:${profile.email}`} aria-label="Email"><FiMail /></a>
-            </div>
+            </ScrollReveal>
           </div>
-          <ScrollReveal className="hero-visual" label="Portrait of Nikoo Asadnejad">
+          <ScrollReveal className="hero-visual" label="Portrait of Nikoo Asadnejad" effect="rise" delay={150}>
             <div className="portrait-orbit" aria-hidden="true" />
             <div className="portrait">
               <div className="portrait-frame">
@@ -59,43 +58,43 @@ export default function HomePage() {
 
       <section className="section section-surface technology-section" aria-labelledby="skills-title">
         <div className="container">
-          <div className="section-heading split-heading">
+          <ScrollReveal className="section-heading split-heading" effect="rise">
             <div><p className="eyebrow">Technical toolkit</p><h2 id="skills-title">Technologies I work with</h2></div>
             <p>Backend engineering and distributed systems are my core work. I also explore AI agents, LangGraph, LangChain, and RAG.</p>
-          </div>
+          </ScrollReveal>
           <TechnologyRibbons />
         </div>
       </section>
 
       <section className="section" aria-labelledby="featured-projects-title">
         <div className="container">
-          <div className="section-heading split-heading">
+          <ScrollReveal className="section-heading split-heading" effect="rise">
             <div><p className="eyebrow">Selected work</p><h2 id="featured-projects-title">Systems built to solve real problems</h2></div>
             <Link className="text-link" href="/projects/">View all projects <FiArrowRight aria-hidden="true" /></Link>
-          </div>
+          </ScrollReveal>
           <div className="project-grid featured-project-grid">
-            {projects.filter((project) => project.featured).map((project) => <ProjectCard project={project} technologyLimit={4} key={project.slug} />)}
+            {projects.filter((project) => project.featured).map((project, index) => <ProjectCard project={project} technologyLimit={4} revealDelay={(index % 3) * 100} key={project.slug} />)}
           </div>
         </div>
       </section>
 
       <section className="section section-surface" aria-labelledby="featured-articles-title">
         <div className="container">
-          <div className="section-heading split-heading">
+          <ScrollReveal className="section-heading split-heading" effect="rise">
             <div><p className="eyebrow">Featured writing</p><h2 id="featured-articles-title">Ideas for building better systems</h2></div>
             <Link className="text-link" href="/articles/">View all articles <FiArrowRight aria-hidden="true" /></Link>
-          </div>
+          </ScrollReveal>
           <div className="article-grid featured-article-grid">
-            {articles.filter((article) => article.featured).map((article) => <ArticleCard article={article} key={article.url} />)}
+            {articles.filter((article) => article.featured).map((article, index) => <ArticleCard article={article} revealDelay={(index % 2) * 100} key={article.url} />)}
           </div>
         </div>
       </section>
 
       <section className="section callout-section">
-        <div className="container callout">
+        <ScrollReveal className="container callout" effect="rise">
           <div><p className="eyebrow">Let&apos;s work together</p><h2>Building something ambitious?</h2><p>I&apos;m interested in engineering challenges where architecture, reliability, and product thinking matter.</p></div>
           <Link className="button" href="/contact/">Start a conversation <FiArrowRight aria-hidden="true" /></Link>
-        </div>
+        </ScrollReveal>
       </section>
     </>
   );

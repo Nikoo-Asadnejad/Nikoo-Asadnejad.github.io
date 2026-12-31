@@ -1,15 +1,16 @@
 import { FiArrowUpRight, FiGithub } from "react-icons/fi";
 import type { Project } from "@/content/portfolio";
 import { ProjectTechnologies } from "@/components/ProjectTechnologies";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
-export function ProjectCard({ project, headingLevel = "h3", technologyLimit }: { project: Project; headingLevel?: "h2" | "h3"; technologyLimit?: number }) {
+export function ProjectCard({ project, headingLevel = "h3", technologyLimit, revealDelay = 0 }: { project: Project; headingLevel?: "h2" | "h3"; technologyLimit?: number; revealDelay?: number }) {
   const Heading = headingLevel;
   const previewTechnologies = technologyLimit === undefined
     ? undefined
     : project.featuredTechnologies ?? project.technologies.slice(0, technologyLimit);
 
   return (
-    <article className="project-card spotlight-card">
+    <ScrollReveal as="article" className="project-card spotlight-card" effect="rise" delay={revealDelay}>
       <div className="project-topline">
         <span className="project-index" aria-hidden="true">{project.title.slice(0, 2).toUpperCase()}</span>
         {project.featured && <span className="featured-label">Featured</span>}
@@ -29,6 +30,6 @@ export function ProjectCard({ project, headingLevel = "h3", technologyLimit }: {
         View repository
         <FiArrowUpRight aria-hidden="true" />
       </a>
-    </article>
+    </ScrollReveal>
   );
 }

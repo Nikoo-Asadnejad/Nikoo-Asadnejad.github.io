@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { FiGithub, FiLinkedin, FiMail, FiMapPin, FiPhone } from "react-icons/fi";
 import { SiMedium } from "react-icons/si";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { ContactForm } from "@/components/ContactForm";
 import { profile } from "@/content/portfolio";
 import { pageMetadata } from "@/lib/seo";
@@ -21,15 +22,15 @@ export default function ContactPage() {
   return (
     <>
       <section className="page-hero section">
-        <div className="container narrow">
+        <ScrollReveal className="container narrow" effect="rise">
           <p className="eyebrow">Get in touch</p>
           <h1>Let&apos;s discuss the next challenge.</h1>
           <p>I&apos;m interested in ambitious engineering work, thoughtful architecture, and teams that care about quality and impact.</p>
-        </div>
+        </ScrollReveal>
       </section>
       <section className="section page-content">
         <div className="container contact-grid">
-          <div className="contact-details">
+          <ScrollReveal className="contact-details" effect="rise">
             <h2>Contact details</h2>
             <p>Reach out about a role, a technical problem, or a project where my background may help.</p>
             <div className="detail-list">
@@ -44,12 +45,12 @@ export default function ContactPage() {
               <a href={profile.linkedin} target="_blank" rel="noreferrer"><FiLinkedin aria-hidden="true" /> LinkedIn</a>
               <a href={profile.medium} target="_blank" rel="noreferrer"><SiMedium aria-hidden="true" /> Medium</a>
             </div>
-          </div>
-          <div className="form-panel">
+          </ScrollReveal>
+          <ScrollReveal className="form-panel" effect="rise" delay={100}>
             <p className="eyebrow">Send a message</p>
             <h2>Tell me what you&apos;re working on</h2>
             <ContactForm />
-          </div>
+          </ScrollReveal>
         </div>
       </section>
     </>

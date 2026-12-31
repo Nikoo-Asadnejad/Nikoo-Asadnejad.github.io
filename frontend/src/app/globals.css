@@ -552,6 +552,16 @@ a.detail-card:hover { border-color: var(--cyan); }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
 
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-reveal-effect="rise"][data-in-view] {
+    transition: opacity .6s ease var(--reveal-delay, 0ms), translate .6s cubic-bezier(.2, .65, .3, 1) var(--reveal-delay, 0ms), transform .3s ease, border-color .3s ease, background .3s ease, box-shadow .3s ease;
+  }
+  [data-reveal-effect="rise"][data-in-view="false"] { opacity: 0; translate: 0 30px; }
+  [data-reveal-effect="rise"][data-in-view="true"],
+  [data-reveal-effect="rise"]:focus-within { opacity: 1; translate: 0 0; }
+  [data-reveal-effect="rise"]:focus-within { transition-delay: 0s; }
+}
+
 .article-reading header { margin-block: 2rem; }
 .article-reading h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); }
 .article-reading h2 { font-size: 1.8rem; margin-top: 2.5rem; }

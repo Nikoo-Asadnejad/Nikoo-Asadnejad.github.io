@@ -1,11 +1,12 @@
 import { FiArrowUpRight, FiCalendar } from "react-icons/fi";
 import { SiMedium } from "react-icons/si";
 import type { Article } from "@/content/articles";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
-export function ArticleCard({ article }: { article: Article }) {
+export function ArticleCard({ article, revealDelay = 0 }: { article: Article; revealDelay?: number }) {
   const local = article.url.startsWith("/");
   return (
-    <article className="article-card spotlight-card">
+    <ScrollReveal as="article" className="article-card spotlight-card" effect="rise" delay={revealDelay}>
       <div className="article-topline">
         <span className="article-icon" aria-hidden="true"><SiMedium /></span>
         {article.featured && <span className="featured-label">Top article</span>}
@@ -19,6 +20,6 @@ export function ArticleCard({ article }: { article: Article }) {
         {local ? "Read article" : "Read on Medium"}
         <FiArrowUpRight aria-hidden="true" />
       </a>
-    </article>
+    </ScrollReveal>
   );
 }

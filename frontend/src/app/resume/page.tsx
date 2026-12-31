@@ -3,6 +3,7 @@ import Image from "next/image";
 import { FiArrowUpRight, FiDownload, FiEye, FiGithub } from "react-icons/fi";
 import { certifications, education, experiences, languages, profile, projects, skillGroups } from "@/content/portfolio";
 import { pageMetadata } from "@/lib/seo";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { ResumeScrollEffects } from "@/components/ResumeScrollEffects";
 
 export const metadata: Metadata = pageMetadata(
@@ -41,10 +42,10 @@ export default function ResumePage() {
       <ResumeScrollEffects>
         <div className="container resume-layout">
           <aside className="resume-sidebar">
-            <div className="resume-panel">
+            <ScrollReveal className="resume-panel" effect="rise">
               <p className="eyebrow">Profile</p>
               {profile.summary.slice(1).map((paragraph) => <p key={paragraph}>{renderEmphasis(paragraph)}</p>)}
-            </div>
+            </ScrollReveal>
             <section className="resume-panel sidebar-skills" aria-labelledby="sidebar-skills-title">
               <h2 className="eyebrow" id="sidebar-skills-title">Technical skills</h2>
               {skillGroups.map((group) => (
@@ -59,7 +60,7 @@ export default function ResumePage() {
           </aside>
           <div className="resume-main">
             <section className="resume-section" aria-labelledby="experience-title">
-              <div className="resume-section-heading"><span>01</span><h2 id="experience-title">Experience</h2></div>
+              <ScrollReveal className="resume-section-heading" effect="rise"><span>01</span><h2 id="experience-title">Experience</h2></ScrollReveal>
               <div className="timeline">
                 {experiences.map((experience) => (
                   <article className="timeline-item" key={`${experience.company}-${experience.role}`}>
@@ -89,7 +90,7 @@ export default function ResumePage() {
             </section>
 
             <section className="resume-section" aria-labelledby="education-title">
-              <div className="resume-section-heading"><span>02</span><h2 id="education-title">Education</h2></div>
+              <ScrollReveal className="resume-section-heading" effect="rise"><span>02</span><h2 id="education-title">Education</h2></ScrollReveal>
               <div className="credential-timeline">
                 {education.map((item) => (
                   <article className="credential-item" key={item.degree}>
@@ -101,7 +102,7 @@ export default function ResumePage() {
               </div>
             </section>
             <section className="resume-section" aria-labelledby="languages-title">
-              <div className="resume-section-heading"><span>03</span><h2 id="languages-title">Languages</h2></div>
+              <ScrollReveal className="resume-section-heading" effect="rise"><span>03</span><h2 id="languages-title">Languages</h2></ScrollReveal>
               <div className="credential-timeline">
                 {languages.map((language) => (
                   <article className="credential-item" key={language.name}>
@@ -114,7 +115,7 @@ export default function ResumePage() {
           </div>
         </div>
         <section className="container resume-section resume-certifications" aria-labelledby="certifications-title">
-          <div className="resume-section-heading"><span>04</span><h2 id="certifications-title">Licenses &amp; certifications</h2></div>
+          <ScrollReveal className="resume-section-heading" effect="rise"><span>04</span><h2 id="certifications-title">Licenses &amp; certifications</h2></ScrollReveal>
           <div className="credential-timeline">
             {certifications.map((item) => (
               <article className={`credential-item${item.preview ? " credential-entry" : ""}`} key={item.title}>
@@ -135,7 +136,7 @@ export default function ResumePage() {
           </div>
         </section>
         <section className="container resume-section resume-projects" aria-labelledby="resume-projects-title">
-          <div className="resume-section-heading"><span>05</span><h2 id="resume-projects-title">Projects</h2></div>
+          <ScrollReveal className="resume-section-heading" effect="rise"><span>05</span><h2 id="resume-projects-title">Projects</h2></ScrollReveal>
           <div className="credential-timeline">
             {resumeProjects.map((project) => (
               <article className="credential-item resume-project" key={project.slug}>
