@@ -3,6 +3,7 @@ export type Project = {
   slug: string;
   title: string;
   description: string;
+  summary?: string;
   technologies: string[];
   featuredTechnologies?: string[];
   repositoryUrl: string;
@@ -68,6 +69,7 @@ export const projects: Project[] = [
     slug: "security-knowledge-assistant",
     resumeOrder: 1,
     title: "AI Security Knowledge Assistant",
+    summary: "Answers LLM security questions with citations from OWASP guidance.",
     description:
       "Built a security-focused RAG assistant over OWASP LLM security documentation using Python, FastAPI, LangChain, Qdrant, PostgreSQL, and Ollama/Qwen. Implemented parent–child chunking, bi-encoder dense embeddings, sparse BM25 retrieval, Reciprocal Rank Fusion (RRF), and cross-encoder reranking. Generated answers with source citations and evaluated retrieval and generation using labeled questions, Recall@3, Precision@3, MRR@3, nDCG@3, and answer correctness and abstention checks.",
     technologies: [
@@ -82,6 +84,7 @@ export const projects: Project[] = [
     slug: "devagent",
     resumeOrder: 2,
     title: "DevAgent",
+    summary: "Turns GitHub issues into draft pull requests in isolated sandboxes.",
     description:
       "Turns GitHub issues into draft pull requests using Python, FastAPI, LangGraph, Pydantic, OpenHands, Docker, and Gitleaks. Clones the repository into an isolated sandbox for each task, where OpenHands runs Codex through the Agent Client Protocol (ACP). Builds, tests, and scans changes before opening a draft pull request for review.",
     technologies: ["Python", "FastAPI", "LangGraph", "OpenHands", "ACP", "Docker", "Codex", "Pydantic", "Gitleaks"],
@@ -92,6 +95,7 @@ export const projects: Project[] = [
     slug: "notification-service",
     resumeOrder: 5,
     title: "NotificationService",
+    summary: "Routes email, SMS, and push notifications through RabbitMQ.",
     description:
       "Built a microservice-based notification platform using asynchronous RabbitMQ messaging. A central API processes notification requests and dispatches them to dedicated email, SMS, and push notification microservices, enabling scalable, reliable, and decoupled delivery.",
     technologies: ["C#", ".NET", "RabbitMQ", "Microservices"],
@@ -102,6 +106,7 @@ export const projects: Project[] = [
     slug: "manufacturing-system",
     resumeOrder: 3,
     title: "ManufacturingSystem",
+    summary: "Uses sensor readings to coordinate machines on a production line.",
     description:
       "Built a .NET 10 worker for sensor-driven manufacturing workflows. Combines temperature and pressure measurements into immutable snapshots, evaluates rules, and coordinates shared machine resources. Uses TPL Dataflow (BroadcastBlock<T> and bounded BufferBlock<T>) and bounded .NET Channels for asynchronous processing, SemaphoreSlim for resource synchronization, Interlocked and Volatile for atomic state changes and memory visibility, and consistent resource ordering to prevent deadlocks.",
     technologies: ["C#", ".NET 10", "Concurrency", "TPL Dataflow", "Channels", "SemaphoreSlim"],
@@ -111,6 +116,7 @@ export const projects: Project[] = [
   {
     slug: "observability",
     title: "Observability",
+    summary: "Adds health checks, metrics, traces, and logs to .NET apps.",
     description:
       "A lightweight, extensible C# library that adds health checks, metrics, tracing, and logging to .NET applications with minimal setup.",
     technologies: ["C#", ".NET", "OpenTelemetry", "Observability"],
@@ -121,6 +127,7 @@ export const projects: Project[] = [
     slug: "linkedin-post-creator-agent",
     resumeOrder: 7,
     title: "LinkedIn Post Creator Agent",
+    summary: "Researches topics and drafts LinkedIn posts with matching images.",
     description:
       "Built a multi-agent AI system using Python, LangChain (LCEL), and Ollama to generate ready-to-publish LinkedIn posts and images. Uses asynchronous parallel execution: a search agent researches topics when needed, while content and image generation agents run concurrently, grounding content in retrieved information.",
     technologies: ["Python", "LangChain", "LCEL", "Ollama", "Agentic AI"],
@@ -130,6 +137,7 @@ export const projects: Project[] = [
   {
     slug: "practical-bash-scripts",
     title: "Practical Bash Scripts",
+    summary: "Automates Linux backups, service checks, and alerts.",
     description:
       "A collection of practical Linux scripts for system maintenance, monitoring, automation, service checks, backups, and operational alerts.",
     technologies: ["Bash", "Linux", "Automation"],
@@ -140,6 +148,7 @@ export const projects: Project[] = [
     slug: "kibana-dashboard-generator",
     resumeOrder: 6,
     title: "Kibana Dashboard Generator",
+    summary: "Builds Kibana dashboards for each API endpoint from OpenAPI specs.",
     description:
       "Automates the generation of Kibana dashboards from Swagger/OpenAPI specifications. Analyzes each controller and creates endpoint-level monitoring panels for operational metrics, including HTTP status code distributions, to support performance monitoring, anomaly detection, and reliability investigations.",
     technologies: ["Python", "Kibana", "OpenAPI", "Observability"],
@@ -150,6 +159,7 @@ export const projects: Project[] = [
     slug: "shopping-mcp",
     resumeOrder: 4,
     title: "Shopping MCP",
+    summary: "Finds products by budget and compares offers and buyer reviews.",
     description:
       "Developed read-only Model Context Protocol (MCP) tools for Iranian online stores, initially focused on Digikala. Helps users find products by needs and budget, understand buyer reviews, and compare available offers while making missing or uncertain information explicit. Additional store integrations are planned.",
     technologies: ["Python", "MCP", "FastMCP", "FastAPI", "Pydantic", "HTTPX"],

@@ -3,11 +3,11 @@ import type { Project } from "@/content/portfolio";
 import { ProjectTechnologies } from "@/components/ProjectTechnologies";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
-export function ProjectCard({ project, headingLevel = "h3", technologyLimit, revealDelay = 0 }: { project: Project; headingLevel?: "h2" | "h3"; technologyLimit?: number; revealDelay?: number }) {
+export function ProjectCard({ project, headingLevel = "h3", compact = false, revealDelay = 0 }: { project: Project; headingLevel?: "h2" | "h3"; compact?: boolean; revealDelay?: number }) {
   const Heading = headingLevel;
-  const previewTechnologies = technologyLimit === undefined
-    ? undefined
-    : project.featuredTechnologies ?? project.technologies.slice(0, technologyLimit);
+  const previewTechnologies = compact
+    ? project.featuredTechnologies ?? project.technologies.slice(0, 4)
+    : undefined;
 
   return (
     <ScrollReveal as="article" className="project-card spotlight-card" effect="rise" delay={revealDelay}>
@@ -17,7 +17,7 @@ export function ProjectCard({ project, headingLevel = "h3", technologyLimit, rev
       </div>
       <div className="project-copy">
         <Heading>{project.title}</Heading>
-        <p>{project.description}</p>
+        <p>{compact ? project.summary ?? project.description : project.description}</p>
       </div>
       <ProjectTechnologies
         id={`${project.slug}-technologies`}

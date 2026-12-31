@@ -73,7 +73,7 @@ export default function HomePage() {
             <Link className="text-link" href="/projects/">View all projects <FiArrowRight aria-hidden="true" /></Link>
           </ScrollReveal>
           <div className="project-grid featured-project-grid">
-            {projects.filter((project) => project.featured).map((project, index) => <ProjectCard project={project} technologyLimit={4} revealDelay={(index % 3) * 100} key={project.slug} />)}
+            {projects.filter((project) => project.featured).map((project, index) => <ProjectCard project={project} compact revealDelay={(index % 3) * 100} key={project.slug} />)}
           </div>
         </div>
       </section>
