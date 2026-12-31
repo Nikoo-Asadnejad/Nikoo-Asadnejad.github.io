@@ -194,7 +194,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
 .featured-project-grid { grid-auto-rows: 1fr; }
 .project-card { display: flex; flex-direction: column; min-height: 430px; padding: 1.4rem; border: 1px solid var(--border); border-radius: 22px; background: var(--surface); transition: transform .2s ease, border-color .2s ease, background .2s ease; }
-.project-card:hover { transform: translateY(-5px); border-color: rgba(50, 197, 255, .5); background: var(--surface-strong); }
 .featured-project-grid .project-card { min-height: 400px; }
 .project-topline { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
 .project-index { display: grid; place-items: center; width: 54px; aspect-ratio: 1; border-radius: 15px; background: #19304e; color: var(--cyan); font: 900 1rem var(--font-display), sans-serif; }
@@ -212,7 +211,43 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .article-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
 .featured-article-grid { grid-template-columns: repeat(2, 1fr); }
 .article-card { display: flex; flex-direction: column; min-height: 410px; padding: 1.4rem; border: 1px solid var(--border); border-radius: 22px; background: var(--surface); transition: transform .2s ease, border-color .2s ease, background .2s ease; }
-.article-card:hover { transform: translateY(-5px); border-color: rgba(50, 197, 255, .5); background: var(--surface-strong); }
+.spotlight-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition: transform .3s ease, border-color .3s ease, background .3s ease, box-shadow .3s ease;
+}
+.spotlight-card::before, .spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.spotlight-card::before {
+  background: radial-gradient(420px circle at 50% 50%, rgba(50, 197, 255, .16), transparent 65%);
+}
+.spotlight-card::after {
+  background: radial-gradient(240px circle at 100% 0%, rgba(237, 77, 169, .12), transparent 70%);
+}
+.spotlight-card:is(:hover, :focus-within) {
+  border-color: rgba(50, 197, 255, .5);
+  background: var(--surface-strong);
+  box-shadow: 0 14px 36px -14px rgba(50, 197, 255, .22);
+}
+.spotlight-card:is(:hover, :focus-within)::before,
+.spotlight-card:is(:hover, :focus-within)::after { opacity: 1; }
+.spotlight-card :is(h2, h3), .spotlight-card :is(.project-index, .article-icon),
+.spotlight-card :is(.project-link, .article-link) svg:last-child { transition: color .3s ease, background .3s ease, transform .3s ease; }
+.spotlight-card:is(:hover, :focus-within) :is(h2, h3) { color: var(--cyan); }
+.spotlight-card:is(:hover, :focus-within) :is(.project-index, .article-icon) { background: rgba(50, 197, 255, .15); }
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .spotlight-card:hover { transform: translateY(-5px); }
+  .spotlight-card:hover :is(.project-index, .article-icon) { transform: scale(1.08); }
+  .spotlight-card:hover :is(.project-link, .article-link) svg:last-child { transform: translate(3px, -3px); }
+}
 .article-topline { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.8rem; }
 .article-icon { display: grid; place-items: center; width: 54px; aspect-ratio: 1; border-radius: 15px; background: #19304e; color: var(--cyan); }
 .article-icon svg { width: 24px; height: 24px; }

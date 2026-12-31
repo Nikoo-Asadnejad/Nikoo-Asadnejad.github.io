@@ -9,7 +9,7 @@ export function ProjectCard({ project, headingLevel = "h3", technologyLimit }: {
     : project.featuredTechnologies ?? project.technologies.slice(0, technologyLimit);
 
   return (
-    <article className="project-card">
+    <article className="project-card spotlight-card">
       <div className="project-topline">
         <span className="project-index" aria-hidden="true">{project.title.slice(0, 2).toUpperCase()}</span>
         {project.featured && <span className="featured-label">Featured</span>}

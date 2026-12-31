@@ -5,7 +5,7 @@ import type { Article } from "@/content/articles";
 export function ArticleCard({ article }: { article: Article }) {
   const local = article.url.startsWith("/");
   return (
-    <article className="article-card">
+    <article className="article-card spotlight-card">
       <div className="article-topline">
         <span className="article-icon" aria-hidden="true"><SiMedium /></span>
         {article.featured && <span className="featured-label">Top article</span>}
