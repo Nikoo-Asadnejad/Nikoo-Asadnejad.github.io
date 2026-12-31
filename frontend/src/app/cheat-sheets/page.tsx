@@ -46,7 +46,7 @@ export default function CheatSheetsPage() {
             {cheatSheets.map((sheet, index) => {
               const Icon = icons[sheet.slug as keyof typeof icons];
               return (
-                <ScrollReveal as="article" className={`cheat-card cheat-accent-${sheet.accent}`} effect="rise" delay={(index % 2) * 100} key={sheet.slug}>
+                <ScrollReveal as="article" className={`cheat-card spotlight-card cheat-accent-${sheet.accent}`} effect="rise" delay={(index % 2) * 100} key={sheet.slug}>
                   <div className="cheat-card-topline">
                     <span className="cheat-card-icon"><Icon aria-hidden="true" /></span>
                     <span className="cheat-card-count"><FiTerminal aria-hidden="true" /> {sheet.commandCount} references</span>

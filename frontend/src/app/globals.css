@@ -243,14 +243,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .spotlight-card:is(:hover, :focus-within)::before,
 .spotlight-card:is(:hover, :focus-within)::after { opacity: 1; }
-.spotlight-card :is(h2, h3), .spotlight-card :is(.project-index, .article-icon),
-.spotlight-card :is(.project-link, .article-link) svg:last-child { transition: color .3s ease, background .3s ease, transform .3s ease; }
+.spotlight-card :is(h2, h3), .spotlight-card :is(.project-index, .article-icon, .cheat-card-icon),
+.spotlight-card :is(.project-link, .article-link, .cheat-card-actions a) svg:last-child { transition: color .3s ease, background .3s ease, transform .3s ease; }
 .spotlight-card:is(:hover, :focus-within) :is(h2, h3) { color: var(--cyan); }
-.spotlight-card:is(:hover, :focus-within) :is(.project-index, .article-icon) { background: rgba(50, 197, 255, .15); }
+.spotlight-card:is(:hover, :focus-within) :is(.project-index, .article-icon, .cheat-card-icon) { background: rgba(50, 197, 255, .15); }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .spotlight-card:hover { transform: translateY(-5px); }
-  .spotlight-card:hover :is(.project-index, .article-icon) { transform: scale(1.08); }
-  .spotlight-card:hover :is(.project-link, .article-link) svg:last-child { transform: translate(3px, -3px); }
+  .spotlight-card:hover :is(.project-index, .article-icon, .cheat-card-icon) { transform: scale(1.08); }
+  .spotlight-card:hover :is(.project-link, .article-link, .cheat-card-actions a) svg:last-child { transform: translate(3px, -3px); }
 }
 .article-topline { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.8rem; }
 .article-icon { display: grid; place-items: center; width: 54px; aspect-ratio: 1; border-radius: 15px; background: #19304e; color: var(--cyan); }
@@ -297,10 +297,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 .cheat-index-hero::after { content: "$ _"; position: absolute; right: max(2rem, calc((100vw - var(--container)) / 2)); bottom: .4rem; color: rgba(50, 197, 255, .08); font: 900 clamp(6rem, 16vw, 13rem)/1 var(--font-display), sans-serif; letter-spacing: -.08em; pointer-events: none; }
 .cheat-card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
-.cheat-card { --cheat-accent: var(--cyan); min-height: 390px; display: flex; flex-direction: column; overflow: hidden; position: relative; padding: clamp(1.4rem, 3vw, 2rem); border: 1px solid var(--border); border-radius: 24px; background: linear-gradient(145deg, rgba(23, 41, 67, .96), rgba(12, 25, 43, .96)); transition: transform .2s ease, border-color .2s ease; }
-.cheat-card::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--cheat-accent), transparent 72%); }
-.cheat-card::after { content: ""; width: 190px; aspect-ratio: 1; position: absolute; top: -100px; right: -70px; border-radius: 50%; background: var(--cheat-accent); opacity: .07; filter: blur(2px); pointer-events: none; }
-.cheat-card:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--cheat-accent) 50%, transparent); }
+.cheat-card { --cheat-accent: var(--cyan); min-height: 390px; display: flex; flex-direction: column; overflow: hidden; position: relative; padding: clamp(1.4rem, 3vw, 2rem); border: 1px solid var(--border); border-radius: 24px; background: linear-gradient(145deg, rgba(23, 41, 67, .96), rgba(12, 25, 43, .96)); }
 .cheat-accent-cyan { --cheat-accent: var(--cyan); }
 .cheat-accent-magenta { --cheat-accent: var(--magenta); }
 .cheat-accent-blue { --cheat-accent: #7899ff; }
