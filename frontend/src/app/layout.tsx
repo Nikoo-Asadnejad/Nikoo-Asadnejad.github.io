@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   authors: [{ name: profile.name, url: absoluteUrl("/") }],
   creator: profile.name,
   publisher: profile.name,
-  icons: { icon: { url: "/assets/nikoo-logo.svg", type: "image/svg+xml" } },
+  icons: { icon: { url: "/favicon.svg?v=fluid-1", type: "image/svg+xml" } },
   alternates: { canonical: absoluteUrl("/") },
   verification: { google: "PkcQPOiUeQGno3Kruto9m23YQtLQf9RMAEOC4y066oM" },
   openGraph: {
