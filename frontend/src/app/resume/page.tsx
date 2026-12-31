@@ -3,6 +3,7 @@ import Image from "next/image";
 import { FiArrowUpRight, FiDownload, FiEye, FiGithub } from "react-icons/fi";
 import { certifications, education, experiences, languages, profile, projects, skillGroups } from "@/content/portfolio";
 import { pageMetadata } from "@/lib/seo";
+import { ResumeScrollEffects } from "@/components/ResumeScrollEffects";
 
 export const metadata: Metadata = pageMetadata(
   "Resume",
@@ -37,7 +38,7 @@ export default function ResumePage() {
         </div>
       </section>
 
-      <section className="section page-content">
+      <ResumeScrollEffects>
         <div className="container resume-layout">
           <aside className="resume-sidebar">
             <div className="resume-panel">
@@ -149,7 +150,7 @@ export default function ResumePage() {
             ))}
           </div>
         </section>
-      </section>
+      </ResumeScrollEffects>
     </>
   );
 }
